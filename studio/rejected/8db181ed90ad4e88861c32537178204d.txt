@@ -1,0 +1,30 @@
+# ОТХВЪРЛЕНА ЧЕРНОВА
+# run    8db181ed90ad4e88861c32537178204d
+# topic  napichi necho hubavo
+Генератор: MiniMax H3
+# writer minimax/minimax-m3:free
+# знаци  2501
+# време  2026-09-04T22:32:09
+# причина: липсват маркери за кадри (КАДЪР / PROMPT: / VEO ПРОМПТ) или под 800 знака
+------------------------------------------------------------
+СКРИПТ #001 · napichi necho hubavo · цел: емоционален момент · формат: 1 кадър / 8s / TikTok Reels · генератор: MiniMax H3 · arc: A11 · ▸ ФОРМАТ: t2va · ▸ АСПЕКТ: 9:16 · ▸ ДЪЛЖИНА: 8s
+
+🚦 ГЕЙТ 2.5: субект=писател на кирилица · обект=клавиатура в сумрачна стая · агент=гравитация (умора) + светлина (вдъхновение) · ъгъл=оригинален
+
+▸ MASTER PROMPT (MiniMax H3):
+integrated_multimodal_description: A medium close-up shot framed in 9:16 vertical aspect, capturing a lone writer hunched over a glowing laptop in a dim apartment at 3 AM. The camera executes a slow push in with slight handheld micro-shake, drifting closer to the writer's tired face illuminated only by the cool blue-white screen glow. The writer exhales slowly, rubs both eyes with the heels of their palms, then looks back at the screen. On the laptop screen, faint Cyrillic letters appear to be writing themselves in soft white type against the dark editor background. A single warm desk lamp flickers on in the background, casting an amber rim light that gradually warms the writer's silhouette. A half-empty coffee mug sits forgotten at the frame edge. The shallow depth of field keeps the focus locked on the writer's reflective eyes, while the city lights outside the rain-streaked window remain a soft bokeh blur. The atmosphere is intimate, melancholic, yet quietly hopeful — a late-night creative ritual where fatigue slowly transforms into renewed purpose. The motion amplitude is minimal but emotionally loaded, with the push-in acting as a visual sigh toward the subject's inner world.
+overall_soundscape: Soft rain tapping against a window, distant muffled city hum, gentle keyboard clicks, a quiet exhale, the soft click of a desk lamp switch, and the faint settling creak of an old wooden chair.
+non_diegetic_music: A single melancholic piano plays sparse, slow notes in a minor key, joined halfway by a soft warm pad synth that swells gently like a held breath being released.
+
+▸ ПОСТ-ПРОДУКЦИЯ / ТЕКСТОВЕ (български):
+▸ [0.0–3.0s] · HOOK ТЕКСТ: "Напиши нещо хубаво."
+▸ [3.0–8.0s] · OVERTONE ТЕКСТ: "Дори в 3 сутринта."
+
+📝 CAPTION: Напиши нещо хубаво. 📝💡✨ Дори когато е 3 сутринта и умората те е застигнала.
+⚠️ РИСК: няма
+📊 СТАТУС: непроверен
+
+### TIKTOK PUBLISHING KIT
+**SEO Title (On-screen):** напиши нещо хубаво
+**Description:** Когато вдъхновението идва в 3 сутринта. Напиши нещо хубаво — за себе си, за някого, за нощта.
+**Hashtags:** #напишинещохубаво #писател #вдъхновение #къснанощ #писателскиживот #tiкtokbulgaria

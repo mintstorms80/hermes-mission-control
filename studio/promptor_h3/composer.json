@@ -1,0 +1,94 @@
+{
+  "TEMPLATES": {
+    "T2VA (Text to Video & Audio)": "integrated_multimodal_description:\n[Shot 1] Cinematic, live-action medium shot. A gentle morning breeze moves across the scene with soft, natural lighting.\n\n[Shot 2] Slow tracking movement reveals detailed subject interactions with the surrounding environment.\n\noverall_soundscape:\nThe ambient sounds of tranquil nature and quiet introspection, with subtle environmental rustles.\n\nnon_diegetic_music:\nA gentle, cinematic acoustic score that complements the peaceful theme.",
+    "I2VA (Image to Video & Audio)": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nintegrated_multimodal_description:\n[Shot 1] The scene begins exactly matching the composition, lighting, and subject of <Picture 1>. Subtle character movement begins with natural breathing and gentle eye motion.\n\n[Shot 2] The camera slowly pulls back, revealing broader environmental context while maintaining character continuity.\n\noverall_soundscape:\nAmbient environmental audio matching the scene setting with soft diegetic action details.\n\nnon_diegetic_music:\nSubtle, atmospheric cinematic underscore.",
+    "FL2VA (First & Last Frame)": "How the reference pictures align with the target video — <Picture 1> (from [Shot 1]) aligns with the 0.00-second mark of the target video; <Picture 2> (from [Shot 2]) aligns with the 5.00-second mark of the target video.\n\nintegrated_multimodal_description:\n[Shot 1] Begins from the exact composition of <Picture 1>, transitioning smoothly through continuous organic motion.\n\n[Shot 2] Concludes by settling seamlessly into the precise framing and lighting of <Picture 2>.\n\noverall_soundscape:\nContinuous ambient sound design that bridges the motion progression smoothly.\n\nnon_diegetic_music:\nElevating cinematic background score.",
+    "Ref2VA (Omni / Reference)": "How the reference pictures align with the target video — <Picture 1> (from [Shot 1]) aligns with the 0.00-second mark of the target video.\n\nintegrated_multimodal_description:\n[Shot 1] The character featuring the identity and clothing of <Picture 1> engages naturally with the environment under cinematic lighting.\n\n[Shot 2] Dynamic camera motion frames the action, emphasizing emotional resonance.\n\noverall_soundscape:\nRich environmental acoustics with realistic foley footsteps and wind.\n\nnon_diegetic_music:\nEmotional, narrative-driven instrumental music.",
+    "V2VA (Video to Video)": "integrated_multimodal_description:\n[Shot 1] Following the reference video timing, cinematic live-action motion is maintained with refined visual fidelity and expressive details.\n\noverall_soundscape:\nSynchronized diegetic sound effects matching the on-screen physical motions.\n\nnon_diegetic_music:\nRhythmic background score.",
+    "L2VA (Live Action / Extended)": "integrated_multimodal_description:\n[Shot 1] Extended continuous long take establishing deep spatial atmosphere and slow, purposeful character interaction.\n\noverall_soundscape:\nDeep, immersive ambient nature soundscape.\n\nnon_diegetic_music:\nMinimalist ambient soundtrack.",
+    "A2V (Audio to Video)": "integrated_multimodal_description:\n[Shot 1] Visual choreography precisely synchronized to the rhythmic beats and vocal delivery of <Audio 1>.\n\noverall_soundscape:\nPreserves the master timing and vocal track of <Audio 1> with complementary environmental sound design.\n\nnon_diegetic_music:\nDriven by <Audio 1>.",
+    "Custom / Blank": "integrated_multimodal_description:\n[Shot 1] Write shot description here...\n\noverall_soundscape:\n[Ambience and sound effects]\n\nnon_diegetic_music:\n[Background music description]"
+  },
+  "TAG_SUGGESTIONS": [
+    {
+      "label": "<Picture 1>",
+      "insert": "<Picture 1>"
+    },
+    {
+      "label": "<Picture 2>",
+      "insert": "<Picture 2>"
+    },
+    {
+      "label": "<Picture 3>",
+      "insert": "<Picture 3>"
+    },
+    {
+      "label": "<Picture 4>",
+      "insert": "<Picture 4>"
+    },
+    {
+      "label": "[Shot 1]",
+      "insert": "[Shot 1] "
+    },
+    {
+      "label": "[Shot 2]",
+      "insert": "[Shot 2] "
+    },
+    {
+      "label": "[Shot 3]",
+      "insert": "[Shot 3] "
+    },
+    {
+      "label": "[Shot 4]",
+      "insert": "[Shot 4] "
+    },
+    {
+      "label": "<Subject 1>",
+      "insert": "<Subject 1>"
+    },
+    {
+      "label": "<Subject 2>",
+      "insert": "<Subject 2>"
+    },
+    {
+      "label": "<Video 1>",
+      "insert": "<Video 1>"
+    },
+    {
+      "label": "<Audio 1>",
+      "insert": "<Audio 1>"
+    },
+    {
+      "label": "integrated_multimodal_description:",
+      "type": "section",
+      "insert": "integrated_multimodal_description:\n[Shot 1] Cinematic, live-action shot with natural lighting."
+    },
+    {
+      "label": "overall_soundscape:",
+      "type": "section",
+      "insert": "overall_soundscape:\nThe ambient sounds of tranquil nature and subtle environmental rustles."
+    },
+    {
+      "label": "non_diegetic_music:",
+      "type": "section",
+      "insert": "non_diegetic_music:\nA gentle, traditional score that complements the peaceful, historical, and elegant theme."
+    },
+    {
+      "label": "subject_definitions:",
+      "type": "section",
+      "insert": "subject_definitions:\n<Subject 1> is the character in <Picture 1>."
+    },
+    {
+      "label": "(S1)",
+      "insert": "(S1)"
+    },
+    {
+      "label": "(S2)",
+      "insert": "(S2)"
+    },
+    {
+      "label": "<d>[EN] \"...\"</d>",
+      "insert": "<d>[EN] \"...\"</d>"
+    }
+  ]
+}

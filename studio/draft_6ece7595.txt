@@ -1,0 +1,28 @@
+Допускания: липсващи параметри по default — Цел 1 (емоция/share), 3 кадъра / ~10s / Reels, one-shot генератор (Veo-клас). Темата „пчелар" като агент е човек → гейтът я преформулира: кошерът и пчелите са субектите, ритуалът се показва чрез тяхното събуждане.
+
+```
+СКРИПТ #001 · Утринен ритуал на пчелар · цел: ЕМОЦИЯ/SHARE · формат: 3 кадъра / ~10s / Reels 9:16 · генератор: one-shot (Veo-клас) · arc: A1
+🚦 ГЕЙТ 2.5: субект=[овехатен дървен кошер на разсъмване] · обект=[няма — пчелите са част от субект-сцената, не второ тяло] · агент=[слънчевата светлина + самите пчели, нечовешки] · ъгъл=[преформулиран: оригиналната тема изисква човек-пчелар като агент; ритуалът е преразказан през гледната точка на кошера — пчеларят никога не влиза в кадър]
+
+▸ КАДЪР 1 [0.0–3.0s] · HOOK
+PROMPT: Cinematic pre-dawn stillness, a weathered wooden beehive with a small dark entrance, pale morning frost on its roof, standing alone in a misty meadow, cold blue light, thin fog drifting low over the grass with slow wind-driven momentum, static camera, fixed frame, shallow depth of field, negative space around the hive, no people, no hands
+ТЕКСТ: "6:12. Кошерът още мълчи."
+
+▸ КАДЪР 2 [3.0–6.5s] · TENSION
+PROMPT: Golden first sunlight breaking over the meadow and touching the roof, a weathered wooden beehive with a small dark entrance, pale morning frost on its roof, standing alone in a misty meadow, frost beginning to melt into tiny gravity-accurate droplets, a single bee slowly emerging at the dark entrance, warm amber light against fading cold blue, static camera, fixed frame, shallow depth of field, no people, no hands
+ТЕКСТ: "Слънцето докосва дървото."
+
+▸ КАДЪР 3 [6.5–10s] · PAYOFF
+PROMPT: Full warm morning light flooding the meadow, a weathered wooden beehive with a small dark entrance, pale morning frost on its roof, standing alone in a misty meadow, a steady stream of bees rising from the entrance in gravity-accurate flight with natural momentum, backlit golden haze, frost fully melted, static camera, fixed frame, shallow depth of field, no people, no hands
+ТЕКСТ: "6:14. Кошерът диша."
+
+🔊 АУДИО: тих студен ambient вятър → пълна тишина 0.5s преди третия кадър → нарастващо топло бръмчене на кошер при payoff
+📝 CAPTION: Всеки ден, точно преди да отворим кошера — той вече е започнал. 🐝 🌅 Кой ти събужда деня?
+⚠️ РИСК: пчелите са в среден план — без екстремни close-up на очита/крилца (микроанатомия); „stream of bees" вместо точен брой; одит PASS — нула монтажни термини, нула ръце/лица, субектен низ дословно идентичен в трите кадъра
+📊 СТАТУС: непроверен · ротация: природа/занаяти
+```
+
+### TIKTOK PUBLISHING KIT
+**SEO Title (On-screen):** Кошерът се събужда в 6:12
+**Description:** Утринният ритуал на пчеларя започва преди него — така оживява кошерът на разсъмване. Виж как пчелите приемат първата светлина.
+**Hashtags:** #пчеларство #кошер #пчели #разсъмване #природа #селскиживот #утриненритуал

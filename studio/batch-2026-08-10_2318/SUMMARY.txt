@@ -1,0 +1,22 @@
+﻿Batch стартиран 2026-08-10_2318 — 20 теми, критик gemini/gemini-3.5-flash
+[1/20] FAIL -> Тема: ръждясваща желязна порта под дъжд -> studio\batch-2026-08-10_2318\run01.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[2/20] FAIL -> Тема: свещ, която догаря до основата в тъмна стая -> studio\batch-2026-08-10_2318\run02.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[3/20] FAIL -> Тема: лед, топящ се върху нагорещен камък -> studio\batch-2026-08-10_2318\run03.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[4/20] FAIL -> Тема: пясъчна дюна, премоделена от вятър -> studio\batch-2026-08-10_2318\run04.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[5/20] FAIL -> Тема: пукнатина в асфалт, която бавно се разширява -> studio\batch-2026-08-10_2318\run05.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[6/20] FAIL -> Тема: мъх, покриващ изоставена дървена пейка -> studio\batch-2026-08-10_2318\run06.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[7/20] FAIL -> Тема: неонова табела, която примигва и изгасва -> studio\batch-2026-08-10_2318\run07.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[8/20] FAIL -> Тема: водопад, който постепенно замръзва -> studio\batch-2026-08-10_2318\run08.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[9/20] FAIL -> Тема: лист хартия, изгарящ в камина -> studio\batch-2026-08-10_2318\run09.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[10/20] FAIL -> Тема: гъби, растящи върху паднало дърво -> studio\batch-2026-08-10_2318\run10.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[11/20] FAIL -> Тема: прах, утаяващ се върху затворен роял -> studio\batch-2026-08-10_2318\run11.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[12/20] FAIL -> Тема: стъклена витрина, напукваща се от студ -> studio\batch-2026-08-10_2318\run12.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[13/20] FAIL -> Тема: оголен корал, избеляващ под топла вода -> studio\batch-2026-08-10_2318\run13.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[14/20] FAIL -> Тема: маслена лампа, догаряща в тъмна стая -> studio\batch-2026-08-10_2318\run14.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[15/20] FAIL -> Тема: сол, кристализираща по ръба на пресъхващо езеро -> studio\batch-2026-08-10_2318\run15.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[16/20] FAIL -> Тема: метална ограда, обрасла с бръшлян -> studio\batch-2026-08-10_2318\run16.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[17/20] FAIL -> Тема: стоманен мост, ръждясващ край река -> studio\batch-2026-08-10_2318\run17.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[18/20] FAIL -> Тема: восъчна фигура, топяща се на слънце -> studio\batch-2026-08-10_2318\run18.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[19/20] FAIL -> Тема: тухлена стена, напукваща се от вибрация -> studio\batch-2026-08-10_2318\run19.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+[20/20] FAIL -> Тема: снежна пряспа, топяща се и разкриваща трева отдолу -> studio\batch-2026-08-10_2318\run20.log -> A parameter cannot be found that matches parameter name 'Encoding'.
+ИТОГ: 0 успешни / 20 провалени от 20

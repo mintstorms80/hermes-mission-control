@@ -1,0 +1,71 @@
+{
+  "name": "veo3_prompt_score_v1",
+  "scale": [0, 10],
+  "weights_sum": 1.0,
+  "blocking_policy": "If any metric with blocking=true yields subscore==0, final is forced to 0 (FAIL, pass=false). Otherwise final = 10 * sum(weight_i * sub_i), rounded to 2 dp.",
+  "formula": "final = (exists blocking metric with sub==0) ? 0 : round(10 * sum(w_i * sub_i), 2)",
+  "reuses_existing": [
+    "loop.py:veo_scan (VEO_RISKS regex)  -> RISK_FREE",
+    "loop.py:structure_scan._lcs_words   -> SUBJECT_VERBATIM (MIN_SHARED_SUBJECT_WORDS=8)"
+  ],
+  "metrics": [
+    {
+      "id": "SUBJECT_VERBATIM",
+      "weight": 0.20,
+      "blocking": true,
+      "input": "per-prompt PROMPT: lines (regex ^\\s*PROMPT:\\s*(.+)$; for MiniMax single-master drafts this is exempt, mirroring structure_scan)",
+      "compute": "tokenize each prompt to lowercase words; for every pair compute longest contiguous shared word-run (_lcs_words); sub=1 if min shared-run >= 8 else 0",
+      "deterministic_because": "pure word-set + LCS over regex-extracted tokens; no semantic judgment, identical input -> identical output"
+    },
+    {
+      "id": "RISK_FREE",
+      "weight": 0.25,
+      "blocking": true,
+      "input": "same PROMPT bodies as veo_scan (also the VEO ПРОМПТ block)",
+      "compute": "run VEO_RISKS regex list (hands/fingers, child, organ-carries-action, montage terms, exact body count, mirror, liquid/shatter, contradictory camera terms, eyes/teeth close-up); sub=0 if any hit else 1",
+      "deterministic_because": "regex membership test only; loop.py already implements it and it never hallucinates (unlike the model critic)"
+    },
+    {
+      "id": "SHOT_COUNT",
+      "weight": 0.10,
+      "blocking": true,
+      "input": "count of PROMPT: lines (or VEO ПРОМПТ blocks)",
+      "compute": "n = integer count; sub=1 if 1 <= n <= 7 else 0",
+      "deterministic_because": "integer count of regex matches; no model, no ambiguity"
+    },
+    {
+      "id": "PROMPT_LENGTH",
+      "weight": 0.15,
+      "blocking": true,
+      "input": "character length of each prompt body (prefix/whitespace trimmed)",
+      "compute": "sub=1 if every prompt length in [40,450] else 0",
+      "deterministic_because": "string length + integer range compare; fully reproducible"
+    },
+    {
+      "id": "PHYSICAL_VERB",
+      "weight": 0.20,
+      "blocking": false,
+      "input": "verb tokens per prompt",
+      "lexicon": {
+        "motion_allowlist": ["run","walk","jump","climb","fall","lift","turn","push","pull","spin","sit","stand","carry","drop","pour","splash","shatter","drift","crawl","swing","roll","step","lean","grab","throw","catch"],
+        "abstract_blocklist": ["show","feel","suggest","represent","symbolize","express","convey","embody","imply","reflect","mean","evoke","portray","signify"]
+      },
+      "compute": "m = motion hits, a = abstract hits; if m==0 and a>0 -> 0; if m>0 and a==0 -> 1; else clamp(m/(m+a),0,1)",
+      "deterministic_because": "closed-set dictionary membership over tokens; the lexicon is fixed data, not a model inference"
+    },
+    {
+      "id": "SINGLE_ANGLE",
+      "weight": 0.10,
+      "blocking": false,
+      "input": "camera/plan terms per prompt",
+      "lexicon": {
+        "camera_terms": ["close-up","wide","medium-shot","over-the-shoulder","low-angle","high-angle","aerial","bird's-eye","eye-level","dutch","static","push-in","pull-out","tracking","pan","tilt","pov","handheld","steadicam","crane"]
+      },
+      "compute": "d = distinct camera terms per prompt (max over prompts); sub = clamp(1 - 0.5*max(0,d-1), 0, 1); d==1 -> 1, d==2 -> 0.5, d>=3 -> 0",
+      "deterministic_because": "token dictionary count per prompt; fixed lexicon, deterministic tally"
+    }
+  ],
+  "blocking_set": ["SUBJECT_VERBATIM", "RISK_FREE", "SHOT_COUNT", "PROMPT_LENGTH"],
+  "scoring_weights_sum": 0.30,
+  "blocking_weights_sum": 0.70
+}

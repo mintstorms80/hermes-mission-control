@@ -1,0 +1,45 @@
+{
+  "stamp": "20261014-0159",
+  "steps": {
+    "measure": 0,
+    "drift": 0,
+    "rulecoverage": 0,
+    "propose": 0,
+    "ledger": 0
+  },
+  "candidates": [
+    {
+      "id": "ea7876d599633afc",
+      "target_file": "selftest",
+      "change": "dedupe test",
+      "acceptance_cmd": "python -B tests/verify_all.py",
+      "rollback_cmd": "cp -f selftest.pre-si-cp013 selftest",
+      "expected_gain": "dedupe test",
+      "risk": "low",
+      "go_required": true
+    },
+    {
+      "id": "016728f805358c84",
+      "target_file": "",
+      "change": "",
+      "acceptance_cmd": "python -B tests/verify_all.py",
+      "rollback_cmd": "cp -f .pre-si-cp013 ",
+      "expected_gain": "",
+      "risk": "low",
+      "go_required": true
+    },
+    {
+      "id": "12fb73dde3363cfb",
+      "target_file": "",
+      "change": "",
+      "acceptance_cmd": "python -B tests/verify_all.py",
+      "rollback_cmd": "cp -f .pre-si-cp013 ",
+      "expected_gain": "",
+      "risk": "low",
+      "go_required": true
+    }
+  ],
+  "sigma_max": 4.1549,
+  "drift": 0,
+  "coverage": "116/126"
+}

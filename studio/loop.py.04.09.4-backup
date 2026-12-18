@@ -1,0 +1,1439 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Generator-evaluator loop for the local Hermes / OmniRoute stack.
+
+  Writer model  drafts
+  Critic model  scores it against a rubric and returns structured JSON
+  Writer model  revises using the blocking notes first
+  repeat until the weighted score clears the threshold, or the round cap hits
+
+The critic is deliberately a DIFFERENT model family from the writer. A model
+cannot reliably find its own blind spots - that is the entire point of the loop,
+and the one rule that should not be relaxed.
+
+Everything runs against one OpenAI-compatible endpoint (OmniRoute on
+http://localhost:20128/v1 by default), so a single key reaches every model.
+
+Standard library only.
+
+Usage
+-----
+  python loop.py --topic "why local agents beat cloud agents" --domain video
+  python loop.py --topic "add retry logic to the uploader" --domain code
+  python loop.py --topic "..." --writer auto/claude-sonnet --critic auto/gemini
+  python loop.py --list-models
+  python loop.py --topic "..." --dry-run
+"""
+
+import argparse
+import datetime as dt
+import errno
+import json
+import os
+import pathlib
+import re
+import sqlite3
+import sys
+import time
+import urllib.error
+import urllib.request
+import uuid
+
+HERE = pathlib.Path(__file__).resolve().parent
+RUBRICS_PATH = HERE / "rubrics.json"
+RUNS_DB = HERE / "runs.db"
+# 2026-08-16: hard cap on how long ONE iteration pass may take. The
+# per-call --timeout (default 120s) only bounds a single model request; a
+# pass with a writer truncation-retry plus two critic attempts can stack
+# to ~480s, and if the router stops answering it hangs until the process
+# is killed - exactly how orphan "running" rows accumulate. This puts a
+# ceiling on the whole pass: past it the run is closed as TIMEOUT instead
+# of being left running forever.
+ITERATION_TIMEOUT = int(os.environ.get("HMC_ITERATION_TIMEOUT", "300"))
+
+# 2026-08-16 TikTok Caption & Hashtag KIT: the Writer must FINISH every run
+# with a publish-ready caption+hashtag block (not just the video script) so
+# the dashboard can offer one-click copy. Instructed in the Writer system
+# prompt because a rule the model never sees can never be followed; the UI
+# reads this exact heading back out of the saved artifact.
+TIKTOK_KIT_HEADING = "### TIKTOK PUBLISHING KIT"
+TIKTOK_KIT_MANDATE = (
+    "PUBLISHING OUTPUT (mandatory, every run):\n"
+    "End every generated script with a dedicated Markdown section under a line"
+    " that reads exactly `### TIKTOK PUBLISHING KIT`. Fill it with"
+    " publish-ready TikTok metadata derived from THIS brief; replace every"
+    " `< ... >` placeholder with a concrete keyword/term. Template to append:\n\n"
+    "### TIKTOK PUBLISHING KIT\n"
+    "**SEO Title (On-screen):** < exact keyword >\n"
+    "**Description:** < 1-2 engaging lines including sub-queries >\n"
+    "**Hashtags:** < primary #hashtag + 4-6 high-potential LSI #hashtags >\n"
+    "\n"
+    "This block is publishing metadata, NOT part of the render - keep it"
+    " below the last VEO ПРОМПТ block, separate from the shot prompts."
+)
+
+
+class IterationTimeout(RuntimeError):
+    """Raised when a single generation/audit pass exceeds ITERATION_TIMEOUT."""
+
+DEFAULT_BASE = os.environ.get("HMC_ROUTER_URL", "http://localhost:20128/v1")
+KEY_ENV = "HERMES_CUSTOM_OMNY_ROUTE_API_KEY"
+
+# 2026-08-16: direct/OpenRouter fallback, mirrors server.py's _router_call.
+# When OmniRoute isn't running, urlopen raises WinError 10061 on Windows /
+# ECONNREFUSED on POSIX, and previously that killed the whole generator-
+# evaluator round at 0 instead of trying anything else. FALLBACK_BASE/
+# FALLBACK_KEY_ENV send the same request straight to OpenRouter (or another
+# OpenAI-compatible endpoint) instead.
+FALLBACK_BASE = os.environ.get("HMC_FALLBACK_ROUTER_URL", "https://openrouter.ai/api/v1")
+FALLBACK_KEY_ENV = "OPENROUTER_API_KEY"
+
+# 2026-08-30: --provider / HMC_PROVIDER promotes OpenRouter from an unreachable-
+# router fallback to a first-class selectable source. The transport-layer fix
+# (FALLBACK_BASE used when OmniRoute is down) is unchanged; this only adds a
+# way to *choose* OpenRouter when OmniRoute is alive but undesirable (e.g. to
+# use free minimax models that OmniRoute doesn't proxy). Resolved in main()
+# by rewriting args.base before run() or list_models ever see it, so the rest
+# of the loop still talks to one transport at a time.
+PROVIDER_CHOICES = ("auto", "omniroute", "openrouter")
+
+# 2026-08-29: opt-in NVIDIA fallback. Only used when the operator explicitly
+# sets HMC_FALLBACK_NVIDIA_MODEL (e.g. deepseek-ai/deepseek-v4-flash-0813).
+# Off by default so the gemini-critic rule stays intact unless the operator
+# chooses a non-gemini critic intentionally. NVIDIA has no gemini model.
+NVIDIA_BASE = "https://integrate.api.nvidia.com/v1"
+NVIDIA_KEY_ENV = "HERMES_CUSTOM_NVIDIA_API_KEY"
+NVIDIA_FALLBACK_MODEL = os.environ.get("HMC_FALLBACK_NVIDIA_MODEL", "")
+
+
+def _key_env_for_url(url):
+    """Map a provider URL back to the env var that holds its API key.
+
+    OmniRoute uses KEY_ENV; OpenRouter's domain uses OPENROUTER_API_KEY so
+    that --base https://openrouter.ai/api/v1 actually sends a bearer token
+    instead of an empty one (the root cause of the 'OpenRouter error').
+    """
+    if "openrouter.ai" in url:
+        return "OPENROUTER_API_KEY"
+    if "integrate.api.nvidia.com" in url:
+        return NVIDIA_KEY_ENV
+    return KEY_ENV
+
+
+def _is_router_unreachable(exc):
+    """True only for "nothing is listening on that port" (WinError 10061 /
+    ECONNREFUSED) - NOT for a reachable router answering with an HTTP error
+    or garbage. Only the former should fall back."""
+    reason = getattr(exc, "reason", exc)
+    if isinstance(reason, ConnectionRefusedError):
+        return True
+    if isinstance(reason, OSError):
+        if getattr(reason, "winerror", None) == 10061:
+            return True
+        if getattr(reason, "errno", None) == errno.ECONNREFUSED:
+            return True
+    text = str(reason).lower()
+    return "10061" in text or "actively refused" in text or "connection refused" in text
+
+# Used only for the same-family warning; the loop still runs if you override.
+FAMILIES = {
+    "claude": "anthropic", "anthropic": "anthropic", "cc/": "anthropic",
+    "gemini": "google", "google": "google", "gemma": "google", "antigravity": "google",
+    "gpt": "openai", "openai": "openai",
+    "deepseek": "deepseek", "grok": "xai", "x-ai": "xai",
+    "kimi": "moonshot", "moonshot": "moonshot", "kmc/": "moonshot",
+    "glm": "zhipu", "z-ai": "zhipu", "zai": "zhipu",
+    "minimax": "minimax", "qwen": "qwen", "nemotron": "nvidia", "mimo": "xiaomi",
+    # 2026-09-04: liquid LFM 2.5-2.6B is the current default critic
+    # (writer = minimax/minimax-m3:free); without an entry here
+    # family_of() returns "unknown" and the same-family self-agreement
+    # warning on line 953 silently no-ops, which masks a real class
+    # of future bug (writer + critic both unmapped -> operator never
+    # sees the warning). Liquid is its own family, distinct from
+    # every other model in this map.
+    "liquid": "liquid", "lfm": "liquid",
+}
+
+FALLBACK_RUBRICS = {
+    "version": 0,
+    "domains": {
+        "generic": {
+            "label": "Generic", "threshold": 8.0, "max_rounds": 3,
+            "output_hint": "A complete, concrete deliverable.",
+            "axes": [
+                {"id": "quality", "label": "Quality", "weight": 0.5, "blocking": False,
+                 "guidance": "Is it specific, correct and useful?"},
+                {"id": "completeness", "label": "Completeness", "weight": 0.5, "blocking": True,
+                 "guidance": "Does it fully answer the brief with nothing left as a placeholder?"},
+            ],
+        }
+    },
+}
+
+
+# --------------------------------------------------------------------------
+# Router client
+# --------------------------------------------------------------------------
+
+class RouterError(RuntimeError):
+    pass
+
+
+def _fallback_url(url):
+    """Rewrite a DEFAULT_BASE-rooted URL to the same path against
+    FALLBACK_BASE. Returns None if `url` isn't pointed at DEFAULT_BASE (the
+    caller already overrode --base to something else -- there's nothing
+    sensible to fall back to)."""
+    local = DEFAULT_BASE.rstrip("/")
+    if not url.startswith(local):
+        return None
+    return FALLBACK_BASE.rstrip("/") + url[len(local):]
+
+
+def _request_once(url, key, payload, method, timeout):
+    """Single HTTP attempt. Raises urllib.error.URLError/HTTPError straight
+    through (untranslated) so the caller can decide whether to fall back;
+    RouterError is only raised here for a response that DID arrive but was
+    unusable (empty body, non-JSON garbage)."""
+    headers = {"Content-Type": "application/json"}
+    if key:
+        headers["Authorization"] = "Bearer " + key
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode("utf-8", "replace")
+    if not raw.strip():
+        raise RouterError(
+            "model '%s' returned an EMPTY body with HTTP 200.\n"
+            "The alias exists in /v1/models but the route behind it is dead.\n"
+            "Use a concrete model id instead of an auto/* alias."
+            % (payload or {}).get("model", "?"))
+    try:
+        return json.loads(raw)
+    except ValueError:
+        # Some routes answer with an SSE stream even when stream was not asked for.
+        if raw.lstrip().startswith("data:"):
+            merged, usage, finish_reason = [], {}, ""
+            for line in raw.splitlines():
+                line = line.strip()
+                if not line.startswith("data:"):
+                    continue
+                chunk = line[5:].strip()
+                if chunk in ("", "[DONE]"):
+                    continue
+                try:
+                    obj = json.loads(chunk)
+                except ValueError:
+                    continue
+                # A streamed reply's usage rides in on whichever chunk
+                # carries it - usually the last one, not every one. This
+                # used to be discarded outright ("usage": {} hardcoded),
+                # which is why every streamed call logged 0 in / 0 out
+                # even on a real score: OmniRoute's own call_logs showed
+                # 1446 in / 1843 out for a 3.95/10 FAIL on 11.08 - a real
+                # measurement, not noise, that this function was throwing
+                # away before loop.py ever saw it. Same fix for
+                # finish_reason: without it, a truncated streamed writer
+                # draft would never trip the "OUTPUT WAS CUT OFF" retry.
+                if obj.get("usage"):
+                    usage = obj["usage"]
+                for ch in obj.get("choices", []):
+                    piece = (ch.get("delta") or {}).get("content")
+                    if piece:
+                        merged.append(piece)
+                    fr = ch.get("finish_reason")
+                    if fr:
+                        finish_reason = fr
+            if merged:
+                return {"choices": [{"message": {"role": "assistant",
+                                                 "content": "".join(merged)},
+                                      "finish_reason": finish_reason}],
+                        "usage": usage}
+        raise RouterError(
+            "model '%s' returned non-JSON (%d bytes). First 400 characters:\n%s"
+            % ((payload or {}).get("model", "?"), len(raw), raw[:400]))
+
+
+# 2026-08-17: Round 0 Instant Escalation fix. Before this, a single transient
+# failure - WinError 10061 mid-restart, a socket timeout, or the router
+# answering with truncated/non-JSON garbage - propagated out of _request() on
+# the very first attempt and killed the round immediately (recorded upstream
+# as an instant escalation/failure instead of a real evaluation). Transient
+# failures now get up to MAX_ROUTER_ATTEMPTS tries with exponential backoff
+# before _request() gives up; only a genuine HTTP error response (the server
+# IS answering, just with a real status code) is NOT retried, since retrying
+# an identical request against a live endpoint would not change a 4xx/5xx.
+MAX_ROUTER_ATTEMPTS = 3
+ROUTER_RETRY_BACKOFF_BASE = 1.5  # seconds; attempts wait 1.5s, 3s, ...
+
+
+def _request(url, payload=None, method="POST", timeout=300):
+    """Mirrors server.py's _router_call: when DEFAULT_BASE (OmniRoute) isn't
+    listening -- WinError 10061 / ECONNREFUSED -- falls back directly against
+    FALLBACK_BASE instead of raising and killing the round at 0. A reachable
+    router answering with an HTTP error is NOT retried -- only "nothing is
+    listening" / timeouts / garbled responses are, and those get
+    MAX_ROUTER_ATTEMPTS attempts with exponential backoff before giving up.
+    """
+    key = os.environ.get(_key_env_for_url(url), "")
+    last_err = None
+    for attempt in range(1, MAX_ROUTER_ATTEMPTS + 1):
+        try:
+            return _request_once(url, key, payload, method, timeout)
+        except urllib.error.HTTPError as e:
+            # The server answered with a real status - not transient, do not retry.
+            body = e.read().decode("utf-8", "replace")[:600]
+            raise RouterError("HTTP %s from %s\n%s" % (e.code, url, body))
+        except urllib.error.URLError as e:
+            fb_url = _fallback_url(url) if _is_router_unreachable(e) else None
+            if not fb_url:
+                # Unreachable custom --base, or a timeout rather than a clean
+                # refusal: retry the SAME url with backoff below.
+                last_err = RouterError(
+                    "cannot reach %s (%s)\n"
+                    "Is OmniRoute running? Start Hermes, or set HMC_ROUTER_URL." % (url, e.reason))
+            else:
+                print("WARNING: OmniRoute unreachable at %s (%s) - falling back to %s"
+                      % (url, e.reason, fb_url), file=sys.stderr)
+                fb_key = os.environ.get(FALLBACK_KEY_ENV, key)
+                try:
+                    return _request_once(fb_url, fb_key, payload, method, timeout)
+                except urllib.error.HTTPError as e2:
+                    body = e2.read().decode("utf-8", "replace")[:600]
+                    raise RouterError("HTTP %s from %s\n%s" % (e2.code, fb_url, body))
+                except urllib.error.URLError as e2:
+                    last_err = RouterError(
+                        "cannot reach fallback %s either (%s)" % (fb_url, e2.reason))
+                except RouterError as e2:
+                    last_err = e2
+        except RouterError as e:
+            # _request_once raised for an empty/non-JSON body on a server
+            # that DID answer - often a transient mid-restart hiccup.
+            last_err = e
+
+        if attempt < MAX_ROUTER_ATTEMPTS:
+            wait = ROUTER_RETRY_BACKOFF_BASE * (2 ** (attempt - 1))
+            print("WARNING: attempt %d/%d for %s failed (%s) - retrying in %.1fs"
+                  % (attempt, MAX_ROUTER_ATTEMPTS, url, last_err, wait), file=sys.stderr)
+            time.sleep(wait)
+
+    raise last_err
+
+
+def list_models(base):
+    data = _request(base.rstrip("/") + "/models", method="GET", timeout=30)
+    return [m.get("id") for m in data.get("data", []) if m.get("id")]
+
+
+def chat(base, model, messages, temperature=0.7, max_tokens=8000, timeout=300):
+    payload = {"model": model, "messages": messages,
+               "temperature": temperature, "max_tokens": max_tokens}
+    t0 = time.time()
+    try:
+        data = _request(base.rstrip("/") + "/chat/completions", payload, timeout=timeout)
+    except RouterError:
+        # Opt-in NVIDIA fallback (operator must set HMC_FALLBACK_NVIDIA_MODEL).
+        # Only triggers when both OmniRoute and OpenRouter are unreachable.
+        if NVIDIA_FALLBACK_MODEL and base.rstrip("/") in (DEFAULT_BASE.rstrip("/"), FALLBACK_BASE.rstrip("/")):
+            print("WARNING: primary routers failed - trying NVIDIA fallback (%s)" % NVIDIA_FALLBACK_MODEL,
+                  file=sys.stderr)
+            nv_payload = dict(payload)
+            nv_payload["model"] = NVIDIA_FALLBACK_MODEL
+            data = _request(NVIDIA_BASE.rstrip("/") + "/chat/completions", nv_payload, timeout=timeout)
+        else:
+            raise
+    choices = data.get("choices") or []
+    if not choices:
+        raise RouterError("no choices returned by %s" % model)
+    text = (choices[0].get("message") or {}).get("content") or ""
+    usage = dict(data.get("usage") or {})
+    usage["elapsed_s"] = round(time.time() - t0, 2)
+    # Cyrillic costs far more tokens per character than English, so hitting the
+    # output cap mid-script is routine rather than exceptional. The caller needs
+    # to know, otherwise a half-written draft reaches the critic as if complete.
+    usage["finish_reason"] = choices[0].get("finish_reason") or ""
+    return text, usage
+
+
+def family_of(model):
+    m = (model or "").lower()
+    for token, fam in FAMILIES.items():
+        if token in m:
+            return fam
+    return "unknown"
+
+
+# --------------------------------------------------------------------------
+# Prompts
+# --------------------------------------------------------------------------
+
+def writer_system(domain_cfg, domain):
+    # A domain may point at a markdown framework file, or carry the prompt inline.
+    # The file wins: a 300-line methodology is far easier to maintain as markdown
+    # than as an escaped JSON string. Neither lives in this module.
+    ref = domain_cfg.get("system_prompt_file")
+    if ref:
+        path = (HERE / ref) if not os.path.isabs(ref) else pathlib.Path(ref)
+        try:
+            body = path.read_text(encoding="utf-8").strip()
+        except OSError as exc:
+            print("WARNING: system_prompt_file %s unreadable (%s)" % (ref, exc),
+                  file=sys.stderr)
+            body = ""
+        if body:
+            extra = (domain_cfg.get("system_prompt_suffix") or "").strip()
+            prompt = body + ("\n\n" + extra if extra else "")
+            # 2026-08-16: high-score reference patterns. If the VEO-feasibility KB
+            # exists (knowledge/VEO-FEASIBLE-FEATS.md next to the project root), it
+            # carries the motion structure, subject-persistence and
+            # zero-human-interaction constraints proven by the only measured PASS
+            # (run 32cc09e984ae, veo_feasible 9.0). Strictly code them into the
+            # Writer so the model emulates the winning skeleton rather than drifting.
+            kb = (HERE.parent / "knowledge" / "VEO-FEASIBLE-FEATS.md")
+            if kb.is_file():
+                try:
+                    kb_text = kb.read_text(encoding="utf-8").strip()
+                except OSError as exc:
+                    print("WARNING: VEO-FEASIBLE-FEATS.md unreadable (%s)" % exc,
+                          file=sys.stderr)
+                    kb_text = ""
+                if kb_text:
+                    prompt = (
+                        prompt
+                        + "\n\n### HIGH-SCORE REFERENCE PATTERNS (>4.2)\n"
+                        "The reference prompts below are the ONLY measured PASS in "
+                        "this project (veo_feasible 9.0, arc_integrity 9.0). "
+                        "STRICTLY EMULATE their motion structure and subject "
+                        "persistence: repeat the exact subject block VERBATIM in "
+                        "every shot (only the predicate varies), tell progress "
+                        "through eyes and micro-movements under constant warm "
+                        "light, and enforce ZERO human interaction - no hands, no "
+                        "fingers, no person, no second body. Hook must stay <= 15% "
+                        "of total duration. These constraints are not optional.\n\n"
+                        + kb_text
+                    )
+            # 2026-08-16 SEO anchor: a per-run system suffix rides in via
+            # HMC_WRITER_SUFFIX (set by the server for nightly-cron runs so the
+            # searchable keyword lands on-screen in shot 1). Optional - absent
+            # for ordinary manual runs.
+            seo = os.environ.get("HMC_WRITER_SUFFIX", "").strip()
+            if seo:
+                prompt = prompt + "\n\n" + seo
+            # 2026-08-16 LSI auto-suggest cluster injection (Trends tab -> Writer):
+            # when the server feeds a comma-separated list of related auto-suggest
+            # terms via HMC_KEYWORD_CLUSTER (primary keyword in HMC_PRIMARY_KEYWORD),
+            # mandate TikTok LSI SEO weaving into Shot 1 on-screen text, the video
+            # description, and hashtags. Absent for ordinary manual runs.
+            lcli = os.environ.get("HMC_KEYWORD_CLUSTER", "").strip()
+            if lcli:
+                prim = os.environ.get("HMC_PRIMARY_KEYWORD", "").strip() or None
+                tmpl = ("TIKTOK LSI SEO MANDATE: Primary keyword is {term}. "
+                        "Seamlessly weave these related auto-suggest terms into "
+                        "Shot 1 visual text, video description, and hashtags: {cluster}.")
+                rule = tmpl.format(term=(prim or "the topic"), cluster=lcli)
+                prompt = prompt + "\n\n" + rule
+            # 2026-08-16 TikTok Caption & Hashtag KIT: unconditional - every
+            # run, not only SEO/LSI cron runs, ends with the publishing block.
+            prompt = prompt + "\n\n" + TIKTOK_KIT_MANDATE
+            return prompt
+
+    custom = domain_cfg.get("system_prompt")
+    if custom and custom.strip():
+        return custom
+    return (
+        "You are the Writer in a two-model review loop. Another model from a "
+        "different family will score your work against a fixed rubric and send it "
+        "back with notes.\n\n"
+        "Domain: %s.\n"
+        "Expected output: %s\n\n"
+        "Rules:\n"
+        "- Produce the deliverable itself. No preamble, no 'here is', no summary "
+        "of what you are about to do.\n"
+        "- Be concrete. Every placeholder is a defect.\n"
+        "- State anything you could not verify as an explicit assumption at the end, "
+        "under a '## Assumptions' heading. Do not invent facts to fill gaps.\n"
+        "- Output markdown. Start with a single '# ' title line."
+        % (domain_cfg.get("label", domain), domain_cfg.get("output_hint", ""))
+    )
+
+
+def critic_system(domain_cfg):
+    axes = domain_cfg["axes"]
+    lines = []
+    for a in axes:
+        lines.append(
+            "  %-14s weight %.2f%s\n      %s"
+            % (a["id"], a["weight"], "  [BLOCKING]" if a.get("blocking") else "", a["guidance"])
+        )
+    axis_ids = ", ".join('"%s": 0' % a["id"] for a in axes)
+    return (
+        "You are the Critic in a two-model review loop. You did not write the draft "
+        "and you have no stake in defending it. Your job is to find what is actually "
+        "wrong, not to be encouraging.\n\n"
+        "Score the draft on each axis from 1 to 10.\n\n"
+        "AXES:\n%s\n\n"
+        "A blocking axis scoring below its stated floor fails the whole draft regardless of the "
+        "weighted total.\n\n"
+        "Calibration: 5 is competent-but-unremarkable. Reserve 9 and 10 for work you "
+        "would ship unchanged. If you find yourself giving everything 8, you are not "
+        "reading closely enough.\n\n"
+        # 11.08: four consecutive real (non-transport-dropped) runs against three
+        # unrelated drafts all returned veo_feasible=4.0, arc_integrity=3.0,
+        # hook=5.0 - including a draft deliberately written with a hand burning
+        # in a close-up AND the payoff revealed in the middle beat, where the
+        # verdict prose correctly named both defects while the numbers stayed
+        # identical to two clean, unrelated drafts. The model was analysing the
+        # text and then writing a number disconnected from that analysis - most
+        # likely because the old schema asked for "scores" before the reasoning
+        # that should justify them, so nothing forced the two to agree. This
+        # paragraph plus the reordered schema below (issues stated BEFORE the
+        # number) is the fix; re-run the same extreme draft to confirm it moved.
+        "CONSISTENCY RULE - read before you answer, this is the actual defect being "
+        "fixed here: your numeric scores must follow FROM the blocking_issues you are "
+        "about to list, not sit next to them unrelated. If you name a hand, finger, or "
+        "other anatomy inside a PROMPT line, veo_feasible should score noticeably lower "
+        "than a draft with no such issue - treat it as a real deduction, not a hard "
+        "ceiling. If you say the middle beat reveals the payoff, arc_integrity should "
+        "score noticeably lower for the same reason. Writing the correct defect in prose "
+        "and then giving it the same number as a draft with no defect is the failure mode "
+        "being tested for; a minor, isolated instance of either issue in an otherwise "
+        "solid draft does not have to sink the axis - weigh severity, don't just veto on "
+        "sight.\n\n"
+        "Respond with ONE JSON object and nothing else. No markdown fence, no commentary. "
+        "List the concrete issues FIRST, then let scores follow from them - do not "
+        "reorder the fields below:\n"
+        "{\n"
+        '  "blocking_issues": ["at most 5, one sentence each, quotes the offending line"],\n'
+        '  "improvements": ["at most 3, one sentence each"],\n'
+        '  "verdict": "one sentence",\n'
+        '  "scores": {%s}\n'
+        "}" % ("\n".join(lines), axis_ids)
+    )
+
+
+VEO_RISKS = [
+    (r"\b(hand|hands|finger|fingers|palm|wrist)\b", "ръка/пръсти"),
+    (r"\b(child|baby|infant|toddler|kid)\b", "дете"),
+    (r"\b(ears?\s+(perk|twitch|flick)|eyes?\s+(widen|narrow)|nostrils?\s+flare)\b",
+     "орган носи действието"),
+    (r"\b(dissolve|cut to|flashback|montage|jump cut|zoom in)\b", "монтажен термин"),
+    (r"\b(two|three|four|five|six|seven|\d+)\s+"
+     r"(dogs|cats|people|men|women|birds|children|puppies|kittens)\b", "точен брой тела"),
+    (r"\b(mirror|reflection in)\b", "огледало"),
+    (r"\b(splash|splashing|pouring|shatter|shattering)\b", "течност/чупене"),
+    (r"\bextreme close-?up\b", "extreme close-up"),
+    # 2026-08-18: рубриката (veo_feasible guidance) изрично изброява "teeth or
+    # eyes in extreme close-up" и "text or logos or lettering inside the
+    # frame, real brands or real people" като рискови категории, но нито една
+    # от двете имаше regex до момента. Измерено срещу runs.db: критикът е
+    # флагвал очи/зъби-в-close-up в 45 рунда, съществуващият regex е хванал 2
+    # от тях (само буквалното "extreme close-up"); лого/бранд/надпис е
+    # флагван в 2 рунда, хванат в 0. И двете затова се добавят тук, а не в
+    # SCRIPT-ENGINE-v1.md - правилото вече стоеше в рубриката и не държеше
+    # без код зад него, същата причина, поради която subject-verbatim и
+    # hook-window вече са в structure_scan(), не в прозата.
+    (r"(close-?up[^.\n]{0,60}\b(eyes?|teeth)\b)|(\b(eyes?|teeth)\b[^.\n]{0,60}close-?up)",
+     "очи/зъби в close-up"),
+    (r"\b(logo|brand name|trademark|storefront sign|street sign|lettering|"
+     r"nameplate|signage)\b", "лого/текст/бранд в кадъра"),
+]
+
+
+def veo_scan(draft):
+    """Deterministic risk check on the PROMPT lines only.
+
+    The critic scores consistently but explains badly - it cited a Yorkie that
+    was never in the script. Regex cannot hallucinate. This replaces the safety
+    axis, which returned 8.0 on every run for two days and never once
+    distinguished anything.
+    """
+    # Two output shapes: the old multi-shot form (PROMPT: per beat) and the
+    # Step 10 single-shot form (one block under "VEO ПРОМПТ"). Scanning the
+    # wrong one silently reports "clean" on an unscanned script.
+    bodies = re.findall(r"^\s*PROMPT:\s*(.+)$", draft, re.M)
+    block = re.search(r"VEO ПРОМПТ[^\n]*\n(.*?)(?=\n\s*▸|\Z)", draft, re.S)
+    if block:
+        bodies.append(re.sub(r"```", " ", block.group(1)))
+    hits = []
+    for body in bodies:
+        for pat, label in VEO_RISKS:
+            found = re.search(pat, body, re.I)
+            if found:
+                hits.append((label, found.group(0)))
+    return hits
+
+
+def _lcs_words(a, b):
+    """Longest contiguous run of identical words. Prompts are ~60 words, so the
+    O(n*m) table is free and the answer is exact."""
+    if not a or not b:
+        return 0
+    prev = [0] * (len(b) + 1)
+    best = 0
+    for i in range(1, len(a) + 1):
+        cur = [0] * (len(b) + 1)
+        for j in range(1, len(b) + 1):
+            if a[i - 1] == b[j - 1]:
+                cur[j] = prev[j - 1] + 1
+                if cur[j] > best:
+                    best = cur[j]
+        prev = cur
+    return best
+
+
+MIN_SHARED_SUBJECT_WORDS = int(os.environ.get("HERMES_MIN_SHARED_WORDS", "8"))
+PLACEHOLDERS = (r"\[X\]", r"\[Y\]", r"\[Z\]", r"\[ред\s*\d", r"\[текста на",
+                r"\[английски", r"\[твърдение\]", r"\[един ред\]", r"\[категория\]")
+
+
+def structure_scan(draft):
+    """Deterministic checks for the rules drafts break most often.
+
+    All of them live in SCRIPT-ENGINE-v1.md already - stated, bolded, and in a
+    checklist (lines 190, 258, 351). Eight consecutive drafts broke them anyway.
+    A rule written in a 43KB prompt and never verified is decoration; the only
+    veto that has ever actually fired in this project is veo_scan's regex, not
+    a model axis. So these move from prose into code, the same way.
+
+    Deliberately NOT checked here: "abstract hook text". There is no
+    non-arbitrary way to judge abstractness with a regex, and a check that
+    guesses is worse than none - it teaches you to ignore the veto.
+
+    Also not checked: the 15%-of-duration hook rule. The rubric says 15%; the
+    output template says [0.0-3.0s] of a 10s clip, which is 30%. Those two
+    contradict each other, so enforcing either would be enforcing a coin flip.
+    That contradiction is a real finding and belongs in the rubric, not here.
+    """
+    hits = []
+
+    # 1. Hook window. Rubric and template agree on 2-3s, so this one is safe.
+    spans = re.findall(
+        r"\[\s*(\d+(?:[.,]\d+)?)\s*[–—-]\s*(\d+(?:[.,]\d+)?)\s*s\s*\]", draft)
+    if spans:
+        try:
+            hook_end = float(spans[0][1].replace(",", "."))
+            if hook_end > 3.0:
+                hits.append(("кука над 3s", "%.1fs" % hook_end))
+            elif hook_end < 2.0:
+                hits.append(("кука под 2s", "%.1fs" % hook_end))
+        except ValueError:
+            pass
+
+    # 2. The subject reference string must be copied word for word between
+    #    shots. "мъж с червено яке" in beat 1 and "младият мъж" in beat 2 is a
+    #    different subject as far as the generator is concerned.
+    #    2026-08-27 (v3.3 / MiniMax H3, Стъпка 5.5): a continuous-shot draft
+    #    carries ONE master video prompt plus ONE master audio prompt. There
+    #    are no beats to copy between, so comparing video against audio
+    #    manufactured a "субектът не е дословен" veto on every MiniMax draft.
+    #    The engine mandates `генератор: MiniMax H3` on the header line; use
+    #    it as the exemption key. veo_scan still scans BOTH master lines.
+    header_line = draft.splitlines()[0] if draft else ""
+    if "minimax" in header_line.lower():
+        prompts = []
+    else:
+        prompts = re.findall(r"^\s*PROMPT:\s*(.+)$", draft, re.M)
+    if len(prompts) >= 2:
+        first = re.findall(r"\w+", prompts[0].lower(), re.U)
+        for i, p in enumerate(prompts[1:], start=2):
+            shared = _lcs_words(first, re.findall(r"\w+", p.lower(), re.U))
+            if shared < MIN_SHARED_SUBJECT_WORDS:
+                hits.append(("субектът не е дословен (кадър %d)" % i,
+                             "%d общи думи" % shared))
+
+    # 3. An unfilled template is not a draft.
+    for pat in PLACEHOLDERS:
+        found = re.search(pat, draft)
+        if found:
+            hits.append(("незапълнен шаблон", found.group(0)))
+            break
+
+    return hits
+
+
+def strip_publishing_kit(text):
+    """Cut the trailing `### TIKTOK PUBLISHING KIT` metadata block out of a
+    draft. The KIT (SEO keyword / description / hashtags) is publishing
+    metadata, not the video script: it must never feed veo_scan (a hashtag
+    like #hands or #dogs would trip a regex veto) nor the critic's script
+    scoring. Runs without a KIT pass through untouched."""
+    idx = (text or "").find(TIKTOK_KIT_HEADING)
+    if idx == -1:
+        return text
+    return text[:idx].rstrip()
+
+
+def _numbered(text, salt=""):
+    """Line-number the draft so the router cannot content-hash it away.
+
+    The bytes differ on every line; the meaning does not. The salt matters
+    when the SAME draft is scored twice (--draft-file): identical bytes hash
+    identically and the router substitutes a reference every single time.
+    Proven by three consecutive identical sends, all refused."""
+    body = "\n".join("%03d| %s" % (i, ln)
+                      for i, ln in enumerate(text.splitlines(), 1))
+    if salt:
+        body += "\n000| <!-- transport salt %s - not part of the script -->" % salt
+    return body
+
+
+def revise_prompt(critique, scores, veto_hits=None):
+    # 2026-08-19: veto_hits are the regex/structure findings (veo_scan() +
+    # structure_scan()) that force passed=False in the round loop. Before this,
+    # only critique["blocking_issues"] (the critic's own prose) reached the
+    # writer here - the deterministic vetoes were stored in the DB and printed
+    # to the console, but never shown to the model that needed to fix them.
+    # Measured evidence: run fee63862 hit "regex: орган носи действието" on
+    # rounds 1, 2 AND 3 - the same violation, never corrected, because the
+    # writer was never told about it. These go first and are marked as
+    # measured, not judged, per the same reasoning as their own code comments
+    # ("regex: ... replaces the old safety axis... measured, not judged").
+    blocking = critique.get("blocking_issues") or []
+    improvements = (critique.get("improvements") or [])[:5]
+    weak = sorted(scores.items(), key=lambda kv: kv[1])[:3]
+    weak_txt = ", ".join("%s=%s" % (k, v) for k, v in weak)
+    parts = ["Your draft was reviewed. Revise it.", "", "Weakest axes: " + weak_txt, ""]
+    if veto_hits:
+        parts.append("MEASURED VIOLATIONS - these are pattern matches on your own "
+                      "text, not a model's opinion. They WILL veto again if the "
+                      "exact word/phrase is still present anywhere in the revision:")
+        parts += ["  - %s: found %r" % (lbl, frag) for lbl, frag in veto_hits]
+        parts.append("")
+    if blocking:
+        parts.append("MUST FIX - these veto the draft:")
+        parts += ["  - " + str(b) for b in blocking]
+        parts.append("")
+    if improvements:
+        parts.append("Then, in this order:")
+        parts += ["  - " + str(i) for i in improvements]
+        parts.append("")
+    parts += [
+        "Output the complete revised deliverable. Not a diff, not a changelog, not "
+        "an explanation of what you changed - the full document, ready to use.",
+        "Do not weaken parts that already scored well in order to satisfy a note.",
+    ]
+    return "\n".join(parts)
+
+
+# --------------------------------------------------------------------------
+# Scoring
+# --------------------------------------------------------------------------
+
+# The router deduplicates repeated content across requests and substitutes a
+# hash reference. The writer sees the draft, then the critic is sent the same
+# text - and the substitution crosses a provider boundary the hash cannot cross,
+# so the critic receives a placeholder and truthfully reports it cannot review
+# anything. Scoring that as 1.0 or 0.0 would record an infrastructure failure as
+# a quality judgement.
+ROUTER_DROP = re.compile(
+    r"(CCR\s+retrieve|retrieve\s+hash|hash\s*=\s*[0-9a-f]{12,}|"
+    r"hash\s+[0-9a-f]{12,}\s*(?:is\s*)?(?:un)?resolved|"
+    r"draft\s+\w*\s*(?:is\s+)?missing|(?:no|missing)\s+draft\b|"
+    r"empty\s+draft|cannot\s+review\s+empty|placeholder)", re.I)
+
+
+def looks_dropped(raw_text, critique):
+    """True when the critic never actually received the draft."""
+    haystack = [raw_text or ""]
+    if isinstance(critique, dict):
+        haystack.append(str(critique.get("verdict") or ""))
+        haystack.extend(str(x) for x in (critique.get("blocking_issues") or []))
+    return any(ROUTER_DROP.search(h) for h in haystack if h)
+
+
+def extract_json(text):
+    """Critic models wrap JSON in fences or prose more often than they should."""
+    if not text:
+        raise ValueError("empty critic response")
+    fence = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.S)
+    if fence:
+        return json.loads(fence.group(1))
+    start = text.find("{")
+    if start == -1:
+        raise ValueError("no JSON object in critic response")
+    depth, in_str, esc = 0, False, False
+    for i in range(start, len(text)):
+        ch = text[i]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return json.loads(text[start:i + 1])
+    raise ValueError("unbalanced JSON in critic response")
+
+
+def evaluate(critique, domain_cfg):
+    """Returns (weighted_total, passed, scores, blocking_failures)."""
+    raw = critique.get("scores") or {}
+    scores, total, wsum, blocking_failed = {}, 0.0, 0.0, []
+    for axis in domain_cfg["axes"]:
+        try:
+            v = float(raw.get(axis["id"], 0))
+        except (TypeError, ValueError):
+            v = 0.0
+        v = max(0.0, min(10.0, v))
+        scores[axis["id"]] = v
+        total += v * axis["weight"]
+        wsum += axis["weight"]
+        # The veto floor is per-axis, not a hardcoded 7.0. With 7.0 fixed and
+        # veo_feasible observed at 2-4 across 30+ runs, the veto fired on every
+        # single script - nothing could pass, whatever the rest of the rubric
+        # said. Configure block_below per axis in rubrics.json.
+        floor = axis.get("block_below", 7.0)
+        if axis.get("blocking") and v < floor:
+            blocking_failed.append("%s<%.0f" % (axis["id"], floor))
+    weighted = total / wsum if wsum else 0.0
+    passed = weighted >= domain_cfg["threshold"] and not blocking_failed
+    return round(weighted, 2), passed, scores, blocking_failed
+
+
+# --------------------------------------------------------------------------
+# Persistence
+# --------------------------------------------------------------------------
+
+def db_init():
+    # 2026-08-17: server.py's dashboard reads runs.db while this process
+    # writes to it from a background subprocess. Without an explicit busy
+    # timeout, sqlite3's default (5s) is too short under concurrent access
+    # and surfaces as "database is locked" - aligned with BOARD_DB's
+    # timeout=20 in server.py so neither side loses the race on a slow disk.
+    con = sqlite3.connect(str(RUNS_DB), timeout=20)
+    try:
+        con.execute("""CREATE TABLE IF NOT EXISTS runs (
+            id TEXT PRIMARY KEY, topic TEXT NOT NULL, domain TEXT NOT NULL,
+            writer_model TEXT, critic_model TEXT, threshold REAL, max_rounds INTEGER,
+            status TEXT, final_score REAL, rounds_used INTEGER,
+            created_at TEXT NOT NULL, finished_at TEXT, artifact_path TEXT,
+            total_input_tokens INTEGER DEFAULT 0, total_output_tokens INTEGER DEFAULT 0)""")
+        con.execute("""CREATE TABLE IF NOT EXISTS iterations (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, run_id TEXT NOT NULL,
+            round INTEGER NOT NULL, score_total REAL, passed INTEGER,
+            scores_json TEXT, blocking_json TEXT, critique_json TEXT,
+            draft_chars INTEGER, usage_json TEXT, created_at TEXT NOT NULL)""")
+        con.execute("CREATE INDEX IF NOT EXISTS ix_iter_run ON iterations(run_id)")
+        con.commit()
+    finally:
+        con.close()
+
+
+def db_exec(sql, params=()):
+    con = sqlite3.connect(str(RUNS_DB), timeout=20)
+    try:
+        con.execute(sql, params)
+        con.commit()
+    finally:
+        con.close()
+
+
+def now_iso():
+    return dt.datetime.now().isoformat(timespec="seconds")
+
+
+def save_artifact(title, body, agent="writer"):
+    """Write into HERMES_HOME/content/<agent>/ so it shows up in the dashboard Library."""
+    home = os.environ.get("HERMES_HOME")
+    if not home:
+        local = os.environ.get("LOCALAPPDATA")
+        home = os.path.join(local, "hermes") if local else None
+    if home and os.path.isdir(home):
+        target_dir = pathlib.Path(home) / "content" / agent
+    else:
+        target_dir = HERE / "output"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    # \w with UNICODE keeps Cyrillic; an ASCII-only slug turns every Bulgarian
+    # title into "untitled".
+    slug = re.sub(r"[^\w]+", "-", title.lower(), flags=re.UNICODE).strip("-_")[:60] or "untitled"
+    path = target_dir / ("%s_%s.md" % (dt.date.today().isoformat(), slug))
+    n = 2
+    while path.exists():
+        path = target_dir / ("%s_%s-v%d.md" % (dt.date.today().isoformat(), slug, n))
+        n += 1
+    path.write_text(body, encoding="utf-8")
+    return path
+
+
+# --------------------------------------------------------------------------
+# Loop
+# --------------------------------------------------------------------------
+
+def bar(v, width=20):
+    filled = int(round(v / 10 * width))
+    return "#" * filled + "." * (width - filled)
+
+
+# 2026-09-01: live dashboard for Mission Control. Writes a single JSON file
+# atomically (tmp + rename) on every phase transition. server.py reads it
+# instead of log-parsing, because parse-from-log is the class of defect
+# LOCAL-DELTAS calls out five times: stable-looking values that lie because
+# the producer changed format. A producer that OWNS the file is the only
+# defense. Failures are always non-fatal (silent except for the first error)
+# so the loop cannot be broken by a write-permission issue on a poll path.
+_META_STATE = {"path": None, "data": None, "log_first_err": True}
+
+
+def _meta_init(args, run_id, threshold, max_rounds, family_w, family_c):
+    """Snapshot the run-level fields that never change. Called once."""
+    p = getattr(args, "job_meta", None)
+    if not p:
+        return
+    _META_STATE["path"] = p
+    _META_STATE["data"] = {
+        "schema": 1,
+        "job_id": run_id,
+        "topic": args.topic,
+        "domain": args.domain,
+        "writer": args.writer, "critic": args.critic,
+        "writer_family": family_w, "critic_family": family_c,
+        "threshold": threshold, "max_rounds": max_rounds,
+        "started_at": now_iso(), "updated_at": now_iso(),
+        "phase": "init", "round": 0,
+        "scores": [], "axes": [], "blocking": [],
+        "final_status": None, "final_score": None, "error": None,
+    }
+    _meta_flush()
+
+
+def _meta_update(**fields):
+    """Merge `fields` into the live snapshot and persist. No-op if init was
+    not called (i.e. loop was started without --job-meta)."""
+    if _META_STATE["data"] is None:
+        return
+    _META_STATE["data"].update(fields)
+    _META_STATE["data"]["updated_at"] = now_iso()
+    _meta_flush()
+
+
+def _meta_flush():
+    """Atomic write: tmp file + rename. Renames are atomic on POSIX and
+    Windows NTFS, so a polling reader never sees a partial JSON."""
+    p = _META_STATE["path"]
+    data = _META_STATE["data"]
+    if not p or data is None:
+        return
+    try:
+        tmp = p + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, ensure_ascii=False)
+        os.replace(tmp, p)
+    except OSError as e:
+        if _META_STATE["log_first_err"]:
+            print("  meta     write failed (%s) - dashboard falls back to log" % e,
+                  file=sys.stderr)
+            _META_STATE["log_first_err"] = False
+
+
+def run(args, domain_cfg):
+    run_id = uuid.uuid4().hex
+    threshold = args.threshold if args.threshold is not None else domain_cfg["threshold"]
+    if args.threshold is not None:
+        domain_cfg["threshold"] = threshold  # sync CLI override into the rubric dict so evaluate() uses it, not the stale JSON value
+    max_rounds = args.max_rounds if args.max_rounds is not None else domain_cfg["max_rounds"]
+
+    db_init()
+    db_exec("INSERT INTO runs (id,topic,domain,writer_model,critic_model,threshold,"
+            "max_rounds,status,rounds_used,created_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
+            (run_id, args.topic, args.domain, args.writer, args.critic,
+             threshold, max_rounds, "running", 0, now_iso()))
+
+    # Live-dashboard snapshot. Initialised after the DB row so the run_id is
+    # final; family strings here mirror the WARN check below.
+    _meta_init(args, run_id, threshold, max_rounds,
+               family_of(args.writer), family_of(args.critic))
+
+    print("=" * 68)
+    print(" run     %s" % run_id[:12])
+    print(" topic   %s" % args.topic)
+    print(" domain  %s  (threshold %.1f, max %d rounds)" % (args.domain, threshold, max_rounds))
+    print(" writer  %-30s [%s]" % (args.writer, family_of(args.writer)))
+    print(" critic  %-30s [%s]" % (args.critic, family_of(args.critic)))
+    if family_of(args.writer) == family_of(args.critic) and family_of(args.writer) != "unknown":
+        print("\n WARNING: writer and critic are the same family. A model does not")
+        print("          reliably find its own blind spots - the loop degrades into")
+        print("          self-agreement. Use --critic from another family.\n")
+    print("=" * 68)
+
+    messages = [
+        {"role": "system", "content": writer_system(domain_cfg, args.domain)},
+        {"role": "user", "content": "Brief: %s" % args.topic},
+    ]
+    csys = critic_system(domain_cfg)
+
+    seed_draft = ""
+    if getattr(args, "draft_file", None):
+        try:
+            seed_draft = pathlib.Path(args.draft_file).read_text(encoding="utf-8").strip()
+        except OSError as exc:
+            print(" WARNING: could not read --draft-file (%s), generating instead." % exc)
+    if seed_draft:
+        print(" mode    auditing YOUR draft, not writing a new one")
+        print("=" * 68)
+
+    draft, best, best_score, tokens_in, tokens_out = "", "", -1.0, 0, 0
+    final_status, rounds_used = "failed", 0
+
+    try:
+        for rnd in range(1, max_rounds + 1):
+            round_deadline = time.time() + ITERATION_TIMEOUT
+
+            # Cap every model call to what the pass budget has left; refuse
+            # to start a call we cannot finish before the deadline.
+            def _cap_call(fn, *a, **kw):
+                rem = round_deadline - time.time()
+                if rem <= 2.0:
+                    raise IterationTimeout()
+                kw['timeout'] = min(args.timeout, max(1, int(rem)))
+                return fn(*a, **kw)
+
+            rounds_used = rnd
+            print("\n--- round %d/%d ---" % (rnd, max_rounds))
+            _meta_update(phase="writing", round=rnd,
+                         blocking=[], scores=[], axes=[])
+
+            truncated = False
+            if rnd == 1 and seed_draft:
+                # You brought your own script: skip generation and go straight to audit.
+                draft, wu = seed_draft, {}
+                print("  writer  using your draft (%d chars) - skipping generation" % len(draft))
+            else:
+                print("  writer  drafting...", end="", flush=True)
+                draft, wu = _cap_call(chat, args.base, args.writer, messages,
+                                 temperature=args.temperature, max_tokens=args.max_tokens)
+                tokens_in += wu.get("prompt_tokens") or 0
+                tokens_out += wu.get("completion_tokens") or 0
+                print(" %d chars, %.1fs" % (len(draft), wu.get("elapsed_s", 0)))
+
+                if wu.get("finish_reason") == "length":
+                    print("  writer  OUTPUT WAS CUT OFF at the token cap - retrying once")
+                    print("          with %d tokens. Scoring a truncated draft would" % (args.max_tokens * 2))
+                    print("          measure the cap, not the writing.")
+                    draft2, wu2 = _cap_call(chat, args.base, args.writer, messages,
+                                       temperature=args.temperature,
+                                       max_tokens=args.max_tokens * 2)
+                    tokens_in += wu2.get("prompt_tokens") or 0
+                    tokens_out += wu2.get("completion_tokens") or 0
+                    if len(draft2) > len(draft):
+                        draft, wu = draft2, wu2
+                    print("          retry gave %d chars (%s)"
+                          % (len(draft), wu.get("finish_reason") or "complete"))
+                truncated = wu.get("finish_reason") == "length"
+
+            # --- детерминистична порта, преди критика --------------------------
+            if not any(m in draft for m in ("КАДЪР", "PROMPT:", "VEO ПРОМПТ")) or len(draft) < 800:
+                print("  ГРЕШКА  Writer-ът не произведе скрипт (%d знака, без кадри)." % len(draft))
+                print("          Не се оценява - критикът би измислил находки за")
+                print("          съдържание, което липсва. Пусни пак.")
+
+                # 11.08: беше `status = "error"`. Такава променлива няма по-нататък -
+                # в базата отива `final_status`, инициализиран на "failed" по-горе.
+                # Присвояването се губеше мълчаливо, така че отхвърлена празна чернова
+                # се записваше със същия етикет като честна ескалация под прага:
+                # защитата казваше "грешка", таблото четеше "провален скрипт".
+                final_status = "error"
+                _meta_update(phase="error", error="writer produced %d chars without frame markers" % len(draft))
+
+                # Защитата правеше дефекта безвреден и с това го правеше невидим:
+                # знаехме, че писателят е върнал 554 знака, но не и КАКВИ. Черновата
+                # се пази, вместо да се изхвърли - иначе единственият начин да се
+                # види какво е върнал моделът е да се възпроизведе прогонът.
+                try:
+                    rej_dir = RUNS_DB.parent / "rejected"
+                    rej_dir.mkdir(parents=True, exist_ok=True)
+                    (rej_dir / ("%s.txt" % run_id)).write_text(
+                        "# ОТХВЪРЛЕНА ЧЕРНОВА\n# run    %s\n# topic  %s\n# writer %s\n"
+                        "# знаци  %d\n# време  %s\n"
+                        "# причина: липсват маркери за кадри (КАДЪР / PROMPT: / VEO ПРОМПТ)"
+                        " или под 800 знака\n%s\n%s\n"
+                        % (run_id, args.topic, args.writer, len(draft), now_iso(),
+                           "-" * 60, draft),
+                        encoding="utf-8")
+                    print("          запазена: studio\\rejected\\%s.txt" % run_id[:12])
+                except OSError as exc:
+                    print("          (не можах да запазя черновата: %s)" % exc)
+
+                # Правило, което не е видимо в изхода, не се спазва - същото важи и за
+                # доказателство. Първите редове влизат в лога, за да личи веднага дали
+                # моделът е върнал извинение, празно, или половин скрипт.
+                head = (draft or "").strip().splitlines()[:6]
+                if head:
+                    print("          --- какво върна писателят ---")
+                    for ln in head:
+                        print("          | %s" % ln[:96])
+                else:
+                    print("          --- писателят върна ПРАЗНО ---")
+                break
+
+            # KIT metadata must never be vetoed by the regex guards, and the
+            # critic must score the script, not its SEO title/hashtags.
+            score_body = strip_publishing_kit(draft)
+            veo_hits = veo_scan(score_body)
+            if veo_hits:
+                print("  regex   %d рискови конструкции - ВЕТО:" % len(veo_hits))
+                for lbl, frag in veo_hits:
+                    print("            %-22s -> %s" % (lbl, frag))
+            else:
+                print("  regex   чисто")
+
+            struct_hits = structure_scan(score_body)
+            if struct_hits:
+                print("  форма   %d нарушени правила - ВЕТО:" % len(struct_hits))
+                for lbl, frag in struct_hits:
+                    print("            %-30s -> %s" % (lbl, frag))
+            else:
+                print("  форма   чисто")
+
+            # Live dashboard snapshot before the critic call. Blocking axes
+            # include both regex and structure vetoes so the UI can mark the
+            # round as doomed before the critic even answers.
+            _meta_update(
+                phase="critic", round=rnd,
+                regex_hits=[lbl for lbl, _ in veo_hits],
+                structure_hits=[lbl for lbl, _ in struct_hits],
+                blocking=["regex: " + lbl for lbl, _ in veo_hits]
+                         + ["форма: " + lbl for lbl, _ in struct_hits])
+
+            print("  critic  scoring... ", end="", flush=True)
+            critique, dropped = None, False
+            for attempt in (1, 2):
+                # A per-attempt nonce breaks the router's content dedup, which would
+                # otherwise hand the critic a hash placeholder instead of the draft.
+                nonce = uuid.uuid4().hex[:12]
+                user_msg = (
+                    "Review id %s-r%d-a%d. Every line is prefixed with 'NNN| ' for transport only - ignore the prefix, it is not part of the script. The draft is reproduced in full below; if you "
+                    "see a hash or placeholder instead of a script, say exactly "
+                    "DRAFT_NOT_RECEIVED and nothing else.\n\n"
+                    "Brief the writer was given:\n%s\n\n"
+                    "--- DRAFT BEGIN %s ---\n%s\n--- DRAFT END %s ---"
+                    % (run_id[:8], rnd, attempt, args.topic, nonce, _numbered(score_body, nonce), nonce))
+                ctext, cu = _cap_call(chat,
+                    args.base, args.critic,
+                    [{"role": "system", "content": csys},
+                     {"role": "user", "content": user_msg}],
+                    # 11.08: bumped from 2500 after the reordered schema (issues
+                    # before scores) truncated mid-response - "unbalanced JSON in
+                    # critic response" on a run that used to fit. Scores are now
+                    # the LAST field on purpose (see critic_system()), so a cap
+                    # this tight makes the one field we actually need the first
+                    # casualty of truncation, not the last.
+                    temperature=0.2, max_tokens=4000)
+                tokens_in += cu.get("prompt_tokens") or 0
+                tokens_out += cu.get("completion_tokens") or 0
+
+                try:
+                    critique = extract_json(ctext)
+                except (ValueError, json.JSONDecodeError) as e:
+                    critique = {"scores": {}, "blocking_issues": ["critic returned malformed JSON"],
+                                "improvements": [], "verdict": "unparseable"}
+                    if "DRAFT_NOT_RECEIVED" not in (ctext or ""):
+                        print("UNPARSEABLE (%s)" % e)
+                        print("  raw head: %s" % (ctext or "")[:180].replace("\n", " "))
+
+                dropped = ("DRAFT_NOT_RECEIVED" in (ctext or "")) or looks_dropped(ctext, critique) \
+                          or (critique.get("verdict") == "unparseable")
+                # A truncated or malformed critic response is a transport-class
+                # failure, not a verdict. Recording it as 0.0 on every axis was
+                # infrastructure noise masquerading as a quality judgement.
+                if not dropped:
+                    break
+                if attempt == 1:
+                    print("draft did not reach the critic - retrying with a new id")
+                    print("  critic  scoring... ", end="", flush=True)
+
+            if dropped:
+                print("DRAFT NEVER ARRIVED")
+                print("\n  The router replaced the draft with a hash reference and the")
+                print("  critic's provider could not resolve it. This is a transport")
+                print("  failure, not a bad script - so no score is recorded for it.")
+                print("  Retry the run, or point --critic at a model behind the same")
+                print("  provider prefix as --writer to keep the content on one side.")
+                final_status = "error"
+                _meta_update(phase="error", error="draft never reached the critic (transport failure)")
+                break
+
+            score, passed, scores, blocking = evaluate(critique, domain_cfg)
+            if veo_hits:
+                # The regex veto replaces the old safety axis. A model that answers
+                # 8.0 on everything is not a gate; a pattern match is.
+                blocking = list(blocking) + ["regex: " + h[0] for h in veo_hits]
+                passed = False
+            if struct_hits:
+                # Same reasoning as the regex veto: these are measured, not judged.
+                # With max_rounds back above 1 the block is useful rather than
+                # merely punitive - round 2 gets told exactly what to fix.
+                blocking = list(blocking) + ["форма: " + h[0] for h in struct_hits]
+                passed = False
+            print("%.2f / 10 %s" % (score, "PASS" if passed else "FAIL"))
+            for axis in domain_cfg["axes"]:
+                v = scores.get(axis["id"], 0)
+                flag = "  <-- BLOCKING" if axis["id"] in blocking else ""
+                print("      %-14s %s %4.1f%s" % (axis["id"], bar(v), v, flag))
+
+            # Live-dashboard snapshot: per-axis scores + verdict for this round.
+            # Accumulating the full history (not just the latest) is what lets
+            # the UI draw progress bars across rounds without re-querying runs.db.
+            axes_round = [
+                {"id": a["id"], "value": scores.get(a["id"], 0),
+                 "blocking": a["id"] in blocking}
+                for a in domain_cfg["axes"]]
+            meta_scores = (_META_STATE["data"]["scores"] if _META_STATE["data"] else []) + [score]
+            _meta_update(phase="scored", round=rnd, score=score, passed=passed,
+                         scores=meta_scores, axes=axes_round,
+                         verdict=critique.get("verdict", ""))
+            if critique.get("verdict"):
+                print("      verdict: %s" % str(critique["verdict"])[:150])
+
+            db_exec("INSERT INTO iterations (run_id,round,score_total,passed,scores_json,"
+                    "blocking_json,critique_json,draft_chars,usage_json,created_at) "
+                    "VALUES (?,?,?,?,?,?,?,?,?,?)",
+                    (run_id, rnd, score, 1 if passed else 0, json.dumps(scores),
+                     json.dumps(blocking), json.dumps(critique)[:20000], len(draft),
+                     json.dumps({"writer": wu, "critic": cu}), now_iso()))
+
+            # A truncated draft is never allowed to become the winner: its score
+            # measures the token cap, and shipping half a script is worse than
+            # shipping the previous round.
+            if score > best_score and not truncated:
+                best, best_score = draft, score
+
+            if passed:
+                final_status = "passed"
+                print("\n  threshold cleared in %d round(s)." % rnd)
+                _meta_update(phase="passed", round=rnd, passed=True)
+                break
+
+            if rnd == max_rounds:
+                print("\n  round cap reached without clearing the threshold.")
+                print("  best score was %.2f - escalating to you rather than shipping it." % best_score)
+                break
+
+            messages.append({"role": "assistant", "content": draft})
+            messages.append({"role": "user", "content":
+                              revise_prompt(critique, scores, veo_hits + struct_hits)})
+        if time.time() >= round_deadline:
+            # Rounds that finished but still ran past the ceiling are just as
+            # bad as one that hung - same orphan row. Force the TIMEOUT.
+            raise IterationTimeout()
+    except IterationTimeout:
+        # Pass exceeded the hard ceiling. Close the run as TIMEOUT (the
+        # dashboard derives 'abandoned' for rows left 'running' past
+        # STALE_RUN_MINUTES; this way it stops with an explicit verdict and
+        # a finished timestamp instead of hanging onto 'running').
+        final_status = "TIMEOUT"
+        _meta_update(phase="timeout", final_status="TIMEOUT", error="iteration exceeded %ds" % ITERATION_TIMEOUT)
+        print("\n  TIMEOUT   iteration exceeded %ds; closing as TIMEOUT." % ITERATION_TIMEOUT)
+    except RouterError as e:
+        # 2026-08-17: _request() already retried transient failures
+        # (MAX_ROUTER_ATTEMPTS, exponential backoff) before raising this - so
+        # by the time we get here the router is genuinely unreachable or
+        # persistently broken, not just having a bad moment. Previously this
+        # exception was uncaught here: it propagated straight out of run(),
+        # skipping the final UPDATE below entirely and leaving the row stuck
+        # at status='running' forever (an orphan indistinguishable from a
+        # hung process) instead of being recorded as a network failure.
+        # ROUTER_ERROR is a distinct status from a genuine low-score
+        # evaluation - a dead router is not a "Score 0" draft, and must not
+        # be graphed or averaged alongside real critic scores.
+        final_status = "ROUTER_ERROR"
+        _meta_update(phase="router_error", final_status="ROUTER_ERROR", error=str(e))
+        print("\n  ROUTER ERROR   %s" % e, file=sys.stderr)
+        print("  closing run as ROUTER_ERROR (not scored - this was a transport")
+        print("  failure after %d retries, not a quality judgement)." % MAX_ROUTER_ATTEMPTS)
+
+
+    title = "Untitled"
+    m = re.search(r"^#\s+(.+)$", best or draft or "", re.M)
+    if m:
+        title = m.group(1).strip()
+    # Metadata goes at the END. The Library reads line 1 as the display title,
+    # so a leading comment would show up as the document name.
+    footer = ("\n\n---\n<!-- run %s | domain %s | writer %s | critic %s | "
+              "score %.2f | status %s -->\n"
+              % (run_id[:12], args.domain, args.writer, args.critic,
+                 best_score, final_status))
+    path = save_artifact(title, (best or draft or "") + footer)
+
+    _meta_update(phase="done" if final_status == "passed" else "finished",
+                 final_status=final_status, final_score=best_score,
+                 rounds_used=rounds_used,
+                 artifact=str(path), tokens_in=tokens_in, tokens_out=tokens_out)
+
+    db_exec("UPDATE runs SET status=?,final_score=?,rounds_used=?,finished_at=?,"
+            "artifact_path=?,total_input_tokens=?,total_output_tokens=? WHERE id=?",
+            (final_status, best_score, rounds_used, now_iso(), str(path),
+             tokens_in, tokens_out, run_id))
+
+    print("\n" + "=" * 68)
+    score_txt = "n/a" if best_score < 0 else "%.2f" % best_score
+    print(" status   %s   score %s   rounds %d" % (final_status.upper(), score_txt, rounds_used))
+    print(" tokens   %s in / %s out" % (tokens_in, tokens_out))
+    print(" saved    %s" % path)
+    if args.domain == "video":
+        print("\n NEXT: the render is the only manual step - Veo has no API on a")
+        print(" subscription plan. Open the file, take the per-shot prompts into")
+        print(" Flow or the Gemini app, and render the cheapest tier first.")
+    print("=" * 68)
+    # Exit code contract (server.py's queue worker depends on this exactly):
+    # 0 = PASS, 2 = a legitimate terminal verdict (FAIL/escalation/rejected
+    # draft - the item is done, do not retry), 1 = infrastructure failure -
+    # the queue reverts the item to 'pending' with backoff and retries it
+    # in-batch instead of treating a momentarily-down router as a permanent
+    # loss. ROUTER_ERROR (added 2026-08-17) is exhausted-retries transport
+    # failure, so it MUST map to 1 like main()'s own `except RouterError`
+    # branch always did - closing the run row here must not silently change
+    # that contract and make the queue stop retrying a down router.
+    if final_status == "passed":
+        return 0
+    if final_status == "ROUTER_ERROR":
+        return 1
+    return 2
+
+
+def _default_models():
+    """Resolution order: env var > studio/model-config.json > corrected fallback.
+
+    Until 10.08 the fallback was cw/claude-sonnet-5 + cw/claude-haiku-4-5-20251001,
+    both behind the cw/ transport. LOCAL-DELTAS.md, PART 2 proved with call_log
+    token counts that cw/ hands the critic a CONSTANT 62 input tokens regardless
+    of draft length (606-3558 chars) - the draft never crosses that transport.
+    gemini/ delivers 1448-1762 tokens and scales with the text. CLAUDE.md's
+    ТВЪРДИ ПРАВИЛА was updated 10.08 to require gemini/gemini-3.5-flash as
+    critic; this default was not, until now. model-config.json is written by
+    the Mission Control dashboard (server.py, /api/model-config) so a choice
+    made there also becomes the default for manual `run.ps1` / CLI use.
+    """
+    cfg = {}
+    try:
+        cfg = json.loads((HERE / "model-config.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    writer = os.environ.get("HMC_WRITER") or cfg.get("writer") or "cw/claude-sonnet-5"
+    critic = os.environ.get("HMC_CRITIC") or cfg.get("critic") or "gemini/gemini-3.5-flash"
+    return writer, critic
+
+
+# --------------------------------------------------------------------------
+
+def main():
+    p = argparse.ArgumentParser(description="Two-model generator-evaluator loop.")
+    p.add_argument("--topic", help="the brief")
+    p.add_argument("--domain", default="video", help="rubric domain (video, code, ...)")
+    # Concrete ids, not auto/* aliases: the aliases resolve to dead routes on this
+    # setup and answer HTTP 200 with an empty body.
+    default_writer, default_critic = _default_models()
+    p.add_argument("--writer", default=default_writer)
+    p.add_argument("--critic", default=default_critic)
+    p.add_argument("--base", default=DEFAULT_BASE)
+    # 2026-08-30: --provider selects the transport up front. auto (default)
+    # keeps the existing OmniRoute-with-OpenRouter-fallback behaviour; the
+    # other two skip OmniRoute entirely so free / external ids work even
+    # when the local router is alive but doesn't proxy the model.
+    p.add_argument("--provider", choices=PROVIDER_CHOICES,
+                   default=os.environ.get("HMC_PROVIDER", "auto"),
+                   help="transport to use: auto (OmniRoute -> OpenRouter fallback, default), "
+                        "omniroute (force DEFAULT_BASE; if OmniRoute is down and no "
+                        "--base override, still falls back to OpenRouter), "
+                        "openrouter (point straight at OpenRouter, skip OmniRoute)")
+    p.add_argument("--threshold", type=float, default=None)
+    p.add_argument("--max-rounds", type=int, default=None, dest="max_rounds")
+    p.add_argument("--temperature", type=float, default=0.7)
+    p.add_argument("--max-tokens", type=int, default=8000, dest="max_tokens")
+    p.add_argument("--draft-file", dest="draft_file", default=None,
+                   help="path to a UTF-8 file holding an existing draft; the loop "
+                        "audits and revises it instead of writing from scratch")
+    p.add_argument("--timeout", type=int, default=120,
+                   help="seconds to wait per model call before giving up (default 120)")
+    p.add_argument("--list-models", action="store_true", dest="list_models")
+    p.add_argument("--dry-run", action="store_true", dest="dry_run")
+    # 2026-09-01: --job-meta path. server.py writes JSON there (phases, scores,
+    # axes, blocking). Atomic tmp+rename so a polled reader never sees a half-
+    # written file. Without an argument we no-op - logging decisions stay
+    # additive, never blocking.
+    p.add_argument("--job-meta", dest="job_meta", default=None,
+                   help="path to a JSON file the loop will overwrite at every "
+                        "phase transition; used by Mission Control to render "
+                        "the live dashboard without log-parsing")
+    args = p.parse_args()
+
+    # Resolve --provider into a concrete base URL before anything else touches
+    # args.base. The unreachable-router fallback in _request() is preserved for
+    # "auto" / "omniroute"; for "openrouter" we point straight at OpenRouter
+    # and let _request()'s existing winerror-10061 path fall back to NVIDIA
+    # only if OpenRouter itself is unreachable. We don't add a new branch
+    # inside _request() because that's where the four protections (retries,
+    # truncation handling, finish_reason, NVIDIA opt-in) live; rewiring the
+    # base here keeps that surface unchanged.
+    if args.provider == "openrouter":
+        args.base = FALLBACK_BASE
+        if not os.environ.get(FALLBACK_KEY_ENV):
+            print("WARNING: --provider openrouter but %s is not set; "
+                  "requests will be sent without an Authorization header." % FALLBACK_KEY_ENV,
+                  file=sys.stderr)
+    elif args.provider == "omniroute":
+        # Keep args.base exactly as parsed. If the local router is down, the
+        # existing unreachable-router fallback in _request() will still try
+        # OpenRouter -- which is the right behaviour unless the operator
+        # explicitly opts out via HMC_FALLBACK_ROUTER_URL="" or by setting
+        # --base to something that isn't DEFAULT_BASE (then _fallback_url
+        # returns None and we raise RouterError instead of swapping).
+        pass
+    # "auto" -> leave args.base as parsed (DEFAULT_BASE / --base override).
+
+    if args.list_models:
+        try:
+            for m in sorted(list_models(args.base)):
+                print(m)
+            return 0
+        except RouterError as e:
+            print("ERROR: %s" % e, file=sys.stderr)
+            return 1
+
+    try:
+        rubrics = json.loads(RUBRICS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print("WARNING: rubrics.json unusable (%s), falling back to generic." % e, file=sys.stderr)
+        rubrics = FALLBACK_RUBRICS
+
+    domains = rubrics.get("domains", {})
+    if args.domain not in domains:
+        print("ERROR: unknown domain '%s'. Available: %s"
+              % (args.domain, ", ".join(sorted(domains))), file=sys.stderr)
+        return 1
+    domain_cfg = domains[args.domain]
+
+    if not args.topic:
+        print("ERROR: --topic is required.", file=sys.stderr)
+        return 1
+
+    if args.dry_run:
+        print("### WRITER SYSTEM\n%s\n" % writer_system(domain_cfg, args.domain))
+        print("### CRITIC SYSTEM\n%s\n" % critic_system(domain_cfg))
+        print("### FIRST USER MESSAGE\nBrief: %s" % args.topic)
+        return 0
+
+    if not os.environ.get(KEY_ENV):
+        print("NOTE: %s is not set. Continuing without an Authorization header -" % KEY_ENV)
+        print("      fine for a local router that does not require one.\n")
+
+    try:
+        return run(args, domain_cfg)
+    except RouterError as e:
+        print("\nROUTER ERROR: %s" % e, file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        print("\ninterrupted.")
+        return 130
+
+
+if __name__ == "__main__":
+    sys.exit(main())

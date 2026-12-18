@@ -1,0 +1,124 @@
+{
+  "ts": "2026-10-14T00:30:11+0300",
+  "stamp": "20261014-0030",
+  "files": [
+    {
+      "path": "server.py",
+      "bytes": 282443,
+      "sha256": "a20f699b41d8b2fe7704553d1707a95b322ba6d787c445f07eedca73531ba334",
+      "crlf": 6054,
+      "lf": 0
+    },
+    {
+      "path": "index.html",
+      "bytes": 382416,
+      "sha256": "a6d97901bc50ced38b9f2e29a1d8bd5a69737d641e8e00188075422bed7d1901",
+      "crlf": 6393,
+      "lf": 0
+    },
+    {
+      "path": "parser.js",
+      "bytes": 3963,
+      "sha256": "d6583e55678c451b29060995a370a79a44b313dcfb59771884e642d5cbbc44d9",
+      "crlf": 47,
+      "lf": 0
+    },
+    {
+      "path": "studio\\loop.py",
+      "bytes": 114439,
+      "sha256": "a0083a808fb1abd93cb4f19456880072760a7cc186876af974975c8e2ec326a5",
+      "crlf": 2052,
+      "lf": 0
+    },
+    {
+      "path": "studio\\rubrics.json",
+      "bytes": 16019,
+      "sha256": "90e85e472671072fc56fa2b3c46d6dd423aec5c3f40e68b19853a70109028bd9",
+      "crlf": 90,
+      "lf": 0
+    },
+    {
+      "path": "studio\\model-config.json",
+      "bytes": 348,
+      "sha256": "33fa39444938229bc87b0935d548eec83f50fd701da5a498ca17f514d20f5450",
+      "crlf": 13,
+      "lf": 0
+    },
+    {
+      "path": "studio\\agents.json",
+      "bytes": 2675,
+      "sha256": "7d2ca0550eb9292c3c11056d15623e2ffafa11809ff90b3abf4fde59ee9c99c6",
+      "crlf": 74,
+      "lf": 0
+    },
+    {
+      "path": "tests\\verify_all.py",
+      "bytes": 5894,
+      "sha256": "967b2e72fd6d48de85c0b8e9aa008fc2aa90e817914372327c7e4cbbf209e249",
+      "crlf": 0,
+      "lf": 157
+    },
+    {
+      "path": "tests\\test_ui_payload_v2.cjs",
+      "bytes": 4332,
+      "sha256": "313acf78a9f5a4f98a29e0d25b87252c90fa39877d0239d69eb8e54b7f1ad258",
+      "crlf": 0,
+      "lf": 59
+    },
+    {
+      "path": "studio\\housekeeping.py",
+      "bytes": 19016,
+      "sha256": "50a8d57d6a8a6af4100b065a7743ad73dc98a82af4d6fd0d45d967da34c07962",
+      "crlf": 0,
+      "lf": 407
+    },
+    {
+      "path": "studio\\metrics.py",
+      "bytes": 7813,
+      "sha256": "0e1ad2d33a199c94c5233a5afe338e16f2fe43c80ec7eb90f00104c8ec194176",
+      "crlf": 180,
+      "lf": 0
+    },
+    {
+      "path": "studio\\critique_only.py",
+      "bytes": 27303,
+      "sha256": "e11e65677c81c61bbb7bcaa2436572d79970edf1c24e05b500ca2577e6ece10e",
+      "crlf": 622,
+      "lf": 0
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 8981,
+      "sha256": "2ca49246c32b3d8c20351bcc17c98fb118827c8e5f1487d3c173f9089891d333",
+      "crlf": 0,
+      "lf": 122
+    },
+    {
+      "path": "studio\\knowledge\\LOCAL-DELTAS.md",
+      "bytes": 325700,
+      "sha256": "c16240aa5fcb3095727ed84ed2746535626211d073fc3f257d8db4aee1132381",
+      "crlf": 3970,
+      "lf": 963
+    }
+  ],
+  "verify": {
+    "rc": 0,
+    "tail": [
+      "PASS test_ui_state.cjs",
+      "PASS test_visibility_lifecycle.cjs",
+      "NODE OK: 17/17 (min 15)",
+      "--- inline syntax (tests/check_inline_syntax.cjs)",
+      "INLINE SYNTAX OK (3 script blocks)",
+      "VERIFY ALL OK"
+    ]
+  },
+  "backups": [
+    "server.py.pre-si-20261014-0030",
+    "index.html.pre-si-20261014-0030",
+    "tests\\verify_all.py.pre-si-20261014-0030",
+    "tests\\test_ui_payload_v2.cjs.pre-si-20261014-0030",
+    "studio\\agents.json.pre-si-20261014-0030",
+    "studio\\loop.py.pre-si-20261014-0030",
+    "studio\\rubrics.json.pre-si-20261014-0030"
+  ]
+}

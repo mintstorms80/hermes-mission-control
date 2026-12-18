@@ -1,0 +1,36 @@
+Допускания: цел=емоция (default по тема) · формат=3 кадъра/10s/вертикално · генератор=Veo 3
+
+# Ръждясваща порта под дъжд
+
+🚦 ГЕЙТ 2.5: СУБЕКТ: единична ръждясала желязна градинска порта · ОБЕКТ: няма · АГЕНТ: физика (корозия, дъжд, пантите) — без човек, без ръка, без второ тяло. Минава.
+
+РУЧНА ЧЕРНОВА (дословно, вход към аудита):
+Единичен непрекъснат кадър, статична камера, порта на алея под дъжд.
+Години наред никой не я отваря. Но всяка сутрин следата край пантите е свежа.
+Край: на дръжката виси ключ на червена връвчица — някой е тук преди минута.
+
+```
+СКРИПТ #001 · ръждясваща порта под дъжд · цел: емоция/share · формат: 3 кадъра / 10s / вертикално · arc: A1
+
+▸ КАДЪР 1 [0.0–2.5s] · HOOK
+PROMPT: Cinematic static shot, overcast morning. A rusted iron garden gate standing half-open on a gravel path, orange corrosion blooming across the hinges, thin drizzle drifting through grey light, wet gravel glowing dull silver around the posts. Static camera, no movement. Shallow depth of field, mist behind the gate.
+ТЕКСТ: "Ден 4 218. Никой не я отваря."
+
+▸ КАДЪР 2 [2.5–6.0s] · TENSION
+PROMPT: Cinematic static shot, overcast morning. A rusted iron garden gate standing half-open on a gravel path, the drizzle thickening into steady rain, rust flakes darkening and bleeding thin orange streaks down the iron, yet the tall weeds around the bottom hinge lie pressed flat and fresh, bent by something that passed in the night. Static camera, no movement. Shallow depth of field, mist behind the gate.
+ТЕКСТ: "Но следата всяка сутрин е свежа."
+
+▸ КАДЪР 3 [6.0–10.0s] · PAYOFF
+PROMPT: Cinematic static shot, first pale daylight. A rusted iron garden gate standing wide open on a gravel path, rain stopped, drops still sliding off the top rail, and on the corroded handle hangs a small brass key on a red cord, still dry while every surface around it glistens wet. Static camera, no movement. Shallow depth of field, mist lifting behind the gate.
+ТЕКСТ: "Ден 4 219. Някой я отключи."
+
+🔊 АУДИО: тих дъжд по желязото → тишина 0.5s преди финалния кадър → единичен тих звън от ключа
+📝 CAPTION: Четири хиляди дни затворена — и една сутрин отключена. 🚪🌧️ Кой я отваря, когато никой не гледа?
+⚠️ РИСК: няма
+📊 СТАТУС: непроверен · ротация: атмосфера/предмети
+```
+
+### TIKTOK PUBLISHING KIT
+**SEO Title (On-screen):** ръждясваща порта под дъжд
+**Description:** Порта, която години ръждясва сама — до сутринта, в която виси ключ. Ambient клип за тъга и надежда.
+**Hashtags:** #порта #ambientvideo #rainvideo #rustic #emotionalvideo #timepassing

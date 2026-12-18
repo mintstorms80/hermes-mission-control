@@ -1,0 +1,74 @@
+{
+  "_comment": "Единственият източник на истина кой агент = кой модел = кой таб. Server и runner четат оттук. 2026-12-13 (Автор, D-08): scribe=openrouter+dolphin; critic и работните агенти=opencode-go; chat/librarian/session_guard на безплатните opencode-go модели.",
+  "orchestrator": {
+    "tab": "overview",
+    "model": "deepseek-v4.1-flash",
+    "fallback": "deepseek-v4.1-flash",
+    "provider": "opencode-go",
+    "role": "Chief coordinator — assigns, monitors, moves Kanban when allowed"
+  },
+  "scribe": {
+    "tab": "studio",
+    "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+    "fallback": "",
+    "provider": "openrouter",
+    "role": "Writes 3-shot Veo scripts + TikTok Kit, single ▸ VEO ПРОМПТ block Всяко самоусъвършенстване оставя измерим ред; нито едно подобрение не се прилага без доказателство и rollback."
+  },
+  "critic": {
+    "tab": "studio",
+    "model": "deepseek-v4-pro",
+    "fallback": "deepseek-v4-pro",
+    "provider": "opencode-go",
+    "role": "Scores draft vs rubrics.json, returns blocking notes Всяко самоусъвършенстване оставя измерим ред; нито едно подобрение не се прилага без доказателство и rollback.",
+    "internal": true
+  },
+  "scout": {
+    "tab": "trends",
+    "model": "deepseek-v4.1-flash",
+    "fallback": "deepseek-v4.1-flash",
+    "provider": "opencode-go",
+    "role": "Ranks trend terms, builds LSI cluster + potential_score"
+  },
+  "analyst": {
+    "tab": "analytics",
+    "model": "deepseek-v4.1-flash",
+    "fallback": "deepseek-v4.1-flash",
+    "provider": "opencode-go",
+    "role": "Explains valid vs noise runs, arc_integrity, threshold 4.2, next step"
+  },
+  "session_guard": {
+    "tab": "sessions",
+    "model": "deepseek-v4.1-flash",
+    "fallback": "deepseek-v4.1-flash",
+    "provider": "opencode-go",
+    "role": "Finds abandoned/expensive sessions, suggests archive"
+  },
+  "dev": {
+    "tab": "tasks,schedule",
+    "model": "deepseek-v4.1-flash",
+    "fallback": "deepseek-v4.1-flash",
+    "provider": "opencode-go",
+    "role": "Splits tasks, fixes cron, guards board.db schema"
+  },
+  "librarian": {
+    "tab": "library",
+    "model": "subq-savant-1.4-free",
+    "fallback": "subq-savant-1.4-free",
+    "provider": "opencode-go",
+    "role": "Summarizes & tags content/*/*.md, links related docs"
+  },
+  "reach": {
+    "tab": "tasks",
+    "model": "deepseek-v4.1-flash",
+    "fallback": "deepseek-v4.1-flash",
+    "provider": "opencode-go",
+    "role": "Guards score>=4.2, publishes or asks for confirmation (Handoff-C)"
+  },
+  "chat": {
+    "tab": "chat",
+    "model": "subq-savant-1.4-free",
+    "fallback": "subq-savant-1.4-free",
+    "provider": "opencode-go",
+    "role": "General assistant with cross-tab context from board.db"
+  }
+}

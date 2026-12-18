@@ -1,0 +1,45 @@
+{
+  "stamp": "20261014-0117",
+  "steps": {
+    "measure": 0,
+    "drift": 0,
+    "rulecoverage": 0,
+    "propose": 0,
+    "ledger": 0
+  },
+  "candidates": [
+    {
+      "id": "ad3b1bc962754987",
+      "target_file": "",
+      "change": "",
+      "acceptance_cmd": "python -B tests/verify_all.py",
+      "rollback_cmd": "cp -f .pre-si-cp013 ",
+      "expected_gain": "",
+      "risk": "low",
+      "go_required": true
+    },
+    {
+      "id": "b6c1690d7f5a15c3",
+      "target_file": "",
+      "change": "",
+      "acceptance_cmd": "python -B tests/verify_all.py",
+      "rollback_cmd": "cp -f .pre-si-cp013 ",
+      "expected_gain": "",
+      "risk": "low",
+      "go_required": true
+    },
+    {
+      "id": "21117c063dc0dbcc",
+      "target_file": "",
+      "change": "",
+      "acceptance_cmd": "python -B tests/verify_all.py",
+      "rollback_cmd": "cp -f .pre-si-cp013 ",
+      "expected_gain": "",
+      "risk": "low",
+      "go_required": true
+    }
+  ],
+  "sigma_max": 4.1549,
+  "drift": 6,
+  "coverage": "115/121"
+}

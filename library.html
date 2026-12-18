@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Промпт библиотека — Hermes</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2129;--line:#2d333b;
+--tx:#e6edf3;--dim:#8b949e;--acc:#58a6ff;--ok:#3fb950;--warn:#d29922;--bad:#f85149}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;padding:24px}
+h1{font-size:19px;margin:0 0 2px;font-weight:600}
+.sub{color:var(--dim);font-size:12px;margin-bottom:20px}
+.wrap{max-width:1180px;margin:0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h2{font-size:13px;margin:0 0 10px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+textarea{width:100%;height:190px;background:var(--bg);color:var(--tx);border:1px solid var(--line);
+border-radius:7px;padding:11px;font:12px/1.55 ui-monospace,Consolas,monospace;resize:vertical}
+textarea:focus{outline:none;border-color:var(--acc)}
+input[type=text]{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);
+border-radius:7px;padding:9px 11px;font-size:13px;margin:9px 0}
+input[type=text]:focus{outline:none;border-color:var(--acc)}
+button{background:var(--panel2);color:var(--tx);border:1px solid var(--line);border-radius:7px;
+padding:7px 13px;font-size:12px;cursor:pointer;font-family:inherit}
+button:hover{border-color:var(--acc);color:var(--acc)}
+button.pri{background:var(--acc);color:#08111f;border-color:var(--acc);font-weight:600}
+button.pri:hover{opacity:.88;color:#08111f}
+button.del{color:var(--bad)}
+button.del:hover{border-color:var(--bad);color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.shot{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:11px;margin-bottom:9px}
+.shot .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}
+.tag{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.ptxt{font:12px/1.6 ui-monospace,Consolas,monospace;color:#c9d5e1;white-space:pre-wrap;word-break:break-word}
+.warnbox{border-left:3px solid var(--warn);background:#2a2010;padding:9px 11px;border-radius:0 6px 6px 0;
+font-size:12px;margin-bottom:10px;color:#e8d8a8}
+.okbox{border-left:3px solid var(--ok);background:#12261a;padding:9px 11px;border-radius:0 6px 6px 0;
+font-size:12px;margin-bottom:10px;color:#b9e6c4}
+.item{border:1px solid var(--line);border-radius:8px;padding:11px;margin-bottom:9px;background:var(--panel2)}
+.item .t{font-weight:600;font-size:13px;margin-bottom:3px}
+.item .m{font-size:11px;color:var(--dim);margin-bottom:8px}
+.empty{color:var(--dim);font-size:12px;padding:22px;text-align:center;border:1px dashed var(--line);border-radius:8px}
+.count{float:right;color:var(--dim);font-weight:400;text-transform:none;letter-spacing:0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ok);color:#06180c;
+padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.chip{display:inline-block;font-size:10px;padding:1px 7px;border-radius:999px;background:#3a2a12;
+  color:var(--warn);border:1px solid #6b4d1c;margin:0 4px 3px 0;cursor:help}
+.chip.leg{background:transparent;color:var(--dim);border-color:var(--line);cursor:help}
+/* lib-legend (MOD-005): видима легенда + маркиране .hl за highlight */
+.hl{background:#3a2a12;color:var(--warn);border-radius:2px;padding:0 1px}
+.legend{margin:0 0 8px;padding:0 0 6px;border-bottom:1px dashed var(--line)}
+.pm{font:11px/1.5 ui-monospace,Consolas,monospace;color:var(--dim);margin:0 0 8px;white-space:pre-wrap;word-break:break-word}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Промпт библиотека</h1>
+  <div class="sub">Постави скрипт → извлича PROMPT редовете → копираш, запазваш, триеш. Локално в браузъра.</div>
+  <div class="warnbox" style="margin:0 0 16px">
+    <b>Къде се пази:</b> записите тук са <b>локални чернови</b> — пазят се в <code>localStorage</code> на <i>този</i> браузър и <b>не са в Mission Control</b>.<br>
+    Публикуваните промпт-набори се пазят в <code>board.db</code> (таблица <code>prompt_sets</code>),
+    четат се през <code>GET /api/prompts</code> и се редактират от таба <b>Library</b> в <code>index.html</code>.<br>
+    Тази страница не пише в сървъра — наистина полезни са само чернови в този браузър.
+  </div>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>1 · Постави скрипта</h2>
+        <textarea id="raw" aria-label="Studio скрипт за извличане" placeholder="Постави целия изход от Studio тук..."></textarea>
+        <div class="row" style="margin-top:9px">
+          <button class="pri" onclick="parse()">Извлечи промптите</button>
+          <button onclick="clearIn()">Изчисти</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h2>2 · Извлечено <span class="count" id="cnt"></span></h2>
+        <div id="out"><div class="empty">Още нищо не е извлечено</div></div>
+        <div id="saverow" style="display:none">
+          <input type="text" id="name" aria-label="Име за запазване" placeholder="Име за запазване (напр. глухо куче — вибрация)">
+          <div class="row">
+            <button class="pri" onclick="save()">Запази в библиотеката</button>
+            <button onclick="copyAll()">Копирай всички</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Библиотека · локални чернови <span class="count" id="libcnt"></span></h2>
+      <div class="row" style="margin-bottom:11px">
+        <input type="text" id="q" aria-label="Търси в библиотеката" placeholder="Търси..." oninput="render()" style="flex:1;margin:0">
+        <button onclick="expJSON()">Експорт</button>
+        <button class="del" onclick="wipe()">Изтрий всичко</button>
+      </div>
+      <div id="lib"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/parser.js"></script>
+<script>
+var KEY='hermes_prompt_library_v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function store(a){localStorage.setItem(KEY,JSON.stringify(a))}
+var current=[];
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');
+setTimeout(function(){t.classList.remove('on')},1500)}
+function copy(txt,msg){navigator.clipboard.writeText(txt).then(function(){toast(msg||'Копирано')})}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function clearIn(){document.getElementById('raw').value='';
+document.getElementById('out').innerHTML='<div class="empty">Още нищо не е извлечено</div>';
+document.getElementById('cnt').textContent='';document.getElementById('saverow').style.display='none'}
+
+/* Детерминистична проверка - regex, не модел. Критикът фабрикува находки; regex не може. */
+var RISK=[
+ [/\b(hand|hands|finger|fingers|palm|wrist)\b/i,'ръка/пръсти'],
+ [/\b(<Picture|<Video|<Audio)\b/i,'Fantastic tag в T2VA? (провери mode)'],
+ [/\b(child|baby|infant|toddler|kid)\b/i,'дете'],
+ [/\b(ears?\s+(perk|twitch|flick)|eyes?\s+(widen|narrow)|nostrils?\s+flare)\b/i,'орган носи действието'],
+ [/\b(dissolve|cut to|flashback|montage|jump cut|zoom in)\b/i,'монтажен термин'],
+ [/\b(two|three|four|five|six|seven|\d+)\s+(dogs|cats|people|men|women|birds|children|puppies|kittens)\b/i,'точен брой тела'],
+ [/\b(mirror|reflection in)\b/i,'огледало'],
+ [/\b(splash|splashing|pouring|shatter|shattering)\b/i,'течност/чупене'],
+ [/\b(Steadicam)\b[\s\S]{0,60}\b(push-in|static)\b/i,'противоречиви камерни термини']
+];
+function parse(){
+  var shots=parseScriptShots(document.getElementById('raw').value);
+  current=shots;
+  var out=document.getElementById('out');
+  document.getElementById('cnt').textContent=shots.length?shots.length+' кадъра':'';
+  if(!shots.length){out.innerHTML='<div class="empty">Няма намерени PROMPT редове.<br>Очаква каноничния формат: <code>▸ VEO ПРОМПТ: ...</code> или толерантния <code>PROMPT: ...</code></div>';
+    document.getElementById('saverow').style.display='none';return}
+  var refWords=shots[0].text.split(/[,.;]/)[0].trim().split(/\s+/).slice(0,5).join(' ');
+  var drift=false;
+  for(var j=1;j<shots.length;j++){if(shots[j].text.indexOf(refWords)===-1)drift=true}
+  var html='',all=[],hits=[],legend='';
+  shots.forEach(function(s,i){
+    var hh=[];RISK.forEach(function(r){if(r[0].test(s.text))hh.push({l:r[1],s:r[0].source})});
+    hits[i]=hh;
+    hh.forEach(function(h){if(all.indexOf(h.l)<0)all.push(h.l)});
+  });
+  /* Легенда на регексите — badge-ът се обяснява сам, без да се чете код. */
+  legend='<div class="legend" style="margin:0 0 8px"><span class="tag">Regex легенда</span> '+
+    RISK.map(function(r){return '<span class="chip leg" title="регекс: '+esc(r[0].source)+'">'+esc(r[1])+'</span>'}).join('')+'</div>';
+  shots.forEach(function(s,i){
+    var hh=hits[i];
+    html+='<div class="shot"><div class="hd"><span class="tag">'+esc(s.label)+
+      (hh.length?' · '+hh.length+' риск'+(hh.length>1?'а':'')+'':'')+
+      '</span><button onclick="copyOne('+i+')">Копирай</button></div>'+
+      (hh.length? '<div style="margin:0 0 7px">'+hh.map(function(h){
+        return '<span class="chip" title="регекс: '+esc(h.s)+'">'+esc(h.l)+'</span>'}).join('')+'</div>':'')+
+      '<div class="ptxt">'+esc(s.text)+'</div></div>';
+  });
+  var head=all.length?'<div class="warnbox"><b>Рискове:</b> '+
+      all.map(function(h){return '<span class="chip">'+esc(h)+'</span>'}).join('')+'</div>'
+                     :'<div class="okbox">Няма засечени рискови конструкции.</div>';
+  head=legend+head;
+  if(drift)head+='<div class="warnbox"><b>Референтният низ се разминава</b> между кадрите — Veo ще смени субекта. Очаквано начало: <code>'+esc(refWords)+'</code></div>';
+  out.innerHTML=head+html;
+  document.getElementById('saverow').style.display='block';
+}
+function copyOne(i){copy(current[i].text,current[i].label+' копиран')}
+function copyAll(){copy(current.map(function(s){return'// '+s.label+'\n'+s.text}).join('\n\n'),'Всички копирани')}
+function save(){
+  var n=document.getElementById('name').value.trim();
+  if(!n){toast('Дай име');return}
+  if(!current.length){toast('Няма какво да се запази');return}
+  var a=load();
+  a.unshift({id:Date.now(),name:n,shots:current,date:new Date().toLocaleString('bg-BG')});
+  store(a);document.getElementById('name').value='';render();toast('Запазено като локална чернова');
+}
+/* lib-highlight: маркира съвпаденията от търсенето в резултатите; lib-count-filter: „N от M" при активно търсене. */
+function hl(s,q){s=String(s);if(!q)return esc(s);
+  var low=s.toLowerCase(),out='',i=0,p;
+  while((p=low.indexOf(q,i))>-1){out+=esc(s.slice(i,p))+'<mark class="hl">'+esc(s.slice(p,p+q.length))+'</mark>';i=p+q.length}
+  return out+esc(s.slice(i))}
+function prevShot(x,q){for(var i=0;i<x.shots.length;i++)if(x.shots[i].text.toLowerCase().indexOf(q)>-1)return x.shots[i];return x.shots[0]}
+function render(){
+  var q=(document.getElementById('q').value||'').toLowerCase(),full=load();
+  var a=full.filter(function(x){return!q||x.name.toLowerCase().indexOf(q)>-1||
+    x.shots.some(function(s){return s.text.toLowerCase().indexOf(q)>-1})});
+  document.getElementById('libcnt').textContent=full.length?(q?a.length+' от '+full.length+' записа':full.length+' записа'):'';
+  var el=document.getElementById('lib');
+  if(!a.length){el.innerHTML='<div class="empty">'+(full.length?'Няма съвпадения':'Няма локални чернови в този браузър')+'</div>';return}
+  el.innerHTML=a.map(function(x){
+    var pv='';
+    if(q&&x.shots.length){var s=prevShot(x,q),t=s.text,p=t.toLowerCase().indexOf(q);if(p<0)p=0;
+      var st=Math.max(0,p-30),sn=t.slice(st,st+110)+(t.length>st+110?'…':'');
+      pv='<div class="pm">'+hl(sn,q)+'</div>'}
+    return'<div class="item"><div class="t">'+hl(x.name,q)+'</div>'+
+    '<div class="m">'+x.shots.length+' кадъра · '+x.date+'<span class="chip" title="записано в localStorage — чернова, не е в сървъра">чернова</span></div>'+pv+'<div class="row">'+
+    '<button onclick="copySet('+x.id+')">Копирай</button>'+
+    '<button onclick="loadSet('+x.id+')">Отвори</button>'+
+    '<button class="del" onclick="del('+x.id+')">Изтрий</button></div></div>'}).join('');
+}
+function find(id){var a=load();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function copySet(id){var x=find(id);if(x)copy(x.shots.map(function(s){return'// '+s.label+'\n'+s.text}).join('\n\n'),'„'+x.name+'" копиран')}
+function loadSet(id){var x=find(id);if(!x)return;current=x.shots;
+  document.getElementById('out').innerHTML=x.shots.map(function(s,i){
+    return'<div class="shot"><div class="hd"><span class="tag">'+s.label+'</span>'+
+    '<button onclick="copyOne('+i+')">Копирай</button></div><div class="ptxt">'+esc(s.text)+'</div></div>'}).join('');
+  document.getElementById('cnt').textContent=x.shots.length+' кадъра';
+  document.getElementById('saverow').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});}
+function del(id){if(!confirm('Изтриване?'))return;store(load().filter(function(v){return v.id!==id}));render();toast('Изтрито')}
+function wipe(){if(!confirm('Изтриване на ЦЯЛАТА локална библиотека?'))return;store([]);render();toast('Изчистени локалните чернови');}
+function expJSON(){var b=new Blob([JSON.stringify(load(),null,2)],{type:'application/json'});
+  var u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download='prompt-library.json';a.click();URL.revokeObjectURL(u)}
+render();
+</script>
+</body>
+</html>

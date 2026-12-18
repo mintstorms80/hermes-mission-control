@@ -1,0 +1,45 @@
+{
+  "stamp": "20261020-0030",
+  "steps": {
+    "measure": 0,
+    "drift": 0,
+    "rulecoverage": 0,
+    "propose": 0,
+    "ledger": 0
+  },
+  "candidates": [
+    {
+      "id": "ea7876d599633afc",
+      "target_file": "selftest",
+      "change": "dedupe test",
+      "acceptance_cmd": "python -B tests/verify_all.py",
+      "rollback_cmd": "cp -f selftest.pre-si-cp013 selftest",
+      "expected_gain": "dedupe test",
+      "risk": "low",
+      "go_required": true
+    },
+    {
+      "id": "18980dadfbc165cd",
+      "target_file": "studio/selfimprove/cycle.py",
+      "change": "cycle 20261014-0159 completed: candidates=3 sigma_max=4.1549 drift=0 coverage=116/126",
+      "acceptance_cmd": "python -B tests/verify_all.py",
+      "rollback_cmd": "cp -f studio/selfimprove/cycle.py.pre-si-cp013 studio/selfimprove/cycle.py",
+      "expected_gain": "cycle 20261014-0159 completed: candidates=3 sigma_max=4.1549 drift=0 coverage=116/126",
+      "risk": "low",
+      "go_required": true
+    },
+    {
+      "id": "d8f81aa0a6815278",
+      "target_file": "selftest",
+      "change": "dedupe test",
+      "acceptance_cmd": "python -B tests/verify_all.py",
+      "rollback_cmd": "cp -f selftest.pre-si-cp013 selftest",
+      "expected_gain": "dedupe test",
+      "risk": "low",
+      "go_required": true
+    }
+  ],
+  "sigma_max": 4.1549,
+  "drift": 0,
+  "coverage": "116/126"
+}

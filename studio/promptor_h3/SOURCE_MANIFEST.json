@@ -1,0 +1,165 @@
+{
+  "source_url": "https://github.com/1038lab/ComfyUI-Minimax-H3-Promptor",
+  "source_root": "C:\\Users\\user\\AppData\\Local\\Comfy-Desktop\\ComfyUI-Installs\\ComfyUI\\ComfyUI\\custom_nodes\\ComfyUI-MiniMax-H3-Promptor",
+  "license": "GPL-3.0",
+  "files": [
+    {
+      "path": "py/prompt_builder.py",
+      "sha256": "3883b130c829fcdda20e31b2cd87d8744dfb48193c329fc137b7ce04de72b47f",
+      "mode": "verbatim",
+      "source": "py/prompt_builder.py",
+      "source_sha256": "3883b130c829fcdda20e31b2cd87d8744dfb48193c329fc137b7ce04de72b47f"
+    },
+    {
+      "path": "py/post_processor.py",
+      "sha256": "0c871d1ca10cbce6bb8b5bdf3db2ee9b81740fd717926b061f0d96f0e966a1a9",
+      "mode": "verbatim",
+      "source": "py/post_processor.py",
+      "source_sha256": "0c871d1ca10cbce6bb8b5bdf3db2ee9b81740fd717926b061f0d96f0e966a1a9"
+    },
+    {
+      "path": "py/task_detector.py",
+      "sha256": "6e484c72dded2367ed9eb4f5667800bdf7dd5bf3a80ac3d38bfdc7e49ca070c7",
+      "mode": "verbatim",
+      "source": "py/task_detector.py",
+      "source_sha256": "6e484c72dded2367ed9eb4f5667800bdf7dd5bf3a80ac3d38bfdc7e49ca070c7"
+    },
+    {
+      "path": "templates/a2v.txt",
+      "sha256": "8d1f3b3187dbce53d05cd006551df4fad951a7b5bd655236b7ce2ced9bbf750e",
+      "mode": "verbatim",
+      "source": "templates/a2v.txt",
+      "source_sha256": "8d1f3b3187dbce53d05cd006551df4fad951a7b5bd655236b7ce2ced9bbf750e"
+    },
+    {
+      "path": "templates/fl2va.txt",
+      "sha256": "8744ecea909c312c4e9fae978fdf954944ed5ff1bd9a24185d350a36438ced6a",
+      "mode": "verbatim",
+      "source": "templates/fl2va.txt",
+      "source_sha256": "8744ecea909c312c4e9fae978fdf954944ed5ff1bd9a24185d350a36438ced6a"
+    },
+    {
+      "path": "templates/i2v.txt",
+      "sha256": "c6d7abf1344d46fb3a26e132f0a088de926f30731fc00820c6a0b5a8b46bb110",
+      "mode": "verbatim",
+      "source": "templates/i2v.txt",
+      "source_sha256": "c6d7abf1344d46fb3a26e132f0a088de926f30731fc00820c6a0b5a8b46bb110"
+    },
+    {
+      "path": "templates/i2va.txt",
+      "sha256": "193c8bc13c7aedc0e44f968bd43786b621ba55c42736ec7c5f251439deb29f75",
+      "mode": "verbatim",
+      "source": "templates/i2va.txt",
+      "source_sha256": "193c8bc13c7aedc0e44f968bd43786b621ba55c42736ec7c5f251439deb29f75"
+    },
+    {
+      "path": "templates/l2va.txt",
+      "sha256": "20d1df817295e89bdff1c00059d359ce2bf7e00c76cf40e0ce80ec50bd1bbcd0",
+      "mode": "verbatim",
+      "source": "templates/l2va.txt",
+      "source_sha256": "20d1df817295e89bdff1c00059d359ce2bf7e00c76cf40e0ce80ec50bd1bbcd0"
+    },
+    {
+      "path": "templates/ref2va.txt",
+      "sha256": "1658f88d21f2a39344df367fdd3d19dbdbc3a1ecaf568a4c8c846ba077721fd1",
+      "mode": "verbatim",
+      "source": "templates/ref2va.txt",
+      "source_sha256": "1658f88d21f2a39344df367fdd3d19dbdbc3a1ecaf568a4c8c846ba077721fd1"
+    },
+    {
+      "path": "templates/system_base.txt",
+      "sha256": "2d4c5bd92a5e1199380fb1889b095382fe75be329b0ebe88c37498ba733c0556",
+      "mode": "verbatim",
+      "source": "templates/system_base.txt",
+      "source_sha256": "2d4c5bd92a5e1199380fb1889b095382fe75be329b0ebe88c37498ba733c0556"
+    },
+    {
+      "path": "templates/t2v.txt",
+      "sha256": "5f7f977edcc6f3e2e21a95133508b48e213e078b6cb7ee273dc8ebe43c24c2c2",
+      "mode": "verbatim",
+      "source": "templates/t2v.txt",
+      "source_sha256": "5f7f977edcc6f3e2e21a95133508b48e213e078b6cb7ee273dc8ebe43c24c2c2"
+    },
+    {
+      "path": "templates/v2v.txt",
+      "sha256": "8a6369349346b4f8dd2897ce3ca2e500baf405ecbbec865f4855400141f39bb8",
+      "mode": "verbatim",
+      "source": "templates/v2v.txt",
+      "source_sha256": "8a6369349346b4f8dd2897ce3ca2e500baf405ecbbec865f4855400141f39bb8"
+    },
+    {
+      "path": "templates/v2va.txt",
+      "sha256": "ade5033d6e4a1e1dd4aa6b972961ce6cceb41da63f7d6bc28f331aad55becedb",
+      "mode": "verbatim",
+      "source": "templates/v2va.txt",
+      "source_sha256": "ade5033d6e4a1e1dd4aa6b972961ce6cceb41da63f7d6bc28f331aad55becedb"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "mode": "verbatim",
+      "source": "LICENSE",
+      "source_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "py/utils.py",
+      "sha256": "d6efa1109a2f9a27c8f45863c06fa30a664f0f4a14ec7982cda4407dfd7f4665",
+      "mode": "extracted",
+      "source_lines": [
+        99,
+        145
+      ],
+      "extracted_sha256": "b813e043f63ed68c1a5bdd317f135833a48fd4e78b63af07e16aa2f967a459fa",
+      "modifications": "Only sanitation copied; original logging replaced by stdlib logging; no media/provider imports.",
+      "source": "py/utils.py",
+      "source_sha256": "121117c945440610faff91ca9705451f8776166cfcfe2b98046b9bab88b3be05"
+    },
+    {
+      "path": "refine.py",
+      "sha256": "140f4e1dcc9853f6d4ab91feca46186c575c28347fdda6cc18b0dd4bd08aa188",
+      "mode": "extracted",
+      "source_lines": [
+        351,
+        511
+      ],
+      "extracted_sha256": "75c46ca419ea773edbf1e62105f9576ebed69a9448768dcb54ece74cadd96984",
+      "modifications": "Message assembly copied verbatim; pure signature and return added; config, provider, transport and response cleanup excluded.",
+      "source": "py/pipeline_engine.py",
+      "source_sha256": "ca3fd020ab728bf58efcab596a36711240d9bdde9ab976126c7e89015be41a69"
+    },
+    {
+      "path": "composer.json",
+      "sha256": "4ec4ccfa981e0dd56e5d926c0999e46a6d392290a5f52f28a6d101a55e25297a",
+      "mode": "extracted",
+      "extracted_sha256": "2c3acffa6281d1caeea90f147f37ed8bdb9ec3e180c9a8548e9f21c3d965a934",
+      "modifications": "TEMPLATES and TAG_SUGGESTIONS literal values serialized via isolated Node VM; browser imports never evaluated.",
+      "source": "web/js/prompt_composer.js",
+      "source_sha256": "63477b285d7e3658098b3d6fc969c7e5be4c1124d721d5fcf07511d827989432"
+    },
+    {
+      "path": "py/__init__.py",
+      "sha256": "dac671db04185af2b6faae88b4c33a56c7aae217d426af436038805def1e9f00",
+      "mode": "generated"
+    },
+    {
+      "path": "__init__.py",
+      "sha256": "f767ee65109e26af9da2520e9671970505aa15c606c9d54b929da9a5966f595b",
+      "mode": "generated"
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "44c8adf97c3f2ae5a0e4de974aecb80b8b390c090d8adfbc79598d434bdaf48a",
+      "mode": "generated"
+    }
+  ],
+  "references": [
+    {
+      "source": "py/pipeline_engine.py",
+      "sha256": "ca3fd020ab728bf58efcab596a36711240d9bdde9ab976126c7e89015be41a69",
+      "director_pipeline_lines": [
+        111,
+        323
+      ]
+    }
+  ]
+}

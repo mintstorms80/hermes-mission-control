@@ -1,0 +1,42 @@
+# generated / derived output
+graphify-out/
+__pycache__/
+.pytest_cache/
+
+# local environments (never versioned)
+.hermes/promptor-qa-venv/
+node_modules/
+
+# bulky archives, drafts and per-file history copies (kept on disk, not in VCS)
+studio/archive/
+studio/drafts/
+backups/
+uploads/
+shots/
+reports/
+kbcol-home/
+*.backup-*
+*.pre-*
+
+# quarantined files awaiting the Author's delete
+_to_delete/
+
+# secrets and kit staging (doctor: must never be committed)
+.env
+kit_stage/
+
+# runtime state, databases, logs, media (local only; never versioned)
+*.db
+*.db.*
+*.db.sh
+*.sqlite
+*.log
+*.pid
+*.pid.*
+.tmp_*
+*.mp4
+.pytest_cache/
+.aw/task-start
+.env.*
+*.pem
+*.key

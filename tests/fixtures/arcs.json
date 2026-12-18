@@ -1,0 +1,110 @@
+{
+  "A1": {
+    "desc": "Hook → Contrast → Payoff · преди/сега, визуален контраст",
+    "goals": [
+      1,
+      3
+    ],
+    "body": "🟢"
+  },
+  "A2": {
+    "desc": "Ritual → Recognition → Reunion · повторение + разпознаване",
+    "goals": [
+      1,
+      4,
+      5
+    ],
+    "body": "🔴"
+  },
+  "A3": {
+    "desc": "Curiosity → Explanation → Payoff · задаваш въпрос, който зрителят вече има",
+    "goals": [
+      1,
+      2
+    ],
+    "body": "🟢"
+  },
+  "A4": {
+    "desc": "Setup → Tension → Release · риск, задържане, освобождаване",
+    "goals": [
+      3,
+      5
+    ],
+    "body": "🟢"
+  },
+  "A5": {
+    "desc": "Fatigue → Micro-change → Hope · малката промяна е достоверна",
+    "goals": [
+      1
+    ],
+    "body": "🟢"
+  },
+  "A6": {
+    "desc": "Claim → Proof → Implication · твърдиш, доказваш, следствие",
+    "goals": [
+      2,
+      6
+    ],
+    "body": "🟡"
+  },
+  "A7": {
+    "desc": "Problem → Mechanism → Fix · показваш ЗАЩО работи",
+    "goals": [
+      2
+    ],
+    "body": "🟡"
+  },
+  "A8": {
+    "desc": "Before → Process → After · процесът е доказателството",
+    "goals": [
+      3
+    ],
+    "body": "🔴"
+  },
+  "A9": {
+    "desc": "Assumption → Contradiction → Reframe · разбиваш подразбиране",
+    "goals": [
+      6
+    ],
+    "body": "🟢"
+  },
+  "A10": {
+    "desc": "Normal → Anomaly → Explanation · аномалията е хукът",
+    "goals": [
+      2
+    ],
+    "body": "🟢"
+  },
+  "A11": {
+    "desc": "Question → False path → Real answer · фалшива следа удължава гледането",
+    "goals": [
+      5
+    ],
+    "body": "🟢"
+  },
+  "A12": {
+    "desc": "Micro → Macro → Meaning · смяна на мащаба = значимост",
+    "goals": [
+      1,
+      4
+    ],
+    "body": "🟢"
+  },
+  "A13": {
+    "desc": "Ескалация (3 стъпки) · всеки бит по-силен, без резолюция",
+    "goals": [
+      2,
+      3,
+      6
+    ],
+    "body": "🟢"
+  },
+  "A14": {
+    "desc": "Loop (край = начало) · последният кадър преобръща първия",
+    "goals": [
+      4,
+      5
+    ],
+    "body": "🟢"
+  }
+}

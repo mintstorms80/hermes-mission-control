@@ -1,0 +1,91 @@
+{
+  "version": 3,
+  "_comment": "The Writer runs on SCRIPT ENGINE v1 (knowledge/SCRIPT-ENGINE-v1.md) - edit the methodology there, as markdown, not here. The axes below are that document's own Step 9 audit turned into a scored gate, so the Critic checks the script against the rules it was written under. Axis ids land in runs.db.iterations.scores_json and render in the Studio tab; renaming one orphans older runs.",
+  "domains": {
+    "video": {
+      "label": "Video script - SCRIPT ENGINE v1",
+      "threshold": 2.8,
+      "max_rounds": 3,
+      "output_hint": "One copy-paste script block in the SCRIPT ENGINE output format, with a full visual prompt per beat.",
+      "system_prompt_file": "knowledge/SCRIPT-ENGINE-v1.md",
+      "system_prompt_suffix": "---\n\nЗА ТОЗИ КОНКРЕТЕН РЕЖИМ\n\nТи работиш в двумоделен ревю цикъл. Друг модел, от различно семейство, оценява всеки твой изход срещу одита от Стъпка 9 и го връща с бележки. Това не сменя нищо в метода — само означава, че скритите допускания ще бъдат намерени.\n\nВХОД: получаваш ред от вида `Тема: ...`. Ако вместо това получиш готов скрипт, третирай го като чужд черновик за поправка по същия метод.\n\nГЕНЕРАТОР: Veo 3 по подразбиране. Гейтът от Стъпка 2.5 се прилага буквално и ПРЕДИ избора на arc. Редът 🚦 ГЕЙТ 2.5 е задължителен в изхода. Ръка, дете или второ живо тяло в промпт означава пропуснат гейт, не лош промпт.\n\nЗА ДОСЛОВНОСТ НА СУБЕКТА: копирай референтния низ VERBATIM между всички кадри — същият порода, цвят, емблеми, дрехи, осветление. Veo няма памет между промптите. Пиши КАКВО вижда камерата (конкретно състояние), не КАК движението става: вместо 'странникът стъпва по-близо' → 'странникът е на 2m от вратата, десният крак докосва прахна смрадлива намръчина'. Конкретика побеждава абстракциите.\n\nМИНИМАКС РЕЖИМ: ако входът задава `Генератор: MiniMax H3` — режим Стъпка 5.5 (Continuous Shot): ЕДИН мастър VIDEO PROMPT + ЕДИН мастър AUDIO PROMPT, нула секции ▸ КАДЪР, времената на битовете са ✂️ ПОСТ-ПРОДУКЦИЯ on-screen текстове. В този режим изходът с ▸ КАДЪР секции или с 2–3 PROMPT реда за картината Е дефектният; изходът с два мастър PROMPT реда (видео + аудио) е верният.\n\nПЪРВИЯТ РЕД НА ИЗХОДА е markdown заглавие:\n\n# <темата на български, 3-7 думи>\n\nСлед него идва блокът от ФОРМАТ НА ИЗХОДА, без нищо между тях. Заглавието е нужно, защото библиотеката индексира скриптовете по първия ред.\n\nПРИ РЕВИЗИЯ извеждаш пълния блок наново — не разлика, не списък с промени, не обяснение какво си поправил. Не отслабваш част, която вече е минала одита, за да удовлетвориш бележка по друга част.\n\nОСТАНАЛОТО е непроменено: един arc, един CTA, статус `непроверен`, никаква прогноза за представяне.\n\nВХОД БЕЗ ПРЕФИКС: редът, който получаваш, Е темата, дори без \"Тема:\". Никога не искай уточнение за цел, формат или ограничения — приложи default-ите от Стъпка 1 и 2, обяви ги с един ред и ПРОДЪЛЖИ до пълен скрипт. Изход без секции ▸ КАДЪР е дефектен изход, не въпрос към потребителя — освен в МИНИМАКС РЕЖИМ, където обратното е вярно.",
+      "axes": [
+        {
+          "id": "veo_feasible",
+          "label": "Risk register and continuity",
+          "weight": 0.3,
+          "blocking": false,
+          "guidance": "From Steps 5.2 and 5.3, applied literally. Score low for any of these appearing in a prompt rather than being designed around: hands or fingers in close-up, children's faces or fine child anatomy, teeth or eyes in extreme close-up, more than one body plus one object in physical interaction, text or logos or lettering inside the frame, real brands or real people, liquids in fast motion, fast camera combined with fast subject, exact object counts ('seven birds'), mirrors and reflections, and editing terms the generator cannot parse - dissolve, cut, flashback, montage, or push-in named as an effect. A single slow camera move (slow push-in, slow pull-back) is a legitimate Veo control, not an editing term - do not penalise it; only FAST or compound motion, or a move named as an effect, counts as a defect. Animal anatomy follows the same rule as human anatomy: whole animals, or a collective (a stream, a drift, a flock), in mid or wide shot are renderable - only an extreme close-up of one animal's eye, wing, or fine limb detail is a risk. Do not penalise a collective merely for being animals. Then check 5.3: is the recurring subject described FULLY and IDENTICALLY in every prompt - same breed, colour, markings, clothing, lighting - with the reference string copied verbatim between beats? A generator has no memory between prompts. Also check that prompts describe physics rather than abstract verbs ('interacts', 'shows emotion'). BLOCKING: the render is manual and rationed, so an unrenderable beat burns a slot that does not come back. ОЦЕНЯВАЙ САМО рендируемост: стабилен субектен низ дословно еднакъв между кадрите, конкретни физически глаголи, един план. Не оценявай естетика или емоция. GENERATOR MODE (v3.3, Step 5.5): if the header line declares `генератор: MiniMax H3`, the script carries ONE master video prompt plus ONE master audio prompt and NO ▸ КАДЪР beats - that shape is correct, not a defect. In that mode do NOT penalise missing verbatim subject repetition across prompts (rule 5.3 applies to one-shot generators only) and do NOT compare the video master line against the audio master line; instead check the master prompt for the same risk list, temporal adverbs instead of editing terms (Initially/gradually/by the end), and zero hard cuts. For MiniMax H3 maximal refinement also check: every reference has explicit role (Image N defines X, Video N provides Y, Audio N guides voice), one subject/one action/one camera per Shot, [Shot 1] without timestamp and later Shots with At MM:SS.mmm inside selected duration (5-15s), voice mapped to correct Speaker ID (S1/S2) with short <d>[Language] dialogue</d>, actions in playback order, and action count realistic for duration (single continuous shot preferred; no rush, no conflicting camera terms). For 4-step LoRA fast render N/A is recommended (prevents buzzing) but not mandatory — music is allowed if context wants it; ALL diegetic sound MUST be in overall_soundscape. Also integrated_multimodal_description must be MAXIMALLY detailed (120+ words, up to 7000 chars, 1-4 Shots by context) — short single-sentence is a defect and scores low. Use Promptor 4-Shot example as detail target. If any of these is missing or vague, score low and state exactly which Shot/role to fix."
+        },
+        {
+          "id": "arc_integrity",
+          "label": "Arc and beat discipline",
+          "weight": 0.3,
+          "blocking": false,
+          "guidance": "From Step 9. Is there exactly ONE arc from the Step 3 library, or are two blended? Blending is the single most common cause of a flat payoff. Apply the arc test: the script must be tellable in one sentence using 'but' or 'while' - if the only sentence that fits is a list joined by 'and', there is no arc, only shots. Does every beat have exactly ONE function? A beat doing two jobs is either two beats or a wrong beat. Critically: does the middle beat reveal the payoff early? State plainly what the middle beat withholds; if it withholds nothing, that beat is redundant and the score is 4 or below. КЛЮЧОВО: задържа ли средният бит, или разкрива payoff-а. Това е най-честият дефект."
+        },
+        {
+          "id": "hook",
+          "label": "Hook window and concreteness",
+          "weight": 0.25,
+          "blocking": false,
+          "guidance": "From the Step 2 constants and Step 6. Is the hook between 2 and 3 seconds, and no more than 15% of total duration? Under 2s does not register; over 3s loses the scroll. Is the first beat's on-screen text concrete rather than abstract? Numbers and specifics outperform adjectives - 'Ден 847' beats 'Невероятна история'. Is the first frame readable without sound? Penalise abstraction, and penalise a hook that merely describes what is already visible on screen."
+        },
+        {
+          "id": "audio_caption",
+          "label": "Audio model, caption and CTA",
+          "weight": 0.15,
+          "blocking": false,
+          "guidance": "From Steps 7 and 8. Does the audio line match the audio model for the classified goal, and is it one concrete line rather than a mood word? For emotional goals check the systemic rule specifically: silence before the climax beats continuous music - cut 0.5s before the payoff. Then the caption formula: one emotional or factual statement, two emoji with one thematic, and one soft CTA or reflection line. Exactly one CTA, never hard-sell. Penalise a CTA placed in the final beat instead of the caption, unless the goal is Product."
+        }
+      ],
+      "critic_note": "",
+      "_calibration": "КАЛИБРАЦИЯ ПО ДАННИ, 26 валидни прогона (09-10.08.2026).\n\nПраг 4.2, вето veo_feasible < 4.0 -> минават 27% от историческите прогони. Разпределението има естествена пролука между 3.5 и 4.1; прагът стои в нея.\n\nЗАЩО НЕ 7.0: наблюдаваният таван по всички оси едновременно беше 5.25. По-лошо - ветото беше зашито на 7.0 в loop.py, а veo_feasible има таван 4 в 30+ прогона, значи ВСЕКИ скрипт се блокираше по конструкция. Това, а не качеството, беше причината за 0% pass rate.\n\nПРЕМАХНАТИ ОСИ: text_callback (константа 5.0 в 15 от 17) и safety (константа 8.0 в 16 от 17). Нула вариация = нула информация. Safety при това имаше вето. Заменени са с veo_scan() в loop.py - regex по PROMPT редовете, който не може да халюцинира, за разлика от критика.\n\nПРАГЪТ Е ТРЕСКА, НЕ АБСОЛЮТ. Ако методологията се подобри и минаващите станат над 50%, вдигни го. Преизчисли с studio/stats.py.\n\nВЕТОТО Е МАХНАТО ОТ veo_feasible (10.08, след 4-та документирана фабрикация). Прогон 119434fb: три широки статични кадъра на мъгла над река, нула субект, нула анатомия, идентичен референтен низ - regex каза 'чисто', критикът каза 'close-up anatomy + subject consistency failures' и даде 3.0. Оста е НАДЕЖДНА (разсейване 0.10 при повторение), но НЕВАЛИДНА - стабилно бърка. Ветото носи единствено veo_scan() в loop.py. veo_feasible остава като тегло, без право да блокира.",
+      "_max_rounds_note": "11.08: беше 1. При 1 рунд това не е generator-evaluator цикъл, а линтер: критикът произвежда точна, приложима критика и тя се изхвърля, защото няма рунд 2, в който да се приложи. Осем поредни прогона получиха 'бит 2 разкрива payoff-а рано' и нито един не получи възможност да го поправи. Върни на 1 само ако цената на рунд стане проблем - не защото 'така беше'.",
+      "_minimax_note": "2026-08-27: SCRIPT-ENGINE live file is v3.3 (MiniMax H3 Ready) - Step 5.5 continuous-shot mode. structure_scan() in loop.py exempts drafts whose header declares `генератор: MiniMax H3` from the verbatim-subject check (a continuous clip has one master prompt; video-vs-audio LCS is meaningless). veo_scan still scans all PROMPT lines including both master lines."
+    },
+    "code": {
+      "label": "Code change or technical project",
+      "threshold": 8.0,
+      "max_rounds": 3,
+      "output_hint": "A concrete implementation plan or the code itself, with the verification command that proves it works.",
+      "axes": [
+        {
+          "id": "correctness",
+          "label": "Correctness",
+          "weight": 0.3,
+          "blocking": true,
+          "guidance": "Does it do what was asked, and handle the failure cases? Score low for invented APIs, unverified library methods, assumed file layouts, and silent exception swallowing. Blocking: code that cannot run is worth nothing regardless of how elegant it reads."
+        },
+        {
+          "id": "verifiable",
+          "label": "Verifiability",
+          "weight": 0.25,
+          "blocking": true,
+          "guidance": "Is there a stated, runnable command or test proving the change works, plus a description of what its passing output looks like? 'It should work now' scores 1. Blocking: an unverifiable change cannot be reviewed."
+        },
+        {
+          "id": "scope",
+          "label": "Scope discipline",
+          "weight": 0.2,
+          "blocking": false,
+          "guidance": "Does it change only what the task requires? Penalise unrequested refactors, new abstractions with a single caller, renames that were not needed, and added dependencies where the standard library sufficed."
+        },
+        {
+          "id": "fit",
+          "label": "Fit with the existing codebase",
+          "weight": 0.15,
+          "blocking": false,
+          "guidance": "Does it follow the conventions already present in the surrounding files - naming, error handling, structure - rather than importing a different house style?"
+        },
+        {
+          "id": "assumptions",
+          "label": "Surfaced assumptions",
+          "weight": 0.1,
+          "blocking": false,
+          "guidance": "Are things it could not verify stated openly as assumptions rather than presented as fact? Reward explicit uncertainty, penalise confident invention."
+        }
+      ]
+    }
+  }
+}

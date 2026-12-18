@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Score · panel sketch</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== REUSED FROM index.html (lines 10-95) — do not redefine in prod, they already exist ===== */
+:root{
+  --bg:#15151F; --glass:rgba(31,31,43,.55); --hair:rgba(255,255,255,.07);
+  --violet:#8B5CF6; --cyan:#7DD3FC; --mint:#5EE2B5;
+  --amber:#F5B544; --red:#F26D6D;
+  --text:#F4F4F8; --muted:#8A8A9B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter Tight',system-ui,sans-serif;
+  font-size:14px;padding:40px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em}
+.card{background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid var(--hair);border-radius:16px;padding:20px}
+.num{font-size:clamp(23px,2.3vw,33px);font-weight:500;letter-spacing:-.02em;line-height:1}
+.eyebrow{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.2em;
+  font-size:10px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:12px}
+.between{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.track{height:2px;background:rgba(255,255,255,.07);border-radius:2px;margin-top:12px;overflow:hidden}
+.fill{height:100%;border-radius:2px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.09em;
+  padding:2px 7px;border-radius:4px;text-transform:uppercase}
+.ok{background:rgba(94,226,181,.14);color:var(--mint)}
+.bad{background:rgba(242,109,109,.16);color:var(--red)}
+
+/* ===================== NEW · Prompt Score panel (only these classes are new) ===================== */
+
+/* score bar — 10 equal segments, fill via .on on the first N segments */
+.scorebar{display:flex;gap:4px;margin-top:12px}
+.scorebar .seg{flex:1;height:14px;border-radius:4px;background:var(--hair)} /* var(--hair)=rgba(255,255,255,.07) */
+.scorebar .seg.on{background:var(--mint)}     /* default good */
+.scorebar.mid .seg.on{background:var(--amber)} /* 5-6 / 10 */
+.scorebar.bad .seg.on{background:var(--red)}    /* 0-4 / 10 */
+
+/* axis chip — three color states, tints of existing palette only */
+.axischip{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.axischip b{font-weight:500}
+.axischip.good{background:rgba(94,226,181,.14);color:var(--mint)}
+.axischip.mid {background:rgba(245,181,68,.16);color:var(--amber)}
+.axischip.bad {background:rgba(242,109,109,.16);color:var(--red)}
+
+/* drift warning banner — amber warn / red critical, both palette-derived */
+.drift{display:flex;align-items:center;gap:10px;border:1px solid;border-radius:12px;
+  padding:12px 14px;font-size:12.5px;margin-top:14px}
+.drift .mono{font-size:9px}
+.drift.warn{color:var(--amber);border-color:rgba(245,181,68,.40);background:rgba(245,181,68,.08)}
+.drift.crit{color:var(--red);border-color:rgba(242,109,109,.40);background:rgba(242,109,109,.08)}
+</style>
+</head>
+<body>
+  <div class="card" style="max-width:520px">
+    <div class="between">
+      <div>
+        <div class="eyebrow">Prompt Score</div>
+        <div class="num" style="margin-top:8px">8.2</div>
+      </div>
+      <span class="tag ok">passed</span>
+    </div>
+
+    <!-- score bar: 10 segments, 8 lit (good) -->
+    <div class="scorebar" role="img" aria-label="score 8 of 10">
+      <span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span>
+      <span class="seg on"></span><span class="seg on"></span><span class="seg on"></span><span class="seg on"></span>
+      <span class="seg"></span><span class="seg"></span>
+    </div>
+
+    <!-- axis breakdown: chips colored by value -->
+    <div class="row" style="gap:8px;margin-top:16px;flex-wrap:wrap">
+      <span class="axischip good">clarity <b>9.1</b></span>
+      <span class="axischip mid">tension <b>6.4</b></span>
+      <span class="axischip bad">drift <b>3.8</b></span>
+    </div>
+
+    <!-- drift warning banner -->
+    <div class="drift warn">
+      <span class="mono">Drift</span>
+      <span>prompt diverged 1.4 pts from last eval — re-run suggested</span>
+    </div>
+  </div>
+</body>
+</html>

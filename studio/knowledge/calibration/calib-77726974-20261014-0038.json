@@ -1,0 +1,123 @@
+{
+  "signature": "writer:8|critic:10|domain:1|threshold:2",
+  "n": 3136,
+  "sigma_max": 4.1549,
+  "verdict": "UNMEASURED",
+  "axes": {
+    "writer": {
+      "cc/claude-sonnet-5-medium": {
+        "n": 82,
+        "sigma": 0.2819,
+        "mean": 3.564
+      },
+      "deepseek/deepseek-v4-flash-0731": {
+        "n": 40,
+        "sigma": 3.1424,
+        "mean": 1.1125
+      },
+      "deepseek/deepseek-chat": {
+        "n": 20,
+        "sigma": 3.5767,
+        "mean": 2.7475
+      },
+      "minimax/minimax-m3:free": {
+        "n": 14,
+        "sigma": 2.8348,
+        "mean": 6.2429
+      },
+      "auto/best-coding": {
+        "n": 26,
+        "sigma": 2.9848,
+        "mean": 3.4269
+      },
+      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+        "n": 42,
+        "sigma": 4.1549,
+        "mean": 3.9905
+      },
+      "z-ai/glm-5.3-flash": {
+        "n": 438,
+        "sigma": 1.8913,
+        "mean": -0.3913
+      },
+      "inclusionai/ling-3.0-flash-fin:free": {
+        "n": 21,
+        "sigma": 1.6268,
+        "mean": 4.7571
+      }
+    },
+    "critic": {
+      "liquid/lfm-2.5-2.6b:free": {
+        "n": 87,
+        "sigma": 3.6198,
+        "mean": 5.1046
+      },
+      "gemini/gemini-3.1-flash-lite": {
+        "n": 235,
+        "sigma": 0.2772,
+        "mean": -0.9819
+      },
+      "gemini/gemini-3.1-flash-lite-preview": {
+        "n": 6,
+        "sigma": 0.1201,
+        "mean": 3.4583
+      },
+      "google/gemini-3.1-flash-lite": {
+        "n": 259,
+        "sigma": 3.2653,
+        "mean": 1.4737
+      },
+      "deepseek-v4-pro": {
+        "n": 20,
+        "sigma": 1.2976,
+        "mean": 7.1775
+      },
+      "google/gemini-3.5-flash-lite": {
+        "n": 6,
+        "sigma": 1.2392,
+        "mean": 6.3833
+      },
+      "gemini/gemini-3.5-flash": {
+        "n": 7,
+        "sigma": 1.9058,
+        "mean": 2.7071
+      },
+      "GEMINI": {
+        "n": 86,
+        "sigma": 0.2921,
+        "mean": 3.5703
+      },
+      "google/gemini-2.5-flash-lite": {
+        "n": 83,
+        "sigma": 3.2857,
+        "mean": 2.15
+      },
+      "auto/gemini": {
+        "n": 21,
+        "sigma": 3.3247,
+        "mean": 3.3429
+      }
+    },
+    "provider": {},
+    "domain": {
+      "video": {
+        "n": 823,
+        "sigma": 3.3383,
+        "mean": 1.7468
+      }
+    },
+    "threshold": {
+      "2.8": {
+        "n": 750,
+        "sigma": 3.3403,
+        "mean": 1.7549
+      },
+      "4.2": {
+        "n": 70,
+        "sigma": 3.3637,
+        "mean": 1.5979
+      }
+    }
+  },
+  "ts": "2026-10-14T00:38:32+0300"
+}

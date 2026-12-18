@@ -1,0 +1,80 @@
+[
+  {
+    "command": "node tests/check_inline_syntax.cjs",
+    "output": "syntax OK 3 script blocks",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "command": "node tests/promptor_inline_check.cjs",
+    "output": "PASS: inline/multiline, CRLF, fenced script, empty/supplied blocks, metadata exclusion, original preservation.",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "command": "node tests/test_jobs_lifecycle.cjs",
+    "output": "JOBS PASS: one timer after 3 starts, single-flight, no stale replay, one completion per ID, continued discovery, invalid payload rejected",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "command": "node tests/test_jobs_status_restore.cjs",
+    "output": "PASS: terminal -> HTTP503 -> terminal restored; log preserved; completion once.",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "command": "node tests/test_snapshot_lifecycle.cjs",
+    "output": "SNAPSHOT PASS: HTTP503/invalid payload preserve last-good, recovery, first error, single-flight",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "command": "node tests/test_sse_lifecycle.cjs",
+    "output": "SSE PASS: one owner, connecting/error/invalid fallback, native recovery, no live polling, closed retry\nRACE PASS: actual SSE supersedes late HTTP success/503; next HTTP still updates old data",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "command": "node tests/test_studio_trail.cjs",
+    "output": "TRAIL PASS: primary/legacy/empty, zero/null/invalid, tokens, exact selection with artifact caveat",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "command": "node tests/test_ui_links.cjs",
+    "output": "UI LINKS OK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "command": "node tests/test_ui_state.cjs",
+    "output": "UI STATE OK: helper + queue + board + snapshot preservation/validation/recovery/single-flight/unchanged-render",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "command": "node tests/test_visibility_lifecycle.cjs",
+    "output": "VISIBILITY PASS: hidden Analytics skipped; one resume refresh; only active tab refreshed; duplicate visible events ignored",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "command": "\".hermes/promptor-qa-venv/Scripts/python.exe\" -B -m unittest discover -s tests -p \"test_*.py\"",
+    "output": "..............E..............................====================================================================\r\n run     f80e9ae89c15\r\n topic   Тест артефакт\r\n domain  video  (threshold 2.8, max 2 rounds)\r\n writer  w/test                         [unknown]\r\n critic  c/test                         [unknown]\r\n====================================================================\r\n\r\n--- round 1/2 ---\r\n  writer  drafting... 2484 chars, 0.0s\r\n  regex   чисто\r\n  форма   чисто\r\n  fantastic 1 H3-проверки - WARN:\r\n            кирилица в PROMPT              -> Скрипт\r\n  critic  scoring... 9.07 / 10 FAIL\r\n      veo_feasible   ##############......  6.9\r\n      hook           #################### 10.0\r\n      verdict: ok\r\n\r\n--- round 2/2 ---\r\n  writer  drafting... 2484 chars, 0.0s\r\n  regex   чисто\r\n  форма   чисто\r\n  fantastic 1 H3-проверки - WARN:\r\n            кирилица в PROMPT              -> Скрипт\r\n  critic  scoring... .7.55 / 10 FAIL\r\n      veo_feasible   #############.......  6.5\r\n      hook           ################....  8.0\r\n      verdict: ok\r\n\r\n  round cap reached without clearing the threshold.\r\n  best score was 9.07 - escalating to you rather than shipping it.\r\n\r\n====================================================================\r\n status   FAILED   score 9.07   rounds 2\r\n tokens   400 in / 800 out\r\n saved    C:\\Users\\user\\AppData\\Local\\Temp\\tmpub8sh_m_\\artifact.md\r\n\r\n NEXT: the render is the only manual step - Veo has no API on a\r\n subscription plan. Open the file, take the per-shot prompts into\r\n Flow or the Gemini app, and render the cheapest tier first.\r\n====================================================================\r\n====================================================================\r\n run     8ff476a4838a\r\n topic   Тест артефакт\r\n domain  video  (threshold 2.8, max 2 rounds)\r\n writer  w/test                         [unknown]\r\n critic  c/test                         [unknown]\r\n====================================================================\r\n\r\n--- round 1/2 ---\r\n  writer  drafting... 2484 chars, 0.0s\r\n  regex   чисто\r\n  форма   чисто\r\n  fantastic 1 H3-проверки - WARN:\r\n            кирилица в PROMPT              -> Скрипт\r\n  critic  scoring... 9.07 / 10 FAIL\r\n      veo_feasible   ##############......  6.9\r\n      hook           #################### 10.0\r\n      verdict: ok\r\n\r\n--- round 2/2 ---\r\n  writer  drafting... 2484 chars, 0.0s\r\n  regex   чисто\r\n  форма   чисто\r\n  fantastic 1 H3-проверки - WARN:\r\n            кирилица в PROMPT              -> Скрипт\r\n  critic  scoring... ..........\r\n======================================================================\r\nERROR: test_http_and_presets (test_promptor.PromptorTests.test_http_and_presets)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\user\\Desktop\\hermes-mission-control\\tests\\test_promptor.py\", line 125, in test_http_and_presets\r\n    req('/api/promptor/preview',{},'https://evil.invalid')\r\n  File \"C:\\Users\\user\\Desktop\\hermes-mission-control\\tests\\test_promptor.py\", line 113, in req\r\n    with urlopen(Request(base+path,data=data,headers=headers),timeout=5) as r:\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\urllib\\request.py\", line 215, in urlopen\r\n    return opener.open(url, data, timeout)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\urllib\\request.py\", line 515, in open\r\n    response = self._open(req, data)\r\n               ^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\urllib\\request.py\", line 532, in _open\r\n    result = self._call_chain(self.handle_open, protocol, protocol +\r\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\urllib\\request.py\", line 492, in _call_chain\r\n    result = func(*args)\r\n             ^^^^^^^^^^^\r\n  File \"C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\urllib\\request.py\", line 1373, in http_open\r\n    return self.do_open(http.client.HTTPConnection, req)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\urllib\\request.py\", line 1348, in do_open\r\n    r = h.getresponse()\r\n        ^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\http\\client.py\", line 1430, in getresponse\r\n    response.begin()\r\n  File \"C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\http\\client.py\", line 331, in begin\r\n    version, status, reason = self._read_status()\r\n                              ^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\http\\client.py\", line 292, in _read_status\r\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\r\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\socket.py\", line 720, in readinto\r\n    return self._sock.recv_into(b)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^\r\nConnectionAbortedError: [WinError 10053] An established connection was aborted by the software in your host machine\r\n\r\n----------------------------------------------------------------------\r\nRan 56 tests in 2.054s\r\n\r\nFAILED (errors=1)\r\n4.13 / 10 PASS\r\n      veo_feasible   ##############......  7.0\r\n      hook           ######..............  2.9\r\n      verdict: ok\r\n\r\n  threshold cleared in 2 round(s).\r\n\r\n====================================================================\r\n status   PASSED   score 4.13   rounds 2\r\n tokens   400 in / 800 out\r\n saved    C:\\Users\\user\\AppData\\Local\\Temp\\tmpk0hx5b5y\\artifact.md\r\n\r\n NEXT: the render is the only manual step - Veo has no API on a\r\n subscription plan. Open the file, take the per-shot prompts into\r\n Flow or the Gemini app, and render the cheapest tier first.\r\n====================================================================",
+    "exit_code": 1,
+    "error": null
+  },
+  {
+    "command": "\".hermes/promptor-qa-venv/Scripts/python.exe\" -B tests/studio_trail_browser_check.py",
+    "output": "STUDIO TRAIL BROWSER PASS: served UI, two rounds, zero/null, usage and exact selection; no JS errors",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "command": "\".hermes/promptor-qa-venv/Scripts/python.exe\" -B tests/promptor_dashboard_check.py",
+    "output": "DOM idempotence: {'tab': 'promptor', 'panels': ['p-promptor']} -> {'tab': 'promptor', 'panels': ['p-promptor']}\r\nPASS: initial #promptor; Studio import; tab hash; Back/Forward; directive callback; no page errors. Catalog/other module payloads mocked; no model calls.",
+    "exit_code": 0,
+    "error": null
+  }
+]

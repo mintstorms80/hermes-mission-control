@@ -1,0 +1,51 @@
+Допускания:
+- Цел: ИНФОРМАЦИЯ (с доза AWE → SHARE)
+- Формат: TikTok / Reels, 10s, 3 кадъра, 9:16
+- Генератор: Veo 3 (one-shot)
+- Ъгъл: Преформулиран по Гейт 2.5
+
+🚦 ГЕЙТ 2.5:
+- Субект = кошерът + пчелният поток (не пчеларят)
+- Обект = димът от пушака, утринната светлина, росата
+- Агент = Задължително нечовешки елемент: физиката на дима, пчелната маса, прогресията на изгрева
+- Ъгъл = Ритуалът е разказан през „гледната точка" на кошера. Пчеларят никога не влиза в кадър — присъствието му се доказва само чрез дима, който навлиза в сцената оф-скрийн.
+
+[SUBJECT_BASE_STRING] = "a weathered wooden beehive with a warm glowing entrance standing in a misty wildflower apiary at first light"
+
+HOOK ВАРИАНТИ:
+- Вариант A (Негативна рамка / Страх): „Една грешка с дима — и роят избухва."
+- Вариант B (Контра-интуитивен факт): „Пушакът не гони пчелите."
+- Вариант C (Когнитивен дисонанс): „Утринният ритуал започва без пчеларя."
+Избран Hook: **C** — дисонансът „ритуал без човек" държи гледача до кадър 3, за да разбере къде се появява хората.
+
+---
+
+# Ритуалът без пчелар
+СКРИПТ #1 · Утринен ритуал на пчелар · цел: ИНФОРМАЦИЯ · формат: 3 кадъра / 10s / 9:16 · генератор: Veo 3 · arc: A2
+
+▸ КАДЪР 1 [0.0–3.0s] · HOOK
+PROMPT: Ultra-realistic cinematic macro nature film, soft volumetric dawn light, shallow depth of field — a weathered wooden beehive with a warm glowing entrance standing in a misty wildflower apiary at first light; a steady stream of honeybees begins to ripple in and out of the entrance as dew evaporates in thin golden beams through the mist; slow push-in from a static vertical wide frame; audio: quiet cricket fade-out, low awakening hive hum, first distant birdsong.
+ТЕКСТ: "Ритуалът започва без човек"
+
+▸ КАДЪР 2 [3.0–6.5s] · TENSION
+PROMPT: Ultra-realistic cinematic macro nature film, soft volumetric dawn light, shallow depth of field — a weathered wooden beehive with a warm glowing entrance standing in a misty wildflower apiary at first light; thick white smoke drifts slowly across the hive body like low weather rolling in, the stream of bees slowing and retreating inward as the hum deepens into a heavy muted drone; same slow push-in, slightly closer to the entrance; audio: rhythmic soft smoker puffs from off-screen, dense drowsy buzzing.
+ТЕКСТ: "Димът не гони. Приспива."
+*ЗАБЕЛЕЖКА: Payoff-ът НЕ ТРЯБВА да се разкрива тук! (Димът успокоява — но защо и какво следва, само в кадър 3.)*
+
+▸ КАДЪР 3 [6.5–10.0s] · PAYOFF
+PROMPT: Ultra-realistic cinematic macro nature film, soft volumetric dawn light, shallow depth of field — a weathered wooden beehive with a warm glowing entrance standing in a misty wildflower apiary at first light; the smoke dissolves into flooding golden sunlight, the hive glows amber and the steady stream of bees pours out again in calm synchronized morning flight as the mist lifts off the meadow behind; slow pull-back revealing the whole glowing apiary row; audio: the drone harmonizes into a full content morning chorus, one soft warm whoosh settling at the end.
+ТЕКСТ: "Човекът е последната нота в ритуала"
+
+🔊 АУДИО ДИЗАЙН: [0–3s] Офрийд светът на рассвета: сверчки затихват, първи чуруликане, нисък „будящ" хъм от входа на кошера. [3–6.5s] Метроном от оф-скрийн пушак: меки, ритмични „пух" издихания; хъмът сгъстява и потъва в сънлив нисък дрон. [6.5–10s] Дронът се разпада в хармонична хъм-акорда + пълна утринна симфония от полето; последен мек whoosh на 10s, който се захваща безпроблемно с началните сверчки за seamless loop.
+
+📝 CAPTION: Димът не прогонва — а превключва пчелина в „тих режим". Точно затова стариите пчелари палят пушака още пред изгрева. 🐝🌫️ Ако познаваш пчелар — изпрати му това.
+⚠️ РИСК АНАЛИЗ: Най-рисковият детайл е димът — Veo 3 може да го рендерира като пожар или да генерира ръка, държаща пушака. Неутрализирано чрез: (1) източникът на дъма е изцяло оф-скрийн („from off-screen"), (2) димът е описан като метеорологичен слой („like low weather rolling in"), а не като струя от уред, (3) пчелите са само „a steady stream" — безбройна текстура, а не преброими индивиди.
+
+### TIKTOK PUBLISHING KIT
+- Hook variant: C — когнитивен дисонанс („ритуал без човек" → разкритие в кадър 3)
+- SEO Title (On-screen): „Утринният ритуал на пчелина"
+- Description: Защо пушакът приспива, а не гони? Ритуалът, който пчеларят само последва — пчелите го знаят преди него.
+- Hashtags: #пчеларство #пчели #природа #традиция #veo3
+
+---
+✅ **LOOP ANCHOR:** КАДЪР 3 завършва с „…в ритуала" → граматически се захваща директно към първата дума на КАДЪР 1 „Ритуалът…" — клипът се превърта безшовно (ритуал → ритуал).

@@ -1,0 +1,5 @@
+{
+  "output": "VISIBILITY PASS: hidden Analytics skipped; one resume refresh; only active tab refreshed; duplicate visible events ignored\nsyntax OK 3 script blocks\nVISIBILITY: hidden analytics=0; resume analytics=1, snapshot=1; duplicate visible event ignored.\r\nPROMPTOR: real defaults/presets Handler routes; rendered iframe, Editor and 29 flags; no JS errors or model calls.\r\n....\r\n----------------------------------------------------------------------\r\nRan 4 tests in 1.176s\r\n\r\nOK",
+  "exit_code": 0,
+  "error": null
+}

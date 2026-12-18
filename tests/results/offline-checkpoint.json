@@ -1,0 +1,56 @@
+[
+  {
+    "test": "tests/check_inline_syntax.cjs",
+    "output": "syntax OK 3 script blocks",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "tests/promptor_inline_check.cjs",
+    "output": "PASS: inline/multiline, CRLF, fenced script, empty/supplied blocks, metadata exclusion, original preservation.",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "tests/test_jobs_lifecycle.cjs",
+    "output": "JOBS PASS: one timer after 3 starts, single-flight, no stale replay, one completion per ID, continued discovery, invalid payload rejected",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "tests/test_jobs_status_restore.cjs",
+    "output": "PASS: terminal -> HTTP503 -> terminal restored; log preserved; completion once.",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "tests/test_snapshot_lifecycle.cjs",
+    "output": "SNAPSHOT PASS: HTTP503/invalid payload preserve last-good, recovery, first error, single-flight",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "tests/test_sse_lifecycle.cjs",
+    "output": "SSE PASS: one owner, connecting/error/invalid fallback, native recovery, no live polling, closed retry\nRACE PASS: actual SSE supersedes late HTTP success/503; next HTTP still updates old data",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "tests/test_ui_links.cjs",
+    "output": "UI LINKS OK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "tests/test_ui_state.cjs",
+    "output": "UI STATE OK: helper + queue + board + snapshot preservation/validation/recovery/single-flight/unchanged-render",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "Python unittest discovery",
+    "output": "............................................====================================================================\r\n run     1a58ea429d60\r\n topic   Тест артефакт\r\n domain  video  (threshold 2.8, max 2 rounds)\r\n writer  w/test                         [unknown]\r\n critic  c/test                         [unknown]\r\n====================================================================\r\n\r\n--- round 1/2 ---\r\n  writer  drafting... 2484 chars, 0.0s\r\n  regex   чисто\r\n  форма   чисто\r\n  fantastic 1 H3-проверки - WARN:\r\n            кирилица в PROMPT              -> Скрипт\r\n  critic  scoring... 9.07 / 10 FAIL\r\n      veo_feasible   ##############......  6.9\r\n      hook           #################### 10.0\r\n      verdict: ok\r\n\r\n--- round 2/2 ---\r\n  writer  drafting... 2484 chars, 0.0s\r\n  regex   чисто\r\n  форма   чисто\r\n  fantastic 1 H3-проверки - WARN:\r\n            кирилица в PROMPT              -> Скрипт\r\n  critic  scoring... .7.55 / 10 FAIL\r\n      veo_feasible   #############.......  6.5\r\n      hook           ################....  8.0\r\n      verdict: ok\r\n\r\n  round cap reached without clearing the threshold.\r\n  best score was 9.07 - escalating to you rather than shipping it.\r\n\r\n====================================================================\r\n status   FAILED   score 9.07   rounds 2\r\n tokens   400 in / 800 out\r\n saved    C:\\Users\\user\\AppData\\Local\\Temp\\tmpo3m96n4y\\artifact.md\r\n\r\n NEXT: the render is the only manual step - Veo has no API on a\r\n subscription plan. Open the file, take the per-shot prompts into\r\n Flow or the Gemini app, and render the cheapest tier first.\r\n====================================================================\r\n====================================================================\r\n run     dcbbb661e797\r\n topic   Тест артефакт\r\n domain  video  (threshold 2.8, max 2 rounds)\r\n writer  w/test                         [unknown]\r\n critic  c/test                         [unknown]\r\n====================================================================\r\n\r\n--- round 1/2 ---\r\n  writer  drafting... 2484 chars, 0.0s\r\n  regex   чисто\r\n  форма   чисто\r\n  fantastic 1 H3-проверки - WARN:\r\n            кирилица в PROMPT              -> Скрипт\r\n  critic  scoring... 9.07 / 10 FAIL\r\n      veo_feasible   ##############......  6.9\r\n      hook           #################### 10.0\r\n      verdict: ok\r\n\r\n--- round 2/2 ---\r\n  writer  drafting... 2484 chars, 0.0s\r\n  regex   чисто\r\n  форма   чисто\r\n  fantastic 1 H3-проверки - WARN:\r\n            кирилица в PROMPT              -> Скрипт\r\n  critic  scoring... ..........\r\n----------------------------------------------------------------------\r\nRan 55 tests in 2.234s\r\n\r\nOK\r\n4.13 / 10 PASS\r\n      veo_feasible   ##############......  7.0\r\n      hook           ######..............  2.9\r\n      verdict: ok\r\n\r\n  threshold cleared in 2 round(s).\r\n\r\n====================================================================\r\n status   PASSED   score 4.13   rounds 2\r\n tokens   400 in / 800 out\r\n saved    C:\\Users\\user\\AppData\\Local\\Temp\\tmpb8s0uqce\\artifact.md\r\n\r\n NEXT: the render is the only manual step - Veo has no API on a\r\n subscription plan. Open the file, take the per-shot prompts into\r\n Flow or the Gemini app, and render the cheapest tier first.\r\n====================================================================",
+    "exit_code": 0,
+    "error": null
+  }
+]

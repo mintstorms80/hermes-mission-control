@@ -1,0 +1,13 @@
+{
+  "writer": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+  "critic": "deepseek-v4-pro",
+  "provider": "opencode-go",
+  "writer_bases": [
+    "https://openrouter.ai/api/v1"
+  ],
+  "critic_bases": [
+    "https://opencode.ai/zen/go/v1"
+  ],
+  "writer_provider": "openrouter",
+  "critic_provider": "opencode-go"
+}

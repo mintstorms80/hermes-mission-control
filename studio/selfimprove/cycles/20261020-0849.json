@@ -1,0 +1,45 @@
+{
+  "stamp": "20261020-0849",
+  "steps": {
+    "measure": 0,
+    "drift": 0,
+    "rulecoverage": 0,
+    "propose": 0,
+    "ledger": 0
+  },
+  "candidates": [
+    {
+      "id": "gap-SCRIPT-ENGINE-v1.md-38",
+      "target_file": "studio/knowledge/SCRIPT-ENGINE-v1.md",
+      "change": "Добави липсващо правило: Целта определя arc-набора, текстовото правило, аудиото и CTA-то. Класифицирай в ",
+      "acceptance_cmd": "python -B tests/verify_all.py",
+      "rollback_cmd": "cp -f studio/knowledge/SCRIPT-ENGINE-v1.md.pre-si-cp013 studio/knowledge/SCRIPT-ENGINE-v1.md",
+      "expected_gain": "Покритие на правила: 121/121",
+      "risk": "low",
+      "go_required": true
+    },
+    {
+      "id": "gap-LOCAL-DELTAS.md-1168",
+      "target_file": "studio/knowledge/LOCAL-DELTAS.md",
+      "change": "Добави липсващо правило: | `test_structure_scan_exempts_minimax_h3_drafts` | `structure_scan()` продължав",
+      "acceptance_cmd": "python -B tests/verify_all.py",
+      "rollback_cmd": "cp -f studio/knowledge/LOCAL-DELTAS.md.pre-si-cp013 studio/knowledge/LOCAL-DELTAS.md",
+      "expected_gain": "Покритие на правила: 121/121",
+      "risk": "low",
+      "go_required": true
+    },
+    {
+      "id": "gap-LOCAL-DELTAS.md-1361",
+      "target_file": "studio/knowledge/LOCAL-DELTAS.md",
+      "change": "Добави липсващо правило: 3. H3 dispatch-ът (ДОПЪЛНЕНИЕ 03.09.1) работеше, но `loop.py:1080`",
+      "acceptance_cmd": "python -B tests/verify_all.py",
+      "rollback_cmd": "cp -f studio/knowledge/LOCAL-DELTAS.md.pre-si-cp013 studio/knowledge/LOCAL-DELTAS.md",
+      "expected_gain": "Покритие на правила: 121/121",
+      "risk": "low",
+      "go_required": true
+    }
+  ],
+  "sigma_max": 4.1549,
+  "drift": 0,
+  "coverage": "116/126"
+}

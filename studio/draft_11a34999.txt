@@ -1,0 +1,31 @@
+Допускания: цел=ЕМОЦИЯ/SHARE (изведена от темата), формат=3 кадъра / 10s / Reels, генератор=one-shot (default). Гейт 2.5 даде сигнал — пчеларят е човешки агент, ъгълът е преформулиран към кошера.
+
+```
+СКРИПТ #001 · утринен ритуал на пчелар · цел: ЕМОЦИЯ/SHARE · формат: 3 кадъра / 10s / Reels 9:16 · генератор: one-shot (Veo-клас) · arc: A1
+🚦 ГЕЙТ 2.5: субект=дървен кошер + пчели (колектив) · обект=тънка воал дим · агент=физиката (слънчева светлина, топлина, дим) · ъгъл=преформулиран: пчеларят е човешки агент в кадър — ъгълът е пренасочен към кошера; присъствието му се подразбира само от дима извън кадър
+
+▸ КАДЪР 1 [0.0–3.0s] · HOOK
+PROMPT: Cinematic pre-dawn mood, wide static shot: a weathered wooden beehive with a small dark entrance, standing alone in a misty meadow. The hive is completely still, no bees visible. Cold blue twilight light, low fog drifting slowly over the grass, shallow depth of field, static camera, fixed frame.
+ТЕКСТ: "Преди слънцето — тишина."
+
+▸ КАДЪР 3 [3.0–6.5s] · TENSION
+PROMPT: a weathered wooden beehive with a small dark entrance, standing alone in a misty meadow. A thin veil of pale smoke drifts slowly across the hive, gravity-soft, hugging the wood grain. The first warm amber light touches the hive roof while the meadow fog thins to a faint haze. The entrance stays dark and still, no bees visible. Static camera, fixed frame, shallow depth of field.
+ТЕКСТ: "Първият дим. Нищо не се движи."
+*ЗАБЕЛЕЖКА: Payoff-ът НЕ ТРЯБВА да се разкрива тук. Средният кадър държи кошера в изходното състояние от кадър 1 — носи само светлина и дим; нула ново действие на субекта.*
+
+▸ КАДЪР 3 [6.5–10s] · PAYOFF
+PROMPT: a weathered wooden beehive with a small dark entrance, standing alone in a misty meadow. Golden morning sunlight floods the wood. A steady stream of bees begins pouring from the small dark entrance — a golden drift rising with natural momentum into the brightening air, one continuous mass, not individual bodies. Warm backlight, pollen motes floating in the light, static camera, fixed frame, shallow depth of field.
+ТЕКСТ: "След слънцето — 40 000 крила."
+
+🔊 АУДИО: тих ambient на разсъмване → пълна тишина 0.5s преди payoff → топъл музикален момент, под него нарастващо жужене
+📝 CAPTION: Всичко започва с едно тихо утро, преди слънцето да го събуди 🐝🌅 Кой друг ритуал заслужава такова търпение?
+⚠️ РИСК: димът идва от извън кадър — не рендирай източник (ручка, пушалка, ръка); пчелите са колективна маса в средно-широк план, без close-up на отделни индивиди
+📊 СТАТУС: непроверен · ротация: животни/природа/ритуал
+```
+
+### TIKTOK PUBLISHING KIT
+**SEO Title (On-screen):** Утринен ритуал на пчелар
+**Description:** Тишината преди слънцето и първото жужене — така изглежда утринната проверка на кошера. Пчеларство, търпение и един дървен кошер в мъглата.
+**Hashtags:** #пчеларство #пчели #кошер #пчелар #селскиживот #природа
+
+Одит: един arc (A1) · хук 3.0s при <15s формат (в таблицния диапазон, ≥2.0s под) · callback „тишина → крила" · текстове 4–5 думи (лимит 4–7) · нула монтажни термини в промптите · дословно идентичен референтен низ и в трите кадъра · нула ръце/деца/второ тяло · статус непроверен, без прогнози.

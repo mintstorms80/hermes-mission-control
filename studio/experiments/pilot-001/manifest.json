@@ -1,0 +1,8 @@
+{
+  "id": "pilot-001",
+  "name": "Pilot without new runner",
+  "created": "2026-09-18T04:00:00Z",
+  "status": "pending",
+  "description": "6 drafts, 9 critique requests, 3 manual renders",
+  "tools": {"writer": "studio/writer_only.py", "critic": "studio/critique_only.py"}
+}

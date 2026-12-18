@@ -1,0 +1,416 @@
+[
+  {
+    "id": "ae1ce606-3b64-4d20-8863-298474b7a235",
+    "captured_at": "2026-10-16T07:42:00.664467",
+    "source": "web_scan_oct2026",
+    "terms_json": "[{\"term\": \"Meta Muse Wonder\", \"volume\": 45000, \"growth_pct\": 320.0}, {\"term\": \"AI agent safety\", \"volume\": 89000, \"growth_pct\": 180.0}, {\"term\": \"Anthropic IPO\", \"volume\": 120000, \"growth_pct\": 95.0}, {\"term\": \"CoreWeave bonds\", \"volume\": 34000, \"growth_pct\": -40.0}, {\"term\": \"China humanoid robots\", \"volume\": 67000, \"growth_pct\": 210.0}]"
+  },
+  {
+    "id": "7359c4997afd4544be755b43716db29b",
+    "captured_at": "2026-08-22T16:34:54",
+    "source": "topic_detail",
+    "terms_json": "[{\"term\": \"pet rescue\", \"volume\": 228000, \"growth_pct\": 51.9}]"
+  },
+  {
+    "id": "39872a3899094d2b9e2378263a2441ec",
+    "captured_at": "2026-08-22T16:34:50",
+    "source": "topic_detail",
+    "terms_json": "[{\"term\": \"RescuedDog\", \"volume\": 5100, \"growth_pct\": null}]"
+  },
+  {
+    "id": "3faeaa6a4f4f4175b494d3c6b4fddbf7",
+    "captured_at": "2026-08-22T16:34:44",
+    "source": "topic_detail",
+    "terms_json": "[{\"term\": \"Stray Dogs Anime\", \"volume\": 213000, \"growth_pct\": 156.6}]"
+  },
+  {
+    "id": "b9bfd6489b81432e9f7fcb33f5ff3357",
+    "captured_at": "2026-08-22T16:34:40",
+    "source": "topic_detail",
+    "terms_json": "[{\"term\": \"Stray Dogs Anime\", \"volume\": 213000, \"growth_pct\": 156.6}]"
+  },
+  {
+    "id": "221d4b0edc54434badf140d4f858bc85",
+    "captured_at": "2026-08-22T16:19:47",
+    "source": "topic_detail",
+    "terms_json": "[{\"term\": \"helping stray and pet animals\", \"volume\": 1970000, \"growth_pct\": 219.8}]"
+  },
+  {
+    "id": "409ce993b92e450b9ecda4b27530124f",
+    "captured_at": "2026-08-22T16:13:58",
+    "source": "search",
+    "terms_json": "[{\"term\": \"pet owners and unusual pets\", \"volume\": 4780000, \"growth_pct\": 190.3}, {\"term\": \"pets waiting for their owners\", \"volume\": 3510000, \"growth_pct\": 197.3}, {\"term\": \"pet or owner\", \"volume\": 63400, \"growth_pct\": null}, {\"term\": \"pet owner and vet humor\", \"volume\": 4130000, \"growth_pct\": 193.4}, {\"term\": \"pet owners and animal lovers\", \"volume\": 4170000, \"growth_pct\": 193.1}, {\"term\": \"identifying a pet owner\", \"volume\": 4120000, \"growth_pct\": 193.4}, {\"term\": \"pets recognizing their owners\", \"volume\": 2480000, \"growth_pct\": 208.9}, {\"term\": \"pet reunions with owners\", \"volume\": 4070000, \"growth_pct\": 193.7}, {\"term\": \"pet recognition of owners\", \"volume\": 2940000, \"growth_pct\": 202.6}, {\"term\": \"pets waking owners in mornings\", \"volume\": 2830000, \"growth_pct\": 203.9}]"
+  },
+  {
+    "id": "b964193f6b724dee928d9386e8d898e0",
+    "captured_at": "2026-08-22T16:11:03",
+    "source": "search",
+    "terms_json": "[{\"term\": \"most popular dances\", \"volume\": 271000, \"growth_pct\": 1000.0}, {\"term\": \"Popular Dances\", \"volume\": 195000, \"growth_pct\": 55.0}, {\"term\": \"popular dance rankings and trends\", \"volume\": 2120000, \"growth_pct\": 215.9}, {\"term\": \"popular dance trends in 2025\", \"volume\": 4770000, \"growth_pct\": 190.4}, {\"term\": \"dance trends for popular songs\", \"volume\": 2920000, \"growth_pct\": 202.8}, {\"term\": \"traditional and popular dance styles\", \"volume\": 4110000, \"growth_pct\": 193.4}, {\"term\": \"dance videos for popular songs\", \"volume\": 3890000, \"growth_pct\": 194.7}, {\"term\": \"popular line dances\", \"volume\": 266000, \"growth_pct\": null}, {\"term\": \"popular tt dances\", \"volume\": 193000, \"growth_pct\": 1000.0}, {\"term\": \"dance videos to popular songs\", \"volume\": 2450000, \"growth_pct\": 197.7}]"
+  },
+  {
+    "id": "197e933ffd2b42f1a304da0166616f72",
+    "captured_at": "2026-08-22T16:02:07",
+    "source": "search",
+    "terms_json": "[{\"term\": \"dogs sitting like humans\", \"volume\": 4340000, \"growth_pct\": 192.3}]"
+  },
+  {
+    "id": "4191fd83b0144f048637ae212ed39634",
+    "captured_at": "2026-08-22T16:01:47",
+    "source": "search",
+    "terms_json": "[{\"term\": \"how dogs see humans\", \"volume\": 2360000, \"growth_pct\": 210.9}, {\"term\": \"how animals see humans\", \"volume\": 4160000, \"growth_pct\": 193.2}, {\"term\": \"dogs sitting like humans\", \"volume\": 4340000, \"growth_pct\": 192.3}, {\"term\": \"dogs behaving like humans\", \"volume\": 4760000, \"growth_pct\": 190.4}, {\"term\": \"how cats see humans\", \"volume\": 2220000, \"growth_pct\": 213.8}, {\"term\": \"treating dogs like humans\", \"volume\": 3630000, \"growth_pct\": 196.4}, {\"term\": \"dogs helping humans and animals\", \"volume\": 4510000, \"growth_pct\": 191.5}, {\"term\": \"how birds see humans\", \"volume\": 3810000, \"growth_pct\": 195.2}, {\"term\": \"dogs kissing and licking humans\", \"volume\": 4280000, \"growth_pct\": 192.5}, {\"term\": \"funny dogs acting like humans\", \"volume\": 2240000, \"growth_pct\": 213.2}]"
+  },
+  {
+    "id": "27ea9a4c626c459d888da8eede6a7628",
+    "captured_at": "2026-08-22T15:32:32",
+    "source": "search",
+    "terms_json": "[{\"term\": \"most popular dances\", \"volume\": 271000, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"Popular Dances\", \"volume\": 195000, \"growth_pct\": 55.0, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"popular dance rankings and trends\", \"volume\": 2120000, \"growth_pct\": 215.9, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"popular dance trends in 2025\", \"volume\": 4770000, \"growth_pct\": 190.4, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dance trends for popular songs\", \"volume\": 2920000, \"growth_pct\": 202.8, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"traditional and popular dance styles\", \"volume\": 4110000, \"growth_pct\": 193.4, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dance videos for popular songs\", \"volume\": 3890000, \"growth_pct\": 194.7, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"popular line dances\", \"volume\": 266000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"popular tt dances\", \"volume\": 193000, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"dance videos to popular songs\", \"volume\": 2450000, \"growth_pct\": 197.7, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "65d29177d5be4b819a5aa23654ca7a6e",
+    "captured_at": "2026-08-22T15:23:11",
+    "source": "search",
+    "terms_json": "[{\"term\": \"dog shows and show dogs\", \"volume\": 3850000, \"growth_pct\": 195.0, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "64b406e3a94d4ebc921f3733611bc114",
+    "captured_at": "2026-08-22T15:22:51",
+    "source": "search",
+    "terms_json": "[{\"term\": \"dogs reacting to other dogs\", \"volume\": 4690000, \"growth_pct\": 190.7, \"growth_capped\": false, \"creators\": 0, \"related\": []}]"
+  },
+  {
+    "id": "bc9b36f4baeb48beaeaf4a5b467ae6a9",
+    "captured_at": "2026-08-22T15:22:43",
+    "source": "search",
+    "terms_json": "[{\"term\": \"dog masks and masked dogs\", \"volume\": 4290000, \"growth_pct\": 192.5, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog mask costumes and characters\", \"volume\": 3170000, \"growth_pct\": 200.2, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"face masks and mask meanings\", \"volume\": 4480000, \"growth_pct\": 191.6, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog shows and show dogs\", \"volume\": 3850000, \"growth_pct\": 195.0, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"face masks and mask types\", \"volume\": 3930000, \"growth_pct\": 194.5, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"wrestling masks and masked wrestlers\", \"volume\": 4170000, \"growth_pct\": 193.1, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"happy face masks and masking\", \"volume\": 4200000, \"growth_pct\": 193.0, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"face masks and mask trends\", \"volume\": 3950000, \"growth_pct\": 194.4, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Japanese masks and face masks\", \"volume\": 4080000, \"growth_pct\": 193.6, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "836e10aacf7e4e798782bcf010105b62",
+    "captured_at": "2026-08-22T15:22:36",
+    "source": "search",
+    "terms_json": "[{\"term\": \"Funny puppy\", \"volume\": 238000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"DancingTrend\", \"volume\": 198000, \"growth_pct\": 33.2, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Lipsyncs\", \"volume\": 226000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Cat cuddles\", \"volume\": 77800, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"womens beach outfit\", \"volume\": 66700, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"self growth motivation\", \"volume\": 261000, \"growth_pct\": 80.3, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Baby kitties\", \"volume\": 223000, \"growth_pct\": 63.2, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"selling beauty product\", \"volume\": 71000, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"million views of tiktok videos\", \"volume\": 77500, \"growth_pct\": 210.0, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "837a3653104245b78a499d978cb3a55c",
+    "captured_at": "2026-08-22T15:22:26",
+    "source": "search",
+    "terms_json": "[{\"term\": \"Messi Depth Style Trend Goes Viral\", \"volume\": 27500000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"2026 fortnite cheat codes sharing\", \"volume\": 26900000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Rafe Outer Banks Kurta moment\", \"volume\": 26700000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"kai reacts to la peace\", \"volume\": 24400000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"La Peace Goes Viral\", \"volume\": 22100000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"outer bank S5 pope and cleo goes viral\", \"volume\": 20700000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Cat in the hat in ireland meme\", \"volume\": 20400000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Black Spider trend\", \"volume\": 20300000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"thats la peace original clip goes viral\", \"volume\": null, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "0297297dda8040008ad4693d2502853f",
+    "captured_at": "2026-08-22T15:13:03",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"Messi Depth Style Trend Goes Viral\", \"volume\": 27500000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"2026 fortnite cheat codes sharing\", \"volume\": 26900000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Rafe Outer Banks Kurta moment\", \"volume\": 26700000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"kai reacts to la peace\", \"volume\": 24400000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"La Peace Goes Viral\", \"volume\": 22100000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"outer bank S5 pope and cleo goes viral\", \"volume\": 20700000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Cat in the hat in ireland meme\", \"volume\": 20400000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Black Spider trend\", \"volume\": 20300000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"thats la peace original clip goes viral\", \"volume\": null, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "07241ed54058482681deac106f1bfa0d",
+    "captured_at": "2026-08-22T15:12:55",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"Social Posts Anticipate GCSE Results Day\", \"volume\": 107000000, \"growth_pct\": 89.5, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"outer banks Sarah cameron goes viral\", \"volume\": 82900000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Avengers: Doomsday \\\"I am doom\\\" line is viral\", \"volume\": 77000000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"outer banks jj meeting kiara scene\", \"volume\": 65300000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Fans Share Outer Banks S5E1 Clips\", \"volume\": 62600000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"how to see the first episode obx 5\", \"volume\": 53900000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"rafe cameron edit season 5\", \"volume\": 52700000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"KATSEYE hootie frutti lyrics song trend\", \"volume\": null, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "6157d8b83da344af86cba55e223443f2",
+    "captured_at": "2026-08-22T15:12:46",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"unicorn frappuccino pink wall trend\", \"volume\": 34800000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"map exp fortnite new season viral\", \"volume\": 30800000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"TikToker Reenacts Lindsay Clancy Timeline\", \"volume\": 30300000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Fans Debate Ronaldo’s FC27 Card Rating\", \"volume\": 30100000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"best xp map chapter 7 season 4\", \"volume\": 28300000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"outerbank s5 wedding moments\", \"volume\": 27900000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Outer Banks Sarah's mom Reunion scene\", \"volume\": 27900000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "708b9c1e1a694792bcff6674ff0ee897",
+    "captured_at": "2026-08-22T15:12:14",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"fifa president reaction to messi\", \"volume\": 24400000, \"growth_pct\": 838.8, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"palisades fire from space\", \"volume\": 6800000, \"growth_pct\": 45.2, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"for\", \"volume\": 2720000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"My dream job\", \"volume\": 2790000, \"growth_pct\": 44.8, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"chevy traverse rage road p2\", \"volume\": 564000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"my tattoo type\", \"volume\": 1380000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"8k effect\", \"volume\": 9350000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"create sight insight\", \"volume\": 10100000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Dream job\", \"volume\": 6520000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "c212239d1af84f2a991a1bffc6fb03c8",
+    "captured_at": "2026-08-22T15:12:08",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"alix miami swim suit\", \"volume\": 43400000, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"Tagine\", \"volume\": 10200000, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"Relatable post ideas\", \"volume\": 7070000, \"growth_pct\": 184.8, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"how much aura did he gain\", \"volume\": 7820000, \"growth_pct\": 223.9, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"kwebbelkop laughing original\", \"volume\": 11600000, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"nancy clio\", \"volume\": 220000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"ma drew hit me again no he didn't\", \"volume\": 381000, \"growth_pct\": 70.7, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"knicks game winner\", \"volume\": 8670000, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"fifa president reaction to messi\", \"volume\": 24400000, \"growth_pct\": 838.8, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "1c76f28c912b4f14896e1a01aa420a28",
+    "captured_at": "2026-08-22T15:11:40",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"fypypシviral\", \"volume\": 291000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Small kitten\", \"volume\": 221000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"fyp tiktok trend\", \"volume\": 148000, \"growth_pct\": 91.1, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"wolf as a pet\", \"volume\": 57900, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"frenchie sleeping\", \"volume\": 61300, \"growth_pct\": 552.2, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"tiktok studio analytics\", \"volume\": 84100, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"Dances for you\", \"volume\": 113000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"New born kitten\", \"volume\": 83800, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"trends on tiktok 2026\", \"volume\": 168000, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "c6de7963dbc443c6a560ce76f1530903",
+    "captured_at": "2026-08-22T15:11:32",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"beauty and personal care products\", \"volume\": 3250000, \"growth_pct\": 199.4, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"The last of us ps5\", \"volume\": 297000, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"start a business with me\", \"volume\": 290000, \"growth_pct\": 203.9, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Playing with toys\", \"volume\": 253000, \"growth_pct\": 56.2, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"viral_video_foryou_foryourpage\", \"volume\": 217000, \"growth_pct\": 825.7, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"kittenplay\", \"volume\": 152000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"prettygirls\", \"volume\": 750000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"online marketing for beginners\", \"volume\": 71300, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"Fluffy kitten\", \"volume\": 232000, \"growth_pct\": 92.1, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "41821e020dd54a10be00f36dd84d74c6",
+    "captured_at": "2026-08-22T15:08:58",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"fypfypfypfypfypypfypfypfypfypfypfyfyp\", \"volume\": 500000, \"growth_pct\": 31.3, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"FrenchBulldog\", \"volume\": 165000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"#edits\", \"volume\": 542000, \"growth_pct\": 158.1, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Cat Lovers\", \"volume\": 312000, \"growth_pct\": 68.0, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"my makeup products\", \"volume\": 6300, \"growth_pct\": 293.9, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Cute Dogs On TikTok\", \"volume\": 37400, \"growth_pct\": 34.5, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"cat pets\", \"volume\": 185000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"makeup and beauty\", \"volume\": 599, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "b68ecf81ae904fa1859f4359a94188ea",
+    "captured_at": "2026-08-22T15:08:47",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"fyp??viral??tiktok\", \"volume\": 287000, \"growth_pct\": 125.6, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"pregnancycontent\", \"volume\": 228000, \"growth_pct\": 387.4, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Loving cats\", \"volume\": 111000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": 25600, \"related\": []}, {\"term\": \"\\\"Car\\\"\", \"volume\": 390000, \"growth_pct\": 35.4, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Funny Pets On TikTok\", \"volume\": 299, \"growth_pct\": 202.0, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog and human love\", \"volume\": 100, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Trending dancers\", \"volume\": 11100, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"#dancetok\", \"volume\": 99, \"growth_pct\": null, \"growth_capped\": false, \"creators\": 10300, \"related\": []}, {\"term\": \"Cats Love Videos\", \"volume\": 99, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "008c748374154e5baf25d17b882698de",
+    "captured_at": "2026-08-22T15:08:36",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"KittenLove\", \"volume\": 2500, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"beautyproducts\", \"volume\": 275000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"cats playing and cat toys\", \"volume\": 3670000, \"growth_pct\": 196.1, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Dancea\", \"volume\": 203000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": 3790, \"related\": []}, {\"term\": \"Skin care brands\", \"volume\": 65400, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": []}, {\"term\": \"makeup products recommend\", \"volume\": 89000, \"growth_pct\": 46.6, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Tik tok damces\", \"volume\": 58300, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Motivation for life\", \"volume\": 399, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Funny dogd\", \"volume\": 249000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "234a978cc9094518aa93406e87117e77",
+    "captured_at": "2026-08-18T00:59:10",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"dog masks and masked dogs\", \"volume\": 3320000, \"growth_pct\": 198.9, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "9aa7079193184efba48c14cee12fda9f",
+    "captured_at": "2026-08-18T00:58:44",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"Funny Cats And Dogs\", \"volume\": 350000, \"growth_pct\": 203.5, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog breeds and mixed breed dogs\", \"volume\": 4360000, \"growth_pct\": 192.2, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"puppies and baby dogs\", \"volume\": 2420000, \"growth_pct\": 209.9, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"masked man cosplay\", \"volume\": 155000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog shows and show dogs\", \"volume\": 3100000, \"growth_pct\": 200.9, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"mascots\", \"volume\": 134000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"MaskedManCosplay\", \"volume\": 157000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog memes and dog images\", \"volume\": 2300000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "690fdf143e794a74b91fb1b03a8db6fa",
+    "captured_at": "2026-08-18T00:58:27",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"Pink French Bulldog\", \"volume\": 316000, \"growth_pct\": 157.2, \"growth_capped\": false, \"creators\": 535, \"related\": []}]"
+  },
+  {
+    "id": "d3c54ec2ea0145f780e09f25e5800bd0",
+    "captured_at": "2026-08-18T00:58:18",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"Cat Playing Soccer\", \"volume\": 298000, \"growth_pct\": 343.2, \"growth_capped\": false, \"creators\": 559, \"related\": [\"humorous sports moments\"]}]"
+  },
+  {
+    "id": "b2f3c7a3313041e9a4105609f8542143",
+    "captured_at": "2026-08-18T00:58:04",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"dog memes and dog images\", \"volume\": 2300000, \"growth_pct\": 212.1, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dogs and dog houses\", \"volume\": 4060000, \"growth_pct\": 193.7, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog breeds and dog activities\", \"volume\": 2300000, \"growth_pct\": 212.0, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Masked boys\", \"volume\": 93300, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dogs reacting to other dogs\", \"volume\": 2900000, \"growth_pct\": 203.0, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"mascara colossal\", \"volume\": 99, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"paper furry mask\", \"volume\": 299, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"plague doctor costume\", \"volume\": 292000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"the mask dude on tiktok\", \"volume\": 233000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"realize its mas\", \"volume\": 2200, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "295df47d7da743b684fb415103c212be",
+    "captured_at": "2026-08-18T00:57:53",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"masked man cosplay\", \"volume\": 155000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog shows and show dogs\", \"volume\": 3100000, \"growth_pct\": 200.9, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"mascots\", \"volume\": 134000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"MaskedManCosplay\", \"volume\": 157000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog memes and dog images\", \"volume\": 2300000, \"growth_pct\": 212.1, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dogs and dog houses\", \"volume\": 4060000, \"growth_pct\": 193.7, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"working dogs and dog care jobs\", \"volume\": 3360000, \"growth_pct\": 198.5, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Funny Cats And Dogs\", \"volume\": 350000, \"growth_pct\": 203.5, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog breeds and mixed breed dogs\", \"volume\": 4360000, \"growth_pct\": 192.2, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"puppies and baby dogs\", \"volume\": 2420000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "a9ab654b6e984b9ab227dc8140bbeae2",
+    "captured_at": "2026-08-18T00:57:43",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"masked man cosplay\", \"volume\": 155000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog shows and show dogs\", \"volume\": 3100000, \"growth_pct\": 200.9, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"mascots\", \"volume\": 134000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"MaskedManCosplay\", \"volume\": 157000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog memes and dog images\", \"volume\": 2300000, \"growth_pct\": 212.1, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dogs and dog houses\", \"volume\": 4060000, \"growth_pct\": 193.7, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"working dogs and dog care jobs\", \"volume\": 3360000, \"growth_pct\": 198.5, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Funny Cats And Dogs\", \"volume\": 350000, \"growth_pct\": 203.5, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog breeds and mixed breed dogs\", \"volume\": 4360000, \"growth_pct\": 192.2, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"puppies and baby dogs\", \"volume\": 2420000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "ed7bf988af3d4a88a2f701af5d929970",
+    "captured_at": "2026-08-18T00:56:45",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"dog memes and dog images\", \"volume\": 2300000, \"growth_pct\": 212.1, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dogs and dog houses\", \"volume\": 4060000, \"growth_pct\": 193.7, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog breeds and dog activities\", \"volume\": 2300000, \"growth_pct\": 212.0, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Masked boys\", \"volume\": 93300, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dogs reacting to other dogs\", \"volume\": 2900000, \"growth_pct\": 203.0, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"mascara colossal\", \"volume\": 99, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"paper furry mask\", \"volume\": 299, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"plague doctor costume\", \"volume\": 292000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"the mask dude on tiktok\", \"volume\": 233000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"realize its mas\", \"volume\": 2200, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "b900d911c22246ed976c8cca23343d21",
+    "captured_at": "2026-08-16T22:45:42",
+    "source": "search",
+    "terms_json": "[{\"term\": \"dancing dogs and dog performances\", \"volume\": 1860000, \"growth_pct\": 223.1, \"growth_capped\": false, \"creators\": 0, \"related\": []}]"
+  },
+  {
+    "id": "c40eb0d02c0e47bfa23f6f3be219c152",
+    "captured_at": "2026-08-16T22:39:37",
+    "source": "search",
+    "terms_json": "[{\"term\": \"Pink French Bulldog\", \"volume\": 316000, \"growth_pct\": 157.2, \"growth_capped\": false, \"creators\": 535, \"related\": []}]"
+  },
+  {
+    "id": "722f3ff132d742d5b7cb8b8ab2020d22",
+    "captured_at": "2026-08-16T22:08:01",
+    "source": "search",
+    "terms_json": "[{\"term\": \"dog memes and dog images\", \"volume\": 2300000, \"growth_pct\": 212.1, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dogs and dog houses\", \"volume\": 4060000, \"growth_pct\": 193.7, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dog breeds and dog activities\", \"volume\": 2300000, \"growth_pct\": 212.0, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"Masked boys\", \"volume\": 93300, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"dogs reacting to other dogs\", \"volume\": 2900000, \"growth_pct\": 203.0, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"mascara colossal\", \"volume\": 99, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"paper furry mask\", \"volume\": 299, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"plague doctor costume\", \"volume\": 292000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"the mask dude on tiktok\", \"volume\": 233000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}, {\"term\": \"realize its mas\", \"volume\": 2200, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": []}]"
+  },
+  {
+    "id": "f52652280e0249218efb8df89042f63f",
+    "captured_at": "2026-08-16T18:56:52",
+    "source": "search",
+    "terms_json": "[{\"term\": \"masked man cosplay\", \"volume\": 155000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"dog shows and show dogs\", \"volume\": 3100000, \"growth_pct\": 200.9, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 622790000.0}, {\"term\": \"mascots\", \"volume\": 134000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"MaskedManCosplay\", \"volume\": 157000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"dog memes and dog images\", \"volume\": 2300000, \"growth_pct\": 212.1, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 487830000.0}, {\"term\": \"dogs and dog houses\", \"volume\": 4060000, \"growth_pct\": 193.7, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 786422000.0}, {\"term\": \"working dogs and dog care jobs\", \"volume\": 3360000, \"growth_pct\": 198.5, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 666960000.0}, {\"term\": \"Funny Cats And Dogs\", \"volume\": 350000, \"growth_pct\": 203.5, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 71225000.0}, {\"term\": \"dog breeds and mixed breed dogs\", \"volume\": 4360000, \"growth_pct\": 192.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 837992000.0}, {\"term\": \"puppies and baby dogs\", \"volume\": 2420000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}]"
+  },
+  {
+    "id": "08cbe32a4cf040c8a6f3d4a017fdfd80",
+    "captured_at": "2026-08-16T18:53:53",
+    "source": "search",
+    "terms_json": "[{\"term\": \"cats playing with balls\", \"volume\": 4490000, \"growth_pct\": 191.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 860284000.0}, {\"term\": \"kids snow play and skiing\", \"volume\": 2960000, \"growth_pct\": 202.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 598808000.0}, {\"term\": \"cats and kittens playing\", \"volume\": 3120000, \"growth_pct\": 200.7, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 626184000.0}, {\"term\": \"playing with kittens and cats\", \"volume\": 3800000, \"growth_pct\": 195.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 742140000.0}, {\"term\": \"kids playing and falling in snow\", \"volume\": 3630000, \"growth_pct\": 196.4, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 712932000.0}, {\"term\": \"kids playing with cats and pets\", \"volume\": 3420000, \"growth_pct\": 198.0, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 677160000.0}, {\"term\": \"playing in snow videos\", \"volume\": 1830000, \"growth_pct\": 224.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 410286000.0}, {\"term\": \"skiing and snow play activities\", \"volume\": 3490000, \"growth_pct\": 197.5, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 689275000.0}, {\"term\": \"people playing and slipping in snow\", \"volume\": 4140000, \"growth_pct\": 193.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 800262000.0}, {\"term\": \"snow activities and winter play\", \"volume\": 4660000, \"growth_pct\": 190.9, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 889594000.0}]"
+  },
+  {
+    "id": "d371fc11c2d14338b036675203bae56f",
+    "captured_at": "2026-08-16T18:35:33",
+    "source": "search",
+    "terms_json": "[{\"term\": \"cats playing in snow\", \"volume\": 2200000, \"growth_pct\": 214.1, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 471020000.0}, {\"term\": \"dogs playing in snow\", \"volume\": 4020000, \"growth_pct\": 194.0, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 779880000.0}, {\"term\": \"cats in snow and winter\", \"volume\": 3090000, \"growth_pct\": 200.9, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 620781000.0}, {\"term\": \"dogs playing and working in snow\", \"volume\": 4530000, \"growth_pct\": 191.4, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 867042000.0}, {\"term\": \"snow cat breeds and kittens\", \"volume\": 3800000, \"growth_pct\": 195.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 741760000.0}, {\"term\": \"cats playing and cat toys\", \"volume\": 3650000, \"growth_pct\": 196.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 716495000.0}, {\"term\": \"dogs playing in snow videos\", \"volume\": 4030000, \"growth_pct\": 193.9, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 781417000.0}, {\"term\": \"playing and activities in snow\", \"volume\": 3430000, \"growth_pct\": 197.9, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 678797000.0}, {\"term\": \"playing in snow\", \"volume\": 249000, \"growth_pct\": 898.0, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 223602000.0}, {\"term\": \"cats in snow and winter care\", \"volume\": 3370000, \"growth_pct\": 198.4, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 668608000.0}]"
+  },
+  {
+    "id": "c28625d6f03d468fa5c8671e76193af0",
+    "captured_at": "2026-08-16T18:30:43",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"cats playing and cat toys\", \"volume\": 3650000, \"growth_pct\": 196.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 716495000.0}, {\"term\": \"cat toy play videos\", \"volume\": 2200000, \"growth_pct\": 214.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 471240000.0}, {\"term\": \"cats playing with balls\", \"volume\": 4490000, \"growth_pct\": 191.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 860284000.0}, {\"term\": \"kids playing with cats and pets\", \"volume\": 3420000, \"growth_pct\": 198.0, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 677160000.0}, {\"term\": \"cat play sounds and toy audio\", \"volume\": 3390000, \"growth_pct\": 198.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 672237000.0}, {\"term\": \"playing with kittens and cats\", \"volume\": 3800000, \"growth_pct\": 195.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 742140000.0}, {\"term\": \"cats and kittens playing\", \"volume\": 3120000, \"growth_pct\": 200.7, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 626184000.0}, {\"term\": \"cat games and play ideas\", \"volume\": 4140000, \"growth_pct\": 193.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 800262000.0}, {\"term\": \"cats playing with rice\", \"volume\": 4610000, \"growth_pct\": 191.0, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 880510000.0}, {\"term\": \"bird toys for cats\", \"volume\": 2270000, \"growth_pct\": 212.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 482602000.0}]"
+  },
+  {
+    "id": "c5ef31942def410b807e0e3502dd9ea6",
+    "captured_at": "2026-08-16T18:29:58",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"cats playing and cat toys\", \"volume\": 3650000, \"growth_pct\": 196.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 716495000.0}, {\"term\": \"cat toy play videos\", \"volume\": 2200000, \"growth_pct\": 214.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 471240000.0}, {\"term\": \"cats playing with balls\", \"volume\": 4490000, \"growth_pct\": 191.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 860284000.0}, {\"term\": \"kids playing with cats and pets\", \"volume\": 3420000, \"growth_pct\": 198.0, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 677160000.0}, {\"term\": \"cat play sounds and toy audio\", \"volume\": 3390000, \"growth_pct\": 198.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 672237000.0}, {\"term\": \"playing with kittens and cats\", \"volume\": 3800000, \"growth_pct\": 195.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 742140000.0}, {\"term\": \"cats and kittens playing\", \"volume\": 3120000, \"growth_pct\": 200.7, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 626184000.0}, {\"term\": \"cat games and play ideas\", \"volume\": 4140000, \"growth_pct\": 193.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 800262000.0}, {\"term\": \"cats playing with rice\", \"volume\": 4610000, \"growth_pct\": 191.0, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 880510000.0}, {\"term\": \"bird toys for cats\", \"volume\": 2270000, \"growth_pct\": 212.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 482602000.0}]"
+  },
+  {
+    "id": "3d1a4c630e8f416c9e777b7f265a0b61",
+    "captured_at": "2026-08-16T18:14:29",
+    "source": "search",
+    "terms_json": "[{\"term\": \"FIRE WOLF\", \"volume\": 269000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"wolf crying\", \"volume\": 282000, \"growth_pct\": 46.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 13141200.0}, {\"term\": \"crying wolf images and scenes\", \"volume\": 4810000, \"growth_pct\": 190.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 914862000.0}, {\"term\": \"Cry Wolf\", \"volume\": 123000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"crying wolf videos and scenes\", \"volume\": 4660000, \"growth_pct\": 190.8, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 889128000.0}, {\"term\": \"Free Fire Lone Wolf pranks\", \"volume\": 4130000, \"growth_pct\": 193.4, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 798742000.0}, {\"term\": \"boogle fire wolf\", \"volume\": 244000, \"growth_pct\": 48.0, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 11712000.0}, {\"term\": \"boogle the fire wolf\", \"volume\": 150000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"crying scenes with fire themes\", \"volume\": 4220000, \"growth_pct\": 192.9, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 814038000.0}, {\"term\": \"fire wolf swapped\", \"volume\": 96900, \"growth_pct\": 223.0, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 21608700.0}]"
+  },
+  {
+    "id": "11c8a0fbf460481782262bd475933997",
+    "captured_at": "2026-08-16T18:10:23",
+    "source": "search",
+    "terms_json": "[{\"term\": \"wolf crying with parents\", \"volume\": 281000, \"growth_pct\": 111.0, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 31191000.0}, {\"term\": \"crying after parents yelling\", \"volume\": 2330000, \"growth_pct\": 211.4, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 492562000.0}, {\"term\": \"crying in front of parents\", \"volume\": 3970000, \"growth_pct\": 194.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 770974000.0}, {\"term\": \"wolf parents and family memes\", \"volume\": 4730000, \"growth_pct\": 190.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 901538000.0}, {\"term\": \"parents crying\", \"volume\": 279000, \"growth_pct\": 34.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 9569700.0}, {\"term\": \"crying wolf images and scenes\", \"volume\": 4810000, \"growth_pct\": 190.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 914862000.0}, {\"term\": \"wolf crying\", \"volume\": 282000, \"growth_pct\": 46.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 13141200.0}, {\"term\": \"crying over absent parents\", \"volume\": 2870000, \"growth_pct\": 203.4, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 583758000.0}, {\"term\": \"crying wolf videos and scenes\", \"volume\": 4660000, \"growth_pct\": 190.8, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 889128000.0}, {\"term\": \"children crying when parent leaves\", \"volume\": 4730000, \"growth_pct\": 190.5, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 901065000.0}]"
+  },
+  {
+    "id": "607b015c70814f00882748d815b44f0d",
+    "captured_at": "2026-08-16T18:07:13",
+    "source": "search",
+    "terms_json": "[{\"term\": \"wolf bite incidents and behavior\", \"volume\": 4750000, \"growth_pct\": 190.5, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 904875000.0}, {\"term\": \"Dota 2 Wolf Bite plays\", \"volume\": 3270000, \"growth_pct\": 199.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 651711000.0}, {\"term\": \"wolf biting sheep imagery\", \"volume\": 2580000, \"growth_pct\": 207.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 534576000.0}, {\"term\": \"bite little wolf\", \"volume\": 76400, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": [], \"potential_score\": 76400000.0}, {\"term\": \"Wolfing\", \"volume\": 268000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"Wolfs\", \"volume\": 203000, \"growth_pct\": 54.4, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 11043200.0}, {\"term\": \"crying wolf images and scenes\", \"volume\": 4810000, \"growth_pct\": 190.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 914862000.0}, {\"term\": \"manned wolf\", \"volume\": 282000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"wolf rescue stories and videos\", \"volume\": 4750000, \"growth_pct\": 190.5, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 904875000.0}, {\"term\": \"Wolf Cut\", \"volume\": 277000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}]"
+  },
+  {
+    "id": "90869f19924645c88454e95e8aab9756",
+    "captured_at": "2026-08-16T18:06:57",
+    "source": "search",
+    "terms_json": "[{\"term\": \"crying with parents\", \"volume\": 281000, \"growth_pct\": 111.0, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 31191000.0}, {\"term\": \"crying after parents yelling\", \"volume\": 2330000, \"growth_pct\": 211.4, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 492562000.0}, {\"term\": \"crying in front of parents\", \"volume\": 3970000, \"growth_pct\": 194.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 770974000.0}, {\"term\": \"wolf parents and family memes\", \"volume\": 4730000, \"growth_pct\": 190.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 901538000.0}, {\"term\": \"parents crying\", \"volume\": 279000, \"growth_pct\": 34.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 9569700.0}, {\"term\": \"crying wolf images and scenes\", \"volume\": 4810000, \"growth_pct\": 190.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 914862000.0}, {\"term\": \"wolf crying\", \"volume\": 282000, \"growth_pct\": 46.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 13141200.0}, {\"term\": \"crying over absent parents\", \"volume\": 2870000, \"growth_pct\": 203.4, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 583758000.0}, {\"term\": \"crying wolf videos and scenes\", \"volume\": 4660000, \"growth_pct\": 190.8, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 889128000.0}, {\"term\": \"children crying when parent leaves\", \"volume\": 4730000, \"growth_pct\": 190.5, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 901065000.0}]"
+  },
+  {
+    "id": "4f56b2bd8b4944608fa9e9e9355fe0c0",
+    "captured_at": "2026-08-16T18:06:22",
+    "source": "search",
+    "terms_json": "[{\"term\": \"cats playing with balls\", \"volume\": 4490000, \"growth_pct\": 191.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 860284000.0}, {\"term\": \"cats playing and cat toys\", \"volume\": 3650000, \"growth_pct\": 196.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 716495000.0}, {\"term\": \"dogs playing with balls\", \"volume\": 2900000, \"growth_pct\": 203.0, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 588700000.0}, {\"term\": \"animals playing with balls\", \"volume\": 3070000, \"growth_pct\": 201.1, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 617377000.0}, {\"term\": \"cat ball toys and catnip balls\", \"volume\": 4550000, \"growth_pct\": 191.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 870415000.0}, {\"term\": \"girls playing with balls\", \"volume\": 3870000, \"growth_pct\": 194.8, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 753876000.0}, {\"term\": \"cats and kittens playing\", \"volume\": 3120000, \"growth_pct\": 200.7, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 626184000.0}, {\"term\": \"playing with kittens and cats\", \"volume\": 3800000, \"growth_pct\": 195.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 742140000.0}, {\"term\": \"playing ball on the bed\", \"volume\": 4160000, \"growth_pct\": 193.1, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 803296000.0}, {\"term\": \"horses playing with balls\", \"volume\": 2380000, \"growth_pct\": 210.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 501228000.0}]"
+  },
+  {
+    "id": "fd6fc42bcd28410d93539549415b4fb8",
+    "captured_at": "2026-08-16T18:06:01",
+    "source": "search",
+    "terms_json": "[{\"term\": \"cats playing with balls\", \"volume\": 4490000, \"growth_pct\": 191.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 860284000.0}, {\"term\": \"cats playing and cat toys\", \"volume\": 3650000, \"growth_pct\": 196.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 716495000.0}, {\"term\": \"dogs playing with balls\", \"volume\": 2900000, \"growth_pct\": 203.0, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 588700000.0}, {\"term\": \"animals playing with balls\", \"volume\": 3070000, \"growth_pct\": 201.1, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 617377000.0}, {\"term\": \"cat ball toys and catnip balls\", \"volume\": 4550000, \"growth_pct\": 191.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 870415000.0}, {\"term\": \"girls playing with balls\", \"volume\": 3870000, \"growth_pct\": 194.8, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 753876000.0}, {\"term\": \"cats and kittens playing\", \"volume\": 3120000, \"growth_pct\": 200.7, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 626184000.0}, {\"term\": \"playing with kittens and cats\", \"volume\": 3800000, \"growth_pct\": 195.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 742140000.0}, {\"term\": \"playing ball on the bed\", \"volume\": 4160000, \"growth_pct\": 193.1, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 803296000.0}, {\"term\": \"horses playing with balls\", \"volume\": 2380000, \"growth_pct\": 210.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 501228000.0}]"
+  },
+  {
+    "id": "edeb99291def4e7d852c84d29b9542ef",
+    "captured_at": "2026-08-16T18:05:42",
+    "source": "search",
+    "terms_json": "[{\"term\": \"Cat vs cat\", \"volume\": 278000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"other cats vs my cat\", \"volume\": 234000, \"growth_pct\": 118.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 27682200.0}, {\"term\": \"Cat vs dogs\", \"volume\": 151000, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": null, \"related\": [], \"potential_score\": 151000000.0}, {\"term\": \"rat vs cats\", \"volume\": 119000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"cat memes about other cats\", \"volume\": 3590000, \"growth_pct\": 196.7, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 706153000.0}, {\"term\": \"Girl cat vs boy cat\", \"volume\": 286000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"park cats and cat parks\", \"volume\": 3760000, \"growth_pct\": 195.5, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 735080000.0}, {\"term\": \"cat memes and cute cats\", \"volume\": 3970000, \"growth_pct\": 194.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 770974000.0}, {\"term\": \"cats and dogs as pets\", \"volume\": 4450000, \"growth_pct\": 191.7, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 853065000.0}, {\"term\": \"cat photos and cat images\", \"volume\": 4730000, \"growth_pct\": 190.5, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 901065000.0}]"
+  },
+  {
+    "id": "850c27939a3a4e57bfefb4fecb9b1573",
+    "captured_at": "2026-08-16T18:05:20",
+    "source": "search",
+    "terms_json": "[{\"term\": \"wolf sticker\", \"volume\": 239000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"wolf themed stickers and animations\", \"volume\": 4430000, \"growth_pct\": 191.8, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 849674000.0}, {\"term\": \"wolf themed stickers and decals\", \"volume\": 3280000, \"growth_pct\": 199.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 653376000.0}, {\"term\": \"wolf character figures and stickers\", \"volume\": 4490000, \"growth_pct\": 191.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 860284000.0}, {\"term\": \"crying stickers\", \"volume\": 316000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"wolf sticker meme\", \"volume\": 170000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"crying meme images and stickers\", \"volume\": 2590000, \"growth_pct\": 207.1, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 536389000.0}, {\"term\": \"crying wolf images and scenes\", \"volume\": 4810000, \"growth_pct\": 190.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 914862000.0}, {\"term\": \"our sticker love\", \"volume\": 10600000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}]"
+  },
+  {
+    "id": "325b2089a7404d21bb3bebdbe71b2e68",
+    "captured_at": "2026-08-16T18:04:57",
+    "source": "search",
+    "terms_json": "[{\"term\": \"cat\", \"volume\": 0, \"growth_pct\": 0.0, \"growth_capped\": false, \"creators\": 0, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"cats playing with balls\", \"volume\": 0, \"growth_pct\": 0.0, \"growth_capped\": false, \"creators\": 0, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"No\", \"volume\": 0, \"growth_pct\": 0.0, \"growth_capped\": false, \"creators\": 0, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"Cat vs cat\", \"volume\": 0, \"growth_pct\": 0.0, \"growth_capped\": false, \"creators\": 0, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"CatAis\", \"volume\": 0, \"growth_pct\": 0.0, \"growth_capped\": false, \"creators\": 0, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"cat calling for cats\", \"volume\": 0, \"growth_pct\": 0.0, \"growth_capped\": false, \"creators\": 0, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"cat noir being a cat\", \"volume\": 0, \"growth_pct\": 0.0, \"growth_capped\": false, \"creators\": 0, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"Cat Prank On Cat\", \"volume\": 0, \"growth_pct\": 0.0, \"growth_capped\": false, \"creators\": 0, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"Cat kuku cat eye\", \"volume\": 0, \"growth_pct\": 0.0, \"growth_capped\": false, \"creators\": 0, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"cat audios for cats\", \"volume\": 0, \"growth_pct\": 0.0, \"growth_capped\": false, \"creators\": 0, \"related\": [], \"potential_score\": 0.0}]"
+  },
+  {
+    "id": "967690d8f1c6405493d9534184ec7908",
+    "captured_at": "2026-08-16T18:04:25",
+    "source": "search",
+    "terms_json": "[{\"term\": \"bath times for baby\", \"volume\": 173000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"This is my mom\", \"volume\": 76100, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"puppy cut\", \"volume\": 136000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"wolf crying\", \"volume\": 282000, \"growth_pct\": 46.6, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 13141200.0}, {\"term\": \"funny belgian malinois\", \"volume\": 114000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"mini dachshund grown up\", \"volume\": 318000, \"growth_pct\": 176.7, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 56190600.0}, {\"term\": \"Cute summer fits\", \"volume\": 164000, \"growth_pct\": 218.7, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 35866800.0}, {\"term\": \"the art of being funny\", \"volume\": 171000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"dachshund clingy\", \"volume\": 165000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}]"
+  },
+  {
+    "id": "2c149be384894dd2a7c3f4d9a15615cb",
+    "captured_at": "2026-08-15T23:10:08",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"dog snoring while sleeping\", \"volume\": 230000, \"growth_pct\": 340.0, \"growth_capped\": false, \"creators\": 1030, \"related\": [\"unique dog behavior\"], \"potential_score\": 982.52}]"
+  },
+  {
+    "id": "7056ba7e907b49cab02f477ab1e662d7",
+    "captured_at": "2026-08-15T23:09:24",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"cuddling with dogs\", \"volume\": 68800, \"growth_pct\": 77.3, \"growth_capped\": false, \"creators\": 1100, \"related\": [], \"potential_score\": 110.89}]"
+  },
+  {
+    "id": "061fb51407484e659df65f3cc60ce296",
+    "captured_at": "2026-08-15T23:07:38",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"Dogs Cute viral\", \"volume\": 3100, \"growth_pct\": 933.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 2893230.0}, {\"term\": \"pets on tiktok\", \"volume\": 71800, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"dog TikTok videos and trends\", \"volume\": 2880000, \"growth_pct\": 203.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 585216000.0}, {\"term\": \"cute and funny dog faces\", \"volume\": 3790000, \"growth_pct\": 195.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 740187000.0}, {\"term\": \"Dog yawning\", \"volume\": 63300, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"cute and funny dog moments\", \"volume\": 2270000, \"growth_pct\": 212.7, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 482829000.0}, {\"term\": \"Cute funny animals\", \"volume\": 499, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"my dog meme\", \"volume\": 199, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"cute dog and p\", \"volume\": 2980000, \"growth_pct\": 202.1, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 602258000.0}]"
+  },
+  {
+    "id": "9234d9e623f64d58915fb45b0c80f245",
+    "captured_at": "2026-08-15T23:05:07",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"cute dog and puppy videos\", \"volume\": 2980000, \"growth_pct\": 202.1, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 602258000.0}, {\"term\": \"adorable dogs\", \"volume\": 223000, \"growth_pct\": 127.5, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 28432500.0}, {\"term\": \"Dogs Cute viral\", \"volume\": 3100, \"growth_pct\": 933.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 2893230.0}, {\"term\": \"pets on tiktok\", \"volume\": 71800, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"dog TikTok videos and trends\", \"volume\": 2880000, \"growth_pct\": 203.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 585216000.0}, {\"term\": \"cute and funny dog faces\", \"volume\": 3790000, \"growth_pct\": 195.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 740187000.0}, {\"term\": \"Dog yawning\", \"volume\": 63300, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"cute and funny dog moments\", \"volume\": 2270000, \"growth_pct\": 212.7, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 482829000.0}, {\"term\": \"Cute funny animals\", \"volume\": 499, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"my dog meme\", \"volume\": 199, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}]"
+  },
+  {
+    "id": "76f35a5a31934915a80b42148e4d6732",
+    "captured_at": "2026-08-15T22:45:35",
+    "source": "trending",
+    "terms_json": "[{\"term\": \"trending pet videos\", \"volume\": 1840000, \"growth_pct\": 223.8, \"growth_capped\": false, \"creators\": 17300, \"related\": [], \"potential_score\": 344.39}]"
+  },
+  {
+    "id": "3da48a865f5c4e3d8673b0630484713d",
+    "captured_at": "2026-08-15T22:43:11",
+    "source": "search",
+    "terms_json": "[{\"term\": \"funny pet videos tiktok\", \"volume\": 3650000, \"growth_pct\": 196.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 716495000.0}, {\"term\": \"healing journey women\", \"volume\": 268000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"mental health awareness content\", \"volume\": 2640000, \"growth_pct\": 206.4, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 544896000.0}, {\"term\": \"trending pet videos\", \"volume\": 1840000, \"growth_pct\": 223.8, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 411792000.0}, {\"term\": \"fypypシviral\", \"volume\": 141000, \"growth_pct\": 128.5, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 18118500.0}, {\"term\": \"healing phase\", \"volume\": 89200, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"pet content\", \"volume\": 1960000, \"growth_pct\": 220.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 431592000.0}, {\"term\": \"tiktok to go viral\", \"volume\": 82300, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}]"
+  },
+  {
+    "id": "c28596093abc47738ab279e134c44ed9",
+    "captured_at": "2026-08-15T22:35:57",
+    "source": "trending",
+    "terms_json": "[{\"term\": \"trending pet videos\", \"volume\": 1840000, \"growth_pct\": 223.8, \"growth_capped\": false, \"creators\": 17300, \"related\": [], \"potential_score\": 344.39}]"
+  },
+  {
+    "id": "fd9a7a83c23549f0a951baac65866e25",
+    "captured_at": "2026-08-15T22:33:30",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"funny pet videos tiktok\", \"volume\": 3650000, \"growth_pct\": 196.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 716495000.0}, {\"term\": \"healing journey women\", \"volume\": 268000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"mental health awareness content\", \"volume\": 2640000, \"growth_pct\": 206.4, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 544896000.0}, {\"term\": \"trending pet videos\", \"volume\": 1840000, \"growth_pct\": 223.8, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 411792000.0}, {\"term\": \"fypypシviral\", \"volume\": 141000, \"growth_pct\": 128.5, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 18118500.0}, {\"term\": \"healing phase\", \"volume\": 89200, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"pet content\", \"volume\": 1960000, \"growth_pct\": 220.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 431592000.0}, {\"term\": \"tiktok to go viral\", \"volume\": 82300, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}]"
+  },
+  {
+    "id": "91b18d9f06064aad853c31258f604a48",
+    "captured_at": "2026-08-15T22:26:15",
+    "source": "search",
+    "terms_json": "[{\"term\": \"funny pet videos tiktok\", \"volume\": 3650000, \"growth_pct\": 196.3, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 716495000.0}, {\"term\": \"healing journey women\", \"volume\": 268000, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"mental health awareness content\", \"volume\": 2640000, \"growth_pct\": 206.4, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 544896000.0}, {\"term\": \"trending pet videos\", \"volume\": 1840000, \"growth_pct\": 223.8, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 411792000.0}, {\"term\": \"fypypシviral\", \"volume\": 141000, \"growth_pct\": 128.5, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 18118500.0}, {\"term\": \"healing phase\", \"volume\": 89200, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}, {\"term\": \"pet content\", \"volume\": 1960000, \"growth_pct\": 220.2, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 431592000.0}, {\"term\": \"tiktok to go viral\", \"volume\": 82300, \"growth_pct\": null, \"growth_capped\": false, \"creators\": null, \"related\": [], \"potential_score\": 0.0}]"
+  },
+  {
+    "id": "3b2467dca14c4386843a57187714c08b",
+    "captured_at": "2026-08-15T20:17:07",
+    "source": "topic_detail",
+    "terms_json": "[{\"term\": \"funny pets moments\", \"volume\": 47600, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": 7730, \"related\": [\"playful pet\"], \"potential_score\": 67.74}]"
+  },
+  {
+    "id": "730fc1c0b28949619799667628917f33",
+    "captured_at": "2026-08-15T20:09:40",
+    "source": "topic_detail",
+    "terms_json": "[{\"term\": \"funny pets moments\", \"volume\": 47600, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": 7730, \"related\": [\"playful pet\"], \"potential_score\": 67.74}]"
+  },
+  {
+    "id": "2c316a675e0c4209aa463a5701ef8889",
+    "captured_at": "2026-08-12T21:19:42",
+    "source": "search",
+    "terms_json": "[{\"term\": \"verify probe\", \"volume\": 1234, \"creators\": 50, \"growth_pct\": null, \"potential_score\": 24.68}]"
+  },
+  {
+    "id": "8230a48d27404724b32dccdd0e33515a",
+    "captured_at": "2026-08-12T21:17:06",
+    "source": "search",
+    "terms_json": "[{\"term\": \"rusty bolts\", \"volume\": 900, \"creators\": 40, \"growth_pct\": null, \"potential_score\": 22.5}]"
+  },
+  {
+    "id": "3cb63055f3bd4576a5161c70f2882735",
+    "captured_at": "2026-08-12T16:00:00",
+    "source": "search",
+    "terms_json": "[{\"term\": \"rusty bicycle\", \"volume\": 12300, \"creators\": null, \"growth_pct\": null, \"potential_score\": 0.0}]"
+  },
+  {
+    "id": "fa778356214941f48c7b7756c77dca23",
+    "captured_at": "2026-08-12T15:00:00",
+    "source": "trending",
+    "terms_json": "[{\"term\": \"emotional moments with pets\", \"volume\": 71200, \"growth_pct\": 1000.0, \"growth_capped\": true, \"creators\": 9900, \"potential_score\": 79.11}]"
+  },
+  {
+    "id": "01279f9d6af44049a97262e4b7847101",
+    "captured_at": "2026-08-12T10:00:00",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"funny pets moments\", \"volume\": 47600, \"growth_pct\": 1000.0, \"creators\": 7730, \"potential_score\": 67.74}]"
+  },
+  {
+    "id": "d442622b77b748e0a5f65a04dfdccdba",
+    "captured_at": "2026-08-12T10:00:00",
+    "source": "suggested",
+    "terms_json": "[{\"term\": \"funny pets moments\", \"volume\": 47600, \"growth_pct\": 1000.0, \"creators\": 7730, \"potential_score\": 67.74}]"
+  }
+]

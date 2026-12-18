@@ -1,0 +1,56 @@
+[
+  {
+    "test": "board_lifecycle_check",
+    "output": "PASS: Tasks focus/node preserved on unchanged reads; stale/error visible; invalid data retained; recovery, optimistic-state reconciliation, valid empty state. Mock reads, no models.",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "queue_lifecycle_check",
+    "output": "PASS: Chromium queue stale/error, preserved body, escaped errors, no false completion; real temp-DB Handler recovery, no JS errors. No provider calls.",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "h3_library_check",
+    "output": "dashboard: H3 sound/music, full copy and persisted text; IMMD/JSON/CRLF/legacy PASS\r\nstandalone: H3 sound/music, full copy and persisted text; IMMD/JSON/CRLF/legacy PASS",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "library_import_check",
+    "output": "merge: oversized JSON rejected; existing data unchanged; no partial insert PASS\r\nreplace: oversized JSON rejected; existing data unchanged; no partial insert PASS\r\nmerge: exact-limit JSON accepted and read back without truncation PASS",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "jobs_lifecycle_check",
+    "output": "JOBS BROWSER PASS: real Handler/proc fixture; running updates, outage preserves log, one completion/artifact, continued discovery, terminal recovery; no model calls.",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "sse_lifecycle_check",
+    "output": "[server] socket abort from ('127.0.0.1', 52780) (BrokenPipeError) - ignored\r\n[audit] failed ('socket_abort'): no such table: system_audit\r\nSSE BROWSER PASS: real stream/drop/reconnect, visible Live/Fallback/Live, one connection owner, HTTP only on outage, data preserved; no models.",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "promptor_browser_check",
+    "output": "BROWSER PASS: 29 flags; Auto save/apply/reload/delete; zero/false; 2-stage enhance; exact clipboard; explicit template; error recovery; block import. LLM/catalog were test doubles.",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "promptor_dashboard_check",
+    "output": "DOM idempotence: {'tab': 'promptor', 'panels': ['p-promptor']} -> {'tab': 'promptor', 'panels': ['p-promptor']}\r\nPASS: initial #promptor; Studio import; tab hash; Back/Forward; directive callback; no page errors. Catalog/other module payloads mocked; no model calls.",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "test": "promptor_edit_loss_check",
+    "output": "PASS: source preserved; concurrent Editor edit preserved; generated Preview available; two fake stages; no JS errors.",
+    "exit_code": 0,
+    "error": null
+  }
+]
